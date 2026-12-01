@@ -1,6 +1,15 @@
 /* StormEvents (static / GitHub Pages) — reads pre-built data from ./api/, no server needed. */
 "use strict";
 
+// Self-heal after a deploy: GitHub Pages lets browsers cache index.html (~10 min) while serving the newest
+// app.js. If this script finds an outdated page around it, reload once so the browser revalidates the page.
+(function ensureFreshPage() {
+  if (document.getElementById("splitter")) { try { sessionStorage.removeItem("se:reloaded"); } catch { /* ignore */ } return; }
+  let done = false;
+  try { done = sessionStorage.getItem("se:reloaded") === "1"; sessionStorage.setItem("se:reloaded", "1"); } catch { /* ignore */ }
+  if (!done) { location.reload(); throw new Error("Outdated page cached; reloading."); }
+})();
+
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (v, d = 2) => (v == null || isNaN(v) ? "–" : Number(v).toFixed(d));
