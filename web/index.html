@@ -39,14 +39,14 @@
     <div class="searchcard" role="search">
       <div class="search">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input id="locInput" type="text" placeholder="Project address, or lat, lon" autocomplete="off" aria-label="Project address or coordinates">
+        <input id="locInput" type="text" placeholder="Address or lat, lon" autocomplete="off" aria-label="Project address or coordinates">
         <button id="btnLocateMe" class="icon-btn" type="button" title="Use my location" aria-label="Use my location">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="currentColor"/><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
         <button id="btnLocate" class="btn btn-ink" type="button">Go</button>
       </div>
       <div id="locMatches" class="matches"></div>
-      <p id="locStatus" class="hint">Search, use your location, or click the map.</p>
+      <p id="locStatus" class="hint">Search an address or lat, lon, use your location, or pick a gauge on the map.</p>
     </div>
 
     <div id="legend" class="legend legend-strip">
@@ -55,9 +55,18 @@
       <div id="legendBins" class="bins"></div>
     </div>
   </div>
-  <div id="splitter" class="splitter" role="separator" aria-orientation="horizontal" aria-label="Resize map (arrow keys; double-click to reset)" tabindex="0" title="Drag to resize the map · double-click to reset"><span></span></div>
 
-  <section id="results" class="results" aria-live="polite"></section>
+  <!-- results live in a bottom sheet over the full-screen map: minimised (headline strip) or expanded -->
+  <section id="sheet" class="sheet" data-state="peek" aria-label="Storm results">
+    <div id="sheetHandle" class="sheet-handle" role="button" tabindex="0" aria-expanded="false" aria-controls="results" title="Expand or minimise results">
+      <span class="grip"></span>
+      <div class="peek" id="peek"><span class="peek-k">Loading…</span></div>
+      <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 12.5 10 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sheet-body" id="sheetBody">
+      <section id="results" class="results" aria-live="polite"></section>
+    </div>
+  </section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>

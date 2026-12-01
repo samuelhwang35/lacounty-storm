@@ -5,7 +5,7 @@
 // Self-heal after a deploy: Pages lets browsers cache index.html (~10 min) while serving the newest app.js.
 // If this script finds an outdated page around it, reload once so the browser revalidates the page.
 (function ensureFreshPage() {
-  if (document.getElementById("durSeg")) { try { sessionStorage.removeItem("se:reloaded"); } catch { /* ignore */ } return; }
+  if (document.getElementById("sheet")) { try { sessionStorage.removeItem("se:reloaded"); } catch { /* ignore */ } return; }
   let done = false;
   try { done = sessionStorage.getItem("se:reloaded") === "1"; sessionStorage.setItem("se:reloaded", "1"); } catch { /* ignore */ }
   if (!done) { location.reload(); throw new Error("Outdated page cached; reloading."); }
@@ -223,6 +223,7 @@ function renderLanding() {
   const headline = !tv ? "Latest storm" : tv.label.startsWith(">") ? `Beyond NOAA's <em>1,000-year</em> ${state.dur} depth`
     : tv.label === "< 1-yr" ? `Below <em>1-year</em> ${state.dur} rain` : `Up to <em>≈ ${niceT(tv.rank)}-year</em> ${state.dur} rain`;
   const max = Math.max(0.01, ...rows.slice(0, 8).map((r) => r.by[state.dur].depth));
+  setPeek(`<span class="peek-k">Latest storm${s.ongoing ? " · live" : ""}</span><span class="peek-h">${headline}</span><span class="peek-s">${esc(dateRange(s.start, s.end))}${top ? ` · most severe at ${esc(shortName(top.name))}` : ""}</span>`);
   $("results").innerHTML = `<div class="landing fade-in">
     <div class="hero"><div>
       <div class="kicker">Latest storm · ${esc(dateRange(s.start, s.end))}${s.ongoing ? " · in progress" : ""}</div>
@@ -297,7 +298,7 @@ $("btnLocateMe").onclick = () => {
     (err) => { busy(btn, false); hint($("locStatus"), "Couldn't get your location: " + err.message, true); },
     { enableHighAccuracy: true, timeout: 15000 });
 };
-map.on("click", (e) => runSite(e.latlng.lat, e.latlng.lng, { label: "Map point" }));
+// Deliberately no tap-to-move: the location only changes via search, "use my location", or a gauge popup.
 
 // ------------------------------------------------------------------ the one step: site -> gauges -> storm -> analysis
 function gaugeOk(g) {
@@ -317,12 +318,12 @@ async function runSite(lat, lon, opts = {}) {
   state.site = { lat, lon };
   state.siteElev = null;
   const token = ++state.reqId;
-  if (!siteMarker) {
-    siteMarker = L.marker([lat, lon], { icon: siteIcon, draggable: true, title: "Project site", zIndexOffset: 1000 }).addTo(map);
-    siteMarker.on("dragend", () => { const p = siteMarker.getLatLng(); runSite(p.lat, p.lng, { label: "Pin moved" }); });
-  } else siteMarker.setLatLng([lat, lon]);
+  if (!siteMarker) siteMarker = L.marker([lat, lon], { icon: siteIcon, interactive: false, title: "Project site", zIndexOffset: 1000 }).addTo(map);
+  else siteMarker.setLatLng([lat, lon]);
   hint($("locStatus"), `${opts.label ? opts.label + " · " : ""}${lat.toFixed(5)}, ${lon.toFixed(5)}`);
   $("results").innerHTML = `<p class="hint" style="font-size:14px">Finding the latest storm at this location…</p>`;
+  setPeek(`<span class="peek-k">Analyzing</span><span class="peek-s">Finding the latest storm at this location…</span>`);
+  if (opts.expand !== false) setSheet("full");          // a new location: show the details
   state.ranked = state.gauges.map((g) => ({ ...g, distance_mi: haversineMi(lat, lon, g.lat, g.lon), ok: gaugeOk(g) }))
     .sort((a, b) => a.distance_mi - b.distance_mi);
   const okIds = state.ranked.filter((g) => g.ok).map((g) => g.id);
@@ -353,8 +354,9 @@ function drawLinks() {
 function fitToSelection(zoom) {
   if (!state.site) return;
   const pts = [[state.site.lat, state.site.lon], ...state.sel.map((id) => [state.gmap[id].lat, state.gmap[id].lon])];
-  map.invalidateSize({ pan: false });
-  map.fitBounds(L.latLngBounds(pts).pad(0.35), { maxZoom: zoom || 14, animate: false });   // snap: avoids a half-finished zoom if more actions follow
+  // fit inside the part of the map not covered by the search card (top) and the minimised sheet (bottom)
+  map.fitBounds(L.latLngBounds(pts).pad(0.2), { maxZoom: zoom || 14, animate: false,
+    paddingTopLeft: [30, 120], paddingBottomRight: [30, $("sheetHandle").offsetHeight + 80] });
 }
 async function cite(id) {
   if (!state.site) return;
@@ -547,6 +549,7 @@ function stormMenuHTML(d) {
     }).join("") || '<p class="hint" style="padding:8px">No other storms at this gauge.</p>'}</div></div>`;
 }
 function bindBar() {
+  $("btnNewSearch").onclick = () => { setSheet("peek"); setTimeout(() => { $("locInput").select(); $("locInput").focus(); }, 340); };
   $("btnCopy").onclick = (e) => copyLink(e.currentTarget);
   $("btnDownload").onclick = downloadData;
   $("btnRefresh").onclick = async (e) => {
@@ -579,6 +582,7 @@ function renderResults(d, prev) {
   let html = `<div class="bar">
     ${stormMenuHTML(d)}<span class="sep"></span><span>${p ? esc(shortName(p.name)) : "No data"}</span>
     <span class="grow"></span><span class="fresh">Latest data ${esc(ago(state.status.data_as_of_utc))}</span>
+    <button class="btn btn-sm" id="btnNewSearch" type="button" title="Search another location">New search</button>
     <button class="btn btn-sm" id="btnRefresh" type="button" title="Check for newer data">Refresh</button>
     <button class="btn btn-sm" id="btnCopy" type="button">${linkIcon}Copy link</button>
     <button class="btn btn-sm" id="btnDownload" type="button" title="Download this analysis as JSON">Download data</button>
@@ -591,6 +595,7 @@ function renderResults(d, prev) {
     return;
   }
   const w = p.worst, wd = p.durations.find((x) => x.duration === w.duration);
+  setPeek(`<span class="peek-k">${d.event.ongoing ? "Storm in progress" : "Latest storm"}</span><span class="peek-h">${headlineText(w, wd)}</span><span class="peek-s">${esc(shortName(p.name))} · ${esc(dateRange(d.event.start, d.event.end))} · ${fmt(p.event_total_in)} in total</span>`);
   html += `<div class="hero fade-in">
       <div><div class="kicker">${esc(dateRange(d.event.start, d.event.end))} · ${esc(shortName(p.name))} · ${fmt(p.distance_mi, 1)} mi from site</div>
         <h1 id="hHead">${headlineText(w, wd)}</h1><p class="deck">${deck(d, p, wd)}</p></div>
@@ -617,9 +622,9 @@ function renderResults(d, prev) {
   html += `</section><footer class="colophon">
       <div><b>Source</b><br>Rain: LA County Public Works gauge telemetry, archived in <a href="${REPO}" target="_blank" rel="noopener">the open repository</a><br>${esc(d.noaa_version || "NOAA Atlas 14")} · partial-duration series<br>Storm ${esc(d.storm)} · data as of ${esc(tlabel(d.analyzed_at))}</div>
       <div><b>Limitations</b><br>${esc(d.disclaimer)}</div></footer>`;
-  const scroll = $("mainpane").scrollTop;
+  const body = $("sheetBody"), scroll = body.scrollTop;
   $("results").innerHTML = html;
-  $("mainpane").scrollTop = scroll;
+  body.scrollTop = prev && prev.storm === d.storm ? scroll : 0;   // keep place on live updates; top for a new storm
   bindBar();
   drawCharts(p);
   // live update: briefly highlight numbers that changed since the last render of the same storm
@@ -736,65 +741,55 @@ function drawCharts(g) {
   state.charts.push(new Chart($("cDDF"), { data: { datasets: ds }, options: o3, plugins: [endLabels] }));
 }
 
-// ------------------------------------------------------------------ layout: map splitter + size toggle
-const store = {
-  get(k) { try { return localStorage.getItem("se:" + k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem("se:" + k, v); } catch { /* ignore */ } },
-};
-const MAP_DEFAULT = () => Math.round(window.innerHeight * 0.46);
-const clampMap = (h) => Math.max(200, Math.min(Math.round(window.innerHeight * 0.82), h));
-function setMapHeight(h, persist = true) {
-  const v = clampMap(h);
-  document.documentElement.style.setProperty("--map-h", v + "px");
-  if (persist) store.set("mapH", String(v));
-  map.invalidateSize({ pan: false });
-  updateMapSizeIcon();
-  return v;
+// ------------------------------------------------------------------ bottom sheet: minimised headline strip <-> full screen
+function setPeek(html) { $("peek").innerHTML = html; }
+function setSheet(s) {
+  const sheet = $("sheet");
+  sheet.dataset.state = s;
+  sheet.style.top = "";
+  $("sheetHandle").setAttribute("aria-expanded", String(s === "full"));
+  $("sheetBody").inert = s !== "full";
 }
-(function initSplitter() {
-  const sp = $("splitter");
-  let startY = 0, startH = 0, raf = 0;
-  sp.addEventListener("pointerdown", (e) => { startY = e.clientY; startH = $("map").getBoundingClientRect().height; sp.setPointerCapture(e.pointerId); sp.classList.add("dragging"); document.body.classList.add("resizing"); });
-  sp.addEventListener("pointermove", (e) => { if (!sp.classList.contains("dragging")) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setMapHeight(startH + (e.clientY - startY), false)); });
-  const end = () => { if (!sp.classList.contains("dragging")) return; sp.classList.remove("dragging"); document.body.classList.remove("resizing"); store.set("mapH", String(Math.round($("map").getBoundingClientRect().height))); };
-  sp.addEventListener("pointerup", end);
-  sp.addEventListener("pointercancel", end);
-  sp.addEventListener("dblclick", () => setMapHeight(MAP_DEFAULT()));
-  sp.addEventListener("keydown", (e) => {
-    const h = $("map").getBoundingClientRect().height;
-    if (e.key === "ArrowUp") { e.preventDefault(); setMapHeight(h - 40); }
-    if (e.key === "ArrowDown") { e.preventDefault(); setMapHeight(h + 40); }
-    if (e.key === "Home") { e.preventDefault(); setMapHeight(MAP_DEFAULT()); }
+const toggleSheet = () => setSheet($("sheet").dataset.state === "full" ? "peek" : "full");
+(function initSheet() {
+  const sheet = $("sheet"), handle = $("sheetHandle"), pane = $("mainpane");
+  let drag = null;
+  handle.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    drag = { y: e.clientY, top: sheet.offsetTop, t: performance.now(), moved: false, last: e.clientY };
+    handle.setPointerCapture(e.pointerId);
   });
-})();
-const ICON_EXPAND = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const ICON_SHRINK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h4V3M17 7h-4V3M3 13h4v4M17 13h-4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-let mapSizeBtn = null;
-const isTall = () => $("map").getBoundingClientRect().height > window.innerHeight * 0.58;
-function updateMapSizeIcon() {
-  if (!mapSizeBtn) return;
-  const tall = isTall();
-  mapSizeBtn.innerHTML = tall ? ICON_SHRINK : ICON_EXPAND;
-  mapSizeBtn.title = tall ? "Shrink map" : "Enlarge map";
-  mapSizeBtn.setAttribute("aria-label", mapSizeBtn.title);
-}
-L.Control.MapSize = L.Control.extend({
-  options: { position: "topright" },
-  onAdd() {
-    const box = L.DomUtil.create("div", "leaflet-bar map-size");
-    mapSizeBtn = L.DomUtil.create("a", "", box);
-    mapSizeBtn.href = "#"; mapSizeBtn.setAttribute("role", "button");
-    L.DomEvent.disableClickPropagation(box);
-    L.DomEvent.on(mapSizeBtn, "click", (e) => { L.DomEvent.preventDefault(e); setMapHeight(isTall() ? Math.round(window.innerHeight * 0.32) : Math.round(window.innerHeight * 0.74)); });
-    setTimeout(updateMapSizeIcon, 0);
-    return box;
-  },
-});
-new L.Control.MapSize().addTo(map);
-(function initLayout() {
-  const h = parseInt(store.get("mapH"), 10);
-  setMapHeight(h || MAP_DEFAULT(), false);
+  handle.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dy) < 5) return;          // a tap, not a drag
+    drag.moved = true;
+    sheet.classList.add("dragging");
+    const max = pane.clientHeight - handle.offsetHeight;
+    sheet.style.top = Math.max(0, Math.min(max, drag.top + dy)) + "px";
+    drag.v = (e.clientY - drag.last) / Math.max(1, performance.now() - (drag.lt || drag.t));
+    drag.last = e.clientY; drag.lt = performance.now();
+  });
+  const end = (e) => {
+    if (!drag) return;
+    sheet.classList.remove("dragging");
+    if (!drag.moved) toggleSheet();
+    else {
+      const max = pane.clientHeight - handle.offsetHeight, top = sheet.offsetTop, v = drag.v || 0;
+      // snap by flick direction, otherwise by which half the sheet ended in
+      setSheet(v < -0.4 ? "full" : v > 0.4 ? "peek" : top < max / 2 ? "full" : "peek");
+    }
+    drag = null;
+  };
+  handle.addEventListener("pointerup", end);
+  handle.addEventListener("pointercancel", end);
+  handle.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSheet(); } });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sheet.dataset.state === "full" && !document.querySelector(".menu:not(.hidden)")) setSheet("peek");
+  });
+  setSheet("peek");
   window.addEventListener("resize", () => map.invalidateSize({ pan: false }));
 })();
+
 
 boot();

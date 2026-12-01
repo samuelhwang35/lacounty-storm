@@ -378,8 +378,9 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
   .topbar { padding: 0 14px; }
   .searchcard { top: 10px; left: 10px; width: calc(100% - 70px); padding: 8px; }
   .legend.legend-strip { bottom: 18px; gap: 8px; padding: 6px 8px; }
-  .legend-strip .kicker, .legend-strip .bins .r:nth-child(n+7), .legend-strip .unit { display: none; }
-  .legend-strip .bins { gap: 6px; font-size: 10.5px; }
+  .legend.legend-strip { flex-wrap: wrap; justify-content: center; white-space: normal; row-gap: 6px; width: calc(100% - 20px); }
+  .legend-strip .kicker, .legend-strip .unit { display: none; }
+  .legend-strip .bins { gap: 7px; font-size: 10.5px; flex-wrap: wrap; justify-content: center; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(4) { border-left: 1px solid var(--rule); padding-left: 20px; }
   .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -390,5 +391,44 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
   .bar { position: static; margin: 0 0 24px; padding: 10px 0; }
   .how { grid-template-columns: 1fr; }
   .how > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); margin-top: 12px; }
+}
+/* ------------------------------------------------------------------ full-screen map + bottom sheet */
+:root { --peek: 76px; }
+.mainpane { position: relative; height: calc(100% - 60px); overflow: hidden; }
+.mapwrap { position: absolute; inset: 0; }
+#map { height: 100%; min-height: 0; }
+.legend.legend-strip { bottom: calc(var(--peek) + 14px); }
+.mapwrap .leaflet-bottom { bottom: var(--peek); }          /* keep scale bar + credits above the minimised sheet */
+
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; top: calc(100% - var(--peek)); z-index: 1100; /* above Leaflet controls (1000) */
+  display: flex; flex-direction: column;
+  background: var(--paper); border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px -16px rgba(11,18,32,.45);
+  transition: top .32s var(--ease); will-change: top; }
+.sheet[data-state="full"] { top: 0; border-radius: 0; }
+.sheet.dragging { transition: none; }
+.sheet-handle { position: relative; flex: none; height: var(--peek); display: flex; align-items: center; gap: 14px; padding: 10px 20px 0;
+  cursor: pointer; user-select: none; touch-action: none; border-bottom: 1px solid transparent; }
+.sheet[data-state="full"] .sheet-handle { border-bottom-color: var(--rule); }
+.sheet-handle:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); border-radius: 18px 18px 0 0; }
+.grip { position: absolute; top: 7px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--rule-strong); }
+.sheet-handle:hover .grip { background: var(--accent); }
+.peek { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px; max-width: 1240px; margin: 0 auto; }
+.peek-k { font: 600 10.5px/1.2 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.peek-h { font: 750 20px/1.2 var(--display); letter-spacing: -.025em; white-space: nowrap; }
+.peek-h em { font-style: normal; color: var(--accent); }
+.peek-s { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.chev { flex: none; width: 22px; height: 22px; color: var(--muted); transition: transform .32s var(--ease); }
+.sheet[data-state="full"] .chev { transform: rotate(180deg); }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sheet[data-state="peek"] .sheet-body { visibility: hidden; }
+.sheet .results { padding-top: 22px; }
+.sheet .bar { margin-top: -22px; }
+
+@media (max-width: 900px) {
+  :root { --peek: 84px; }
+  .sheet-handle { padding: 12px 14px 0; gap: 10px; }
+  .peek { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .peek-h { font-size: 17px; }
+  .peek-s { font-size: 12px; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
