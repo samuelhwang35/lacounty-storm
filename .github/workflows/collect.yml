@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      LARAIN_DATA: ${{ runner.temp }}/larain      # caches only; the archive itself is data/ in the repo
+      LARAIN_DATA: /tmp/larain                    # caches only; the archive itself is data/ in the repo
     steps:
       - uses: actions/checkout@v4
 
