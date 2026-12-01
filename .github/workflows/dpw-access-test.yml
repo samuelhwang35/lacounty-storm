@@ -1,0 +1,63 @@
+# One-off feasibility test: can GitHub's servers reach LA County DPW (behind Imperva bot
+# protection) and NOAA PFDS? Run it from the Actions tab ("Run workflow"). Nothing is stored.
+name: DPW access test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check DPW and NOAA from a GitHub runner
+        shell: python
+        run: |
+          import re, sys, time, urllib.request, urllib.error
+
+          UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+
+          def get(url):
+              t = time.time()
+              req = urllib.request.Request(url, headers={
+                  "User-Agent": UA, "Accept": "text/html,application/json,*/*;q=0.8",
+                  "Accept-Language": "en-US,en;q=0.9"})
+              try:
+                  with urllib.request.urlopen(req, timeout=180) as r:
+                      return r.status, r.read().decode("utf-8", "replace"), time.time() - t
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode("utf-8", "replace"), time.time() - t
+              except Exception as e:
+                  return None, repr(e), time.time() - t
+
+          results = {}
+
+          code, body, dt = get("https://dpw.lacounty.gov/wrd/rainfall/")
+          n_gauges = len(set(re.findall(r'ViewDuration\?id=" \+ "(\d+)"', body)))
+          captcha = "captcha" in body.lower()
+          results["dpw_main"] = code == 200 and n_gauges > 100
+          print(f"DPW main page : HTTP {code} | {len(body):,} bytes | {dt:.1f} s | gauges parsed: {n_gauges} | captcha: {captcha}")
+          if not results["dpw_main"]:
+              print("  first 400 chars:", body[:400].replace("\n", " "))
+
+          code, body, dt = get("https://dpw.lacounty.gov/wrd/rainfall/Home/ViewDuration?id=2530900&duration=24")
+          has_data = '"Data":[' in body
+          results["dpw_gauge"] = code == 200 and has_data
+          print(f"DPW gauge page: HTTP {code} | {len(body):,} bytes | {dt:.1f} s | records present: {has_data}")
+          if not results["dpw_gauge"]:
+              print("  first 400 chars:", body[:400].replace("\n", " "))
+
+          code, body, dt = get("https://hdsc.nws.noaa.gov/cgi-bin/hdsc/new/fe_text_mean.csv"
+                               "?lat=34.0190&lon=-118.4018&data=depth&units=english&series=pds")
+          results["noaa"] = code == 200 and "60-min:" in body
+          print(f"NOAA PFDS     : HTTP {code} | {len(body):,} bytes | {dt:.1f} s | table present: {results['noaa']}")
+
+          print()
+          ok = all(results.values())
+          print("VERDICT:", "PASS - the GitHub-native design is feasible" if ok else
+                "FAIL - " + ", ".join(k for k, v in results.items() if not v) + " not reachable from GitHub")
+          sys.exit(0 if ok else 1)
