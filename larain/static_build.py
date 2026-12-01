@@ -117,9 +117,13 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
                       "elev_ft": elev.get(gid), "pfds": pfds[gid], "storm": sid}
             _dump(api / "storm" / sid / f"{gid}.json", detail)
             summary_rows.append({"id": gid, "name": g["name"], "lat": g["lat"], "lon": g["lon"],
-                                 "total_in": r["event_total_in"], "worst_duration": w["duration"],
+                                 "total_in": r["event_total_in"], "worst_duration": w["display"],
                                  "worst_label": w["ri"]["label"], "worst_rank": A.ri_rank(w["ri"]),
                                  "worst_excl_label": w["ri_excl"]["label"], "has_range": w["has_range"],
+                                 # per-duration values for the map's 1/6/12/24/48-hr switch
+                                 "by": {x["display"]: {"depth": x["depth_in"], "label": x["ri"]["label"],
+                                                       "short": A.ri_short(x["ri"]), "rank": A.ri_rank(x["ri"]),
+                                                       "range": x["has_range"]} for x in r["durations"]},
                                  "flags": [f["msg"] for f in r["flags"]]})
             # the gauge's own timing within the storm (for its storm list)
             wet = gs.df[(gs.df["tips"] > 0) & (gs.df["t"] >= a) & (gs.df["t"] <= b)]
@@ -131,7 +135,7 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
                     "depth_in": round(r["event_total_in"], 2), "lumps": int(wet["lump"].sum()),
                     "ongoing": bool(ongoing),
                     "worst": {"label": w["ri"]["label"], "short": A.ri_short(w["ri"]), "rank": A.ri_rank(w["ri"]),
-                              "duration": w["duration"], "has_range": w["has_range"]} if pfds[gid] else None})
+                              "duration": w["display"], "has_range": w["has_range"]} if pfds[gid] else None})
         if not summary_rows:
             continue
         outages = A.county_outages({gid: series[gid].gaps for gid in series}, a, b, min_gauges=OUTAGE_MIN_GAUGES)
@@ -154,7 +158,8 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
               "archive_start": min((A.local(series[g].record_start) for g in series if series[g].record_start is not None),
                                    default=None),
               "noaa_version": next((p["version"] for p in pfds.values() if p), None),
-              "dry_gap_h": DRY_GAP_H, "disclaimer": config.DISCLAIMER}
+              "dry_gap_h": DRY_GAP_H, "disclaimer": config.DISCLAIMER,
+              "durations": [{"key": k, "display": d, "minutes": m} for k, m, d in config.DURATIONS]}
     _dump(api / "status.json", status)
 
     if web_dir and Path(web_dir).exists():

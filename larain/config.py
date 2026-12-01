@@ -34,12 +34,15 @@ ARIS = [1, 2, 5, 10, 25, 50, 100, 200, 500, 1000]
 
 # --- Analysis --------------------------------------------------------------
 # (label used in NOAA table, minutes)
-DURATIONS = [("15-min", 15), ("60-min", 60), ("3-hr", 180), ("6-hr", 360), ("24-hr", 1440)]
+# (NOAA PFDS row label, minutes, display label). Used everywhere: tables, worst RI, map switch.
+DURATIONS = [("60-min", 60, "1-hr"), ("6-hr", 360, "6-hr"), ("12-hr", 720, "12-hr"),
+             ("24-hr", 1440, "24-hr"), ("2-day", 2880, "48-hr")]
+DURATION_DISPLAY = {k: d for k, _, d in DURATIONS}
 HEARTBEAT_GAP_MIN = 75       # gap between records longer than this = missing data
 LUMP_GAP_MIN = 15            # multi-tip row after a gap longer than this = "lump" of unknown timing
 DEFAULT_DRY_GAP_H = 6.0
 MIN_EVENT_DEPTH_IN = 0.04
-PAD_MIN = 1440               # pad event by the longest duration on each side
+PAD_MIN = 2880               # grid padding = longest duration (window placement only; rain outside the storm is excluded)
 STALE_H = 3.0                # gauge with no record in this many hours = offline
 BURST_5MIN_IN = 2.0          # implausible 5-minute depth
 FAR_MI = 4.0                 # warn when nearest gauge is farther than this

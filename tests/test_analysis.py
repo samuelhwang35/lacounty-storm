@@ -72,17 +72,31 @@ def test_lump_detected_and_ranged():
     s, e, depth, tips = gs.lumps[0]
     assert tips == 20 and depth == pytest.approx(0.20)
     assert (e - s) == pd.Timedelta(minutes=90)
-    pf = {"depth_in": {k: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] for k in ["15-min", "60-min", "3-hr", "6-hr", "24-hr"]}}
+    pf = {"depth_in": {k: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] for k in ["60-min", "6-hr", "12-hr", "24-hr", "2-day"]}}
     r = A.analyze_gauge(gs, A.parse_local("2026-11-20T00:30"), A.parse_local("2026-11-20T03:30"), pf, NOW)
-    d15 = next(d for d in r["durations"] if d["duration"] == "15-min")
-    # spread: 0.20 over 90 min -> 0.0333 per 15 min (+ some single tips); never 0.20 in 15 min
-    assert d15["depth_in"] < 0.10
-    assert d15["touches_lump"] or d15["depth_in"] == d15["depth_in_excl"]
-    d3h = next(d for d in r["durations"] if d["duration"] == "3-hr")
-    assert d3h["depth_in"] == pytest.approx(0.26, abs=0.005)
-    assert d3h["depth_in_excl"] == pytest.approx(0.06, abs=0.005)
-    assert d3h["has_range"]
+    d1 = next(d for d in r["durations"] if d["duration"] == "60-min")
+    # spread: 0.20 over 90 min -> ~0.133 in any hour; never the whole 0.20 lump inside one hour
+    assert d1["depth_in"] < 0.15
+    assert d1["touches_lump"] and d1["has_range"]
+    d6 = next(d for d in r["durations"] if d["duration"] == "6-hr")
+    assert d6["depth_in"] == pytest.approx(0.26, abs=0.005)
+    assert d6["depth_in_excl"] == pytest.approx(0.06, abs=0.005)
+    assert d6["has_range"] and d6["display"] == "6-hr"
     assert any("lump" in f["msg"] for f in r["flags"])
+
+
+def test_only_this_storms_rain_counts():
+    # storm A 1:00-1:30 AM (0.06 in); storm B 10:00-10:30 AM (0.10 in). A 48-hr or 24-hr window around
+    # storm B must not include storm A's rain.
+    rows = hourly("11/24/2026", 0, 12, 0.0)
+    rows += [row(f"11/24/2026 1:{m:02d}:00 AM", 0.01) for m in range(5, 31, 5)]
+    rows += [row(f"11/24/2026 10:{m:02d}:00 AM", 0.01) for m in range(3, 31, 3)]
+    gs = dpw.condition("x", rows)
+    r = A.analyze_gauge(gs, A.parse_local("2026-11-24T10:00"), A.parse_local("2026-11-24T10:31"), None, NOW)
+    by = {d["duration"]: d for d in r["durations"]}
+    assert r["event_total_in"] == pytest.approx(0.10)
+    assert by["24-hr"]["depth_in"] == pytest.approx(0.10)
+    assert by["2-day"]["depth_in"] == pytest.approx(0.10) and by["2-day"]["display"] == "48-hr"
 
 
 def test_sliding_window_beats_clock_hour():
@@ -107,8 +121,9 @@ def test_real_ballona_dst_lump():
     evs = A.split_events(gs, 6)
     ev = max(evs, key=lambda e: e["depth"])
     r = A.analyze_gauge(gs, ev["start"], ev["end"], None, NOW)
-    d15 = next(x for x in r["durations"] if x["duration"] == "15-min")
-    assert d15["depth_in"] < 0.15, "lump must not become a 0.20-in 15-minute spike"
+    d1 = next(x for x in r["durations"] if x["duration"] == "60-min")
+    assert d1["touches_lump"] and d1["has_range"], "the DST catch-up lump must be reported as a range"
+    assert d1["depth_in_excl"] < d1["depth_in"]
     assert any("daylight-saving" in f["msg"] for f in r["flags"])
 
 

@@ -29,6 +29,7 @@ SWEEP_DRY_MIN = 170
 WORKERS = 2
 BUDGET_S = 22 * 60
 ELEV_PER_RUN = 5
+PUBLISH_AT_LEAST_MIN = 60
 
 
 def _now() -> pd.Timestamp:
@@ -131,12 +132,19 @@ def run(force=False) -> dict:
         st["last_rain_utc"] = max(tips)
     if mode == "sweep":
         st["last_sweep_utc"] = now.isoformat()
+    # publish (rebuild + deploy) only when there is new data, or at least hourly so the site's
+    # freshness stamp stays honest; runs every 10 min otherwise just check and exit quietly
+    last_pub = st.get("last_publish_utc")
+    publish = force or stats["new_rows"] > 0 or not last_pub or \
+        now - pd.Timestamp(last_pub) >= pd.Timedelta(minutes=PUBLISH_AT_LEAST_MIN)
+    if publish:
+        st["last_publish_utc"] = now.isoformat()
     st.update(last_run_utc=now.isoformat(), last_mode=mode, main_page_ok=bool(main),
               last_run_stats={**stats, "planned": len(todo), "seconds": round(time.time() - t0)})
 
     fill_static_inputs(gauges)
     archive.save_state(st)
-    return st["last_run_stats"] | {"mode": mode, "main_page_ok": bool(main)}
+    return st["last_run_stats"] | {"mode": mode, "main_page_ok": bool(main), "publish": publish}
 
 
 def fill_static_inputs(gauges):

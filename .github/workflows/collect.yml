@@ -1,14 +1,15 @@
 # Collect LA County DPW rain-gauge data into the repo archive, rebuild the static site, publish to Pages.
-# Free for public repositories. Scheduled runs can start a few minutes late when GitHub is busy.
+# Runs every 10 min; publishes only when new data arrived (or at least hourly). Free for public repos.
+# Scheduled runs can start a few minutes late when GitHub is busy.
 name: Collect & publish
 
 on:
   schedule:
-    - cron: "7,37 * * * *"          # every 30 min (off the top of the hour, when GitHub is busiest)
+    - cron: "3,13,23,33,43,53 * * * *"   # every 10 min, off the top of the hour (GitHub's busiest time)
   workflow_dispatch:
     inputs:
       force:
-        description: "Pull every gauge now (ignore cadence)"
+        description: "Pull every gauge now and publish (ignore cadence)"
         type: boolean
         default: false
   push:
@@ -28,6 +29,8 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      publish: ${{ steps.decide.outputs.publish }}
     env:
       LARAIN_DATA: /tmp/larain                    # caches only; the archive itself is data/ in the repo
     steps:
@@ -60,15 +63,22 @@ jobs:
             git push
           fi
 
+      - name: Decide whether to publish
+        id: decide
+        run: echo "publish=${{ github.event_name != 'schedule' || steps.sweep.outputs.publish == 'true' }}" >> "$GITHUB_OUTPUT"
+
       - name: Build site
+        if: steps.decide.outputs.publish == 'true'
         run: python -m larain build --out _site --web web
 
       - uses: actions/upload-pages-artifact@v5
+        if: steps.decide.outputs.publish == 'true'
         with:
           path: _site
 
   deploy:
     needs: collect
+    if: needs.collect.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -1,10 +1,11 @@
-/* StormEvents (static / GitHub Pages) — reads pre-built data from ./api/, no server needed. */
+/* StormEvents (static / GitHub Pages) — one step: enter a location and everything runs.
+   Reads pre-built data from ./api/ (no server). */
 "use strict";
 
-// Self-heal after a deploy: GitHub Pages lets browsers cache index.html (~10 min) while serving the newest
-// app.js. If this script finds an outdated page around it, reload once so the browser revalidates the page.
+// Self-heal after a deploy: Pages lets browsers cache index.html (~10 min) while serving the newest app.js.
+// If this script finds an outdated page around it, reload once so the browser revalidates the page.
 (function ensureFreshPage() {
-  if (document.getElementById("splitter")) { try { sessionStorage.removeItem("se:reloaded"); } catch { /* ignore */ } return; }
+  if (document.getElementById("durSeg")) { try { sessionStorage.removeItem("se:reloaded"); } catch { /* ignore */ } return; }
   let done = false;
   try { done = sessionStorage.getItem("se:reloaded") === "1"; sessionStorage.setItem("se:reloaded", "1"); } catch { /* ignore */ }
   if (!done) { location.reload(); throw new Error("Outdated page cached; reloading."); }
@@ -16,14 +17,21 @@ const fmt = (v, d = 2) => (v == null || isNaN(v) ? "–" : Number(v).toFixed(d))
 const shortName = (n) => String(n || "").replace(/ Precip$/i, "");
 const API = "api/";
 const REPO = "https://github.com/samuelhwang35/lacounty-storm";
+const TZ = "America/Los_Angeles";
+const POLL_MS = 3 * 60 * 1000;
 
 const C = {
   accent: "#256abf", accentDeep: "#17488a", ink: "#0b1220", ink2: "#434c5b", muted: "#8a93a1", rule: "#e8eaee", lump: "#b8c2ce",
   ramp: ["#a9cbf3", "#7eb0ec", "#4f92e2", "#2f78d0", "#225fae", "#1a4b8c", "#0f3365"],
 };
-const CFG = { nGauges: 4, farMi: 4, elevDiffFt: 1000, bbox: [33.28, -118.96, 34.83, -117.64], staleH: 3 };
-const state = { site: null, siteInfo: null, event: null, markers: {}, gauges: [], gmap: {}, status: null, charts: [],
-  result: null, stormMode: false, siteElev: null };
+const CFG = { nGauges: 4, farMi: 4, elevDiffFt: 1000, bbox: [33.28, -118.96, 34.83, -117.64], staleH: 3, minDepth: 0.04 };
+const DURS = ["1-hr", "6-hr", "12-hr", "24-hr", "48-hr"];       // display labels, everywhere
+const DUR_HOURS = { "1-hr": 1, "6-hr": 6, "12-hr": 12, "24-hr": 24, "48-hr": 48 };
+const state = {
+  gauges: [], gmap: {}, status: null, storms: [], markers: {}, charts: [],
+  site: null, siteElev: null, ranked: [], sel: [], siteStorms: [], stormId: null, summary: null, result: null,
+  dur: "24-hr", view: "landing", reqId: 0, followLatest: true,
+};
 
 // ------------------------------------------------------------------ helpers
 const cache = new Map();
@@ -35,7 +43,7 @@ async function getJSON(path) {
   return p;
 }
 function hint(el, msg, err = false) { el.textContent = msg || ""; el.classList.toggle("err", !!err); }
-function busy(btn, on) { btn.classList.toggle("busy", on); btn.disabled = on; }
+function busy(btn, on) { if (!btn) return; btn.classList.toggle("busy", on); btn.disabled = on; }
 function ago(iso) {
   if (!iso) return "never";
   const m = (Date.now() - new Date(iso).getTime()) / 60000;
@@ -48,7 +56,6 @@ function note(level, msg) {
   const ic = { warn: "!", error: "×", info: "i" }[level] || "i";
   return `<div class="note ${esc(level)}"><span class="ic">${ic}</span><div>${esc(msg)}</div></div>`;
 }
-const TZ = "America/Los_Angeles";
 function tlabel(iso, withDate = true) {
   return new Date(iso).toLocaleString("en-US", { timeZone: TZ, ...(withDate ? { month: "short", day: "numeric" } : {}), hour: "numeric", minute: "2-digit" });
 }
@@ -58,6 +65,11 @@ function dparts(iso) {
     key: d.toLocaleDateString("en-US", { timeZone: TZ }) };
 }
 function evRange(a, b) { return `${tlabel(a)} → ${dparts(a).key === dparts(b).key ? tlabel(b, false) : tlabel(b)}`; }
+function dateRange(a, b) {
+  const o = { timeZone: TZ, month: "short", day: "numeric" };
+  const A_ = new Date(a).toLocaleDateString("en-US", o), B_ = new Date(b).toLocaleDateString("en-US", { ...o, year: "numeric" });
+  return dparts(a).key === dparts(b).key ? B_ : `${A_} – ${B_}`;
+}
 function niceT(t) { return t < 10 ? (Math.round(t * 10) / 10).toString() : Math.round(t).toString(); }
 function badgeClass(rank) { return rank >= 50 ? "b3" : rank >= 10 ? "b2" : rank >= 1 ? "b1" : ""; }
 function haversineMi(a, b, c, d) {
@@ -65,16 +77,13 @@ function haversineMi(a, b, c, d) {
   const h = Math.sin(dp / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dl / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
+const disp = (d) => d.display || d.duration;
 
 // ------------------------------------------------------------------ map
 const map = L.map("map", { zoomControl: false }).setView([34.15, -118.3], 9);
 L.control.zoom({ position: "topright" }).addTo(map);
-const usgs = L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
-  { maxZoom: 20, maxNativeZoom: 16, attribution: "Imagery: USGS The National Map" });
-const lariac = L.tileLayer("https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial/MapServer/tile/{z}/{y}/{x}",
-  { maxZoom: 21, maxNativeZoom: 20, attribution: "Imagery: LA County LARIAC" });
-usgs.addTo(map);
-const layerControl = L.control.layers({ "USGS imagery": usgs, "LA County aerial (LARIAC)": lariac }, null, { position: "topright" }).addTo(map);
+L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 20, maxNativeZoom: 16, attribution: "Imagery: USGS The National Map" }).addTo(map);
 L.control.scale({ imperial: true, metric: false, position: "bottomleft" }).addTo(map);
 
 // Hybrid labels: OpenStreetMap vector tiles (OpenFreeMap) rendered client-side by MapLibre GL.
@@ -97,73 +106,85 @@ const LABEL_LAYERS = {
     map.createPane("labels");
     map.getPane("labels").style.zIndex = 350;
     map.getPane("labels").style.pointerEvents = "none";
-    const labels = L.maplibreGL({ style, pane: "labels", interactive: false,
-      attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' });
-    labels.addTo(map);
-    layerControl.addOverlay(labels, "Labels");
+    L.maplibreGL({ style, pane: "labels", interactive: false,
+      attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
   } catch (e) { console.warn("Labels unavailable:", e); }
 })();
 
 let siteMarker = null;
 const linkLayer = L.layerGroup().addTo(map);
 const siteIcon = L.divIcon({ className: "", html: '<div class="site-pin"></div>', iconSize: [20, 20], iconAnchor: [10, 10] });
-const MARKER = {
-  base: { radius: 4.5, color: "#ffffff", weight: 1.5, fillColor: "#0b1220", fillOpacity: 0.55 },
-  compare: { radius: 6.5, color: "#ffffff", weight: 2, fillColor: C.accent, fillOpacity: 1 },
-  primary: { radius: 9, color: "#ffffff", weight: 3, fillColor: C.accent, fillOpacity: 1 },
-};
-function styleMarkers() {
-  const chosen = state.siteInfo ? selectedGaugeIds() : [];
-  const primary = chosen[0];
+
+// ------------------------------------------------------------------ countywide coloring (always on)
+const RI_BINS = [
+  { max: 1, label: "< 1-yr", color: "#e3ebf5" }, { max: 2, label: "1–2-yr", color: "#a9cbf3" }, { max: 10, label: "2–10-yr", color: "#4f92e2" },
+  { max: 25, label: "10–25-yr", color: "#256abf" }, { max: 100, label: "25–100-yr", color: "#17488a" }, { max: Infinity, label: "≥ 100-yr", color: "#0b1220" },
+];
+const NODATA = "#c9ced5";
+const binFor = (r) => RI_BINS.find((b) => r < b.max) || RI_BINS[RI_BINS.length - 1];
+function rowFor(id) { return state.summary ? state.summary._rows.get(id) : null; }
+function colorMap() {
+  const sel = state.sel, primary = sel[0];
   for (const [id, m] of Object.entries(state.markers)) {
-    if (state.stormMode && m._storm) {
-      m.setStyle({ radius: id === primary ? 9 : 6.5, color: chosen.includes(id) ? C.ink : "#ffffff", weight: id === primary ? 3 : 1.5, fillColor: m._storm, fillOpacity: 1 });
-    } else m.setStyle(id === primary ? MARKER.primary : chosen.includes(id) ? MARKER.compare : MARKER.base);
-    if (chosen.includes(id)) m.bringToFront();
+    const row = rowFor(id), v = row && row.by && row.by[state.dur];
+    const fill = v ? binFor(v.rank ?? -1).color : NODATA;
+    const isP = id === primary, isC = sel.includes(id);
+    m.setStyle({ radius: isP ? 10 : isC ? 8 : 6, color: isC ? C.ink : "#ffffff", weight: isP ? 3.5 : isC ? 2.5 : 1.5, fillColor: fill, fillOpacity: 1 });
+    m.setTooltipContent(tipHTML(id));
+    if (isC) m.bringToFront();
   }
 }
-function gaugeTip(g) {
-  const t = g.totals || {};
-  return `<b>${esc(shortName(g.name))}</b><br><span style="color:#8a93a1">ID ${esc(g.id)}${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}</span><br>Last 24 h <b>${fmt(t.h24)} in</b> · Season ${fmt(t.season)} in`;
+function tipHTML(id) {
+  const g = state.gmap[id], row = rowFor(id), v = row && row.by && row.by[state.dur];
+  return `<b>${esc(shortName(g.name))}</b><br>${v ? `${state.dur}: <b>${esc(v.short)}</b> · ${fmt(v.depth)} in<br>Storm total ${fmt(row.total_in)} in` : "No data for this storm"}`;
 }
-function clearResults(msg) {
-  state.result = null;
-  state.reqId = (state.reqId || 0) + 1;            // invalidate any analysis still in flight
-  state.charts.forEach((c) => c.destroy());
-  state.charts = [];
-  $("results").innerHTML = msg ? `<p class="hint" style="font-size:14px">${esc(msg)}</p>` : "";
-  history.replaceState(null, "", location.pathname + location.search);
+function renderLegend() {
+  $("durSeg").innerHTML = DURS.map((d) => `<button type="button" role="radio" aria-checked="${d === state.dur}" data-d="${d}">${d.replace("-hr", "h")}</button>`).join("");
+  $("durSeg").querySelectorAll("button").forEach((b) => (b.onclick = () => setDuration(b.dataset.d)));
+  $("legendBins").innerHTML = RI_BINS.map((b) => `<span class="r"><span class="sw" style="background:${b.color}"></span>${b.label.replace("-yr", "")}</span>`).join("") +
+    `<span class="r"><span class="sw" style="background:${NODATA}"></span>none</span><span class="unit">yr</span>`;
 }
-function setSite(lat, lon, msg) {
-  // a new location invalidates the previous analysis: never leave another site's result on screen
-  state.site = { lat, lon };
-  state.siteElev = null;
-  state.event = null;
-  clearResults("Finding storms near the new location…");
-  if (!siteMarker) {
-    siteMarker = L.marker([lat, lon], { icon: siteIcon, draggable: true, title: "Project site", zIndexOffset: 1000 }).addTo(map);
-    siteMarker.on("dragend", () => { const p = siteMarker.getLatLng(); setSite(p.lat, p.lng, "Pin moved ·"); findStorms(); });
-  } else siteMarker.setLatLng([lat, lon]);
-  hint($("locStatus"), `${msg ? msg + " " : ""}${lat.toFixed(5)}, ${lon.toFixed(5)}`);
-  $("btnSite").disabled = false;
+function setDuration(d) {
+  state.dur = d;
+  renderLegend();
+  colorMap();
+  if (state.view === "landing") renderLanding();
 }
-map.on("click", (e) => { setSite(e.latlng.lat, e.latlng.lng, "Map point ·"); findStorms(); });
 
-// ------------------------------------------------------------------ boot: gauges + status
+// gauge popups: numbers for the current storm + "Cite this gauge" (never moves the site)
+function popupHTML(id) {
+  const g = state.gmap[id], row = rowFor(id), v = row && row.by && row.by[state.dur];
+  const cited = state.sel[0] === id;
+  return `<div class="gpop"><div class="t">${esc(shortName(g.name))}</div>
+    <div class="m">ID ${esc(g.id)}${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}${state.site ? ` · ${fmt(haversineMi(state.site.lat, state.site.lon, g.lat, g.lon), 1)} mi from site` : ""}</div>
+    ${row ? `<div class="g"><span>Storm total</span><b>${fmt(row.total_in)} in</b><span>${state.dur}</span><b>${esc(v ? v.short : "–")}</b><span>Worst</span><b>${esc(row.worst_label)} · ${esc(row.worst_duration)}</b></div>` : `<div class="m">No record for this storm.</div>`}
+    ${state.site ? (cited ? `<span class="cited">Cited gauge</span>` : `<button class="btn btn-sm" type="button" data-cite="${esc(id)}">Cite this gauge</button>`) : `<button class="btn btn-sm" type="button" data-here="${esc(id)}">Analyze at this gauge</button>`}</div>`;
+}
+map.on("popupopen", (e) => {
+  const el = e.popup.getElement();
+  el.querySelector("[data-cite]")?.addEventListener("click", (ev) => { map.closePopup(); cite(ev.currentTarget.dataset.cite); });
+  el.querySelector("[data-here]")?.addEventListener("click", (ev) => {
+    const g = state.gmap[ev.currentTarget.dataset.here]; map.closePopup(); runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}` });
+  });
+});
+
+// ------------------------------------------------------------------ boot
 async function boot() {
   try {
-    const [gauges, status] = await Promise.all([getJSON("gauges.json"), getJSON("status.json")]);
-    state.gauges = gauges;
-    state.status = status;
+    const [gauges, status, storms] = await Promise.all([getJSON("gauges.json"), getJSON("status.json"), getJSON("storms.json")]);
+    state.gauges = gauges; state.status = status; state.storms = storms;
     gauges.forEach((g) => (state.gmap[g.id] = g));
     for (const g of gauges) {
-      const m = L.circleMarker([g.lat, g.lon], MARKER.base).addTo(map);
-      m.bindTooltip(gaugeTip(g), { direction: "top", offset: [0, -4] });
-      m.on("click", (e) => { L.DomEvent.stopPropagation(e); setSite(g.lat, g.lon, `At ${shortName(g.name)} ·`); findStorms(); });
+      const m = L.circleMarker([g.lat, g.lon], { radius: 6, color: "#fff", weight: 1.5, fillColor: NODATA, fillOpacity: 1 }).addTo(map);
+      m.bindTooltip(tipHTML(g.id), { direction: "top", offset: [0, -4] });
+      m.bindPopup(() => popupHTML(g.id), { maxWidth: 280 });
+      m.on("click", (e) => L.DomEvent.stopPropagation(e));
       state.markers[g.id] = m;
     }
+    renderLegend();
     renderStatus();
-    if (!(await applyPermalink())) renderIntro();
+    if (!(await applyPermalink())) await showLanding();
+    setInterval(poll, POLL_MS);
   } catch (e) {
     $("results").innerHTML = note("error", "Could not load the data files: " + e.message);
   }
@@ -171,14 +192,55 @@ async function boot() {
 function renderStatus() {
   const s = state.status, c = s.collector || {};
   const chip = $("archiveChip");
-  chip.classList.toggle("live", !!c.last_run_utc && (Date.now() - new Date(c.last_run_utc)) < 45 * 60000);
-  $("archiveText").textContent = `${s.n_gauges} gauges · updated ${ago(s.data_as_of_utc)}`;
-  chip.title = `Public archive: ${s.n_records.toLocaleString()} records since ${s.archive_start ? tlabel(s.archive_start) : "–"}\n` +
-    `${s.n_storms} storms detected (${s.dry_gap_h}-h dry gap)\nCollector: ${c.last_mode || "–"}, ${ago(c.last_run_utc)}` +
-    `${c.main_page_ok === false ? "\nDPW main page was incomplete on the last run (polite sweep mode)" : ""}`;
+  chip.classList.toggle("live", !!c.last_run_utc && (Date.now() - new Date(c.last_run_utc)) < 30 * 60000);
+  $("archiveText").textContent = `Latest data ${ago(s.data_as_of_utc)}`;
+  chip.title = `Public archive: ${s.n_gauges} gauges, ${s.n_records.toLocaleString()} records since ${s.archive_start ? tlabel(s.archive_start) : "–"}\n` +
+    `${s.n_storms} storms detected (${s.dry_gap_h}-h dry gap)\nCollector checks DPW every 10 min; last run ${ago(c.last_run_utc)} (${c.last_mode || "–"})`;
+}
+async function loadStorm(sid) {
+  const s = await getJSON(`storm/${sid}/summary.json`);
+  s._rows = new Map(s.gauges.map((r) => [r.id, r]));
+  state.stormId = sid;
+  state.summary = s;
+  colorMap();
+  return s;
 }
 
-// ------------------------------------------------------------------ location
+// ------------------------------------------------------------------ landing: latest storm, live
+async function showLanding() {
+  state.view = "landing";
+  if (!state.storms.length) { $("results").innerHTML = note("info", "No storms in the archive yet."); return; }
+  await loadStorm(state.storms[0].id);
+  renderLanding();
+}
+function renderLanding() {
+  const s = state.summary, st = state.storms[0];
+  if (!s) return;
+  const rows = s.gauges.filter((r) => r.by && r.by[state.dur]).sort((a, b) => b.by[state.dur].rank - a.by[state.dur].rank);
+  const top = rows[0], tv = top && top.by[state.dur];
+  const wet = s.gauges.filter((r) => r.total_in >= CFG.minDepth).length;
+  const raining = state.gauges.filter((g) => (g.totals.h1 || 0) > 0).length;
+  const headline = !tv ? "Latest storm" : tv.label.startsWith(">") ? `Beyond NOAA's <em>1,000-year</em> ${state.dur} depth`
+    : tv.label === "< 1-yr" ? `Below <em>1-year</em> ${state.dur} rain` : `Up to <em>≈ ${niceT(tv.rank)}-year</em> ${state.dur} rain`;
+  const max = Math.max(0.01, ...rows.slice(0, 8).map((r) => r.by[state.dur].depth));
+  $("results").innerHTML = `<div class="landing fade-in">
+    <div class="hero"><div>
+      <div class="kicker">Latest storm · ${esc(dateRange(s.start, s.end))}${s.ongoing ? " · in progress" : ""}</div>
+      <h1>${headline}</h1>
+      <p class="deck">${top ? `Most severe at <b>${esc(shortName(top.name))}</b>: ${fmt(tv.depth)} in over ${state.dur} (${esc(tv.short)}), ${fmt(top.total_in)} in storm total. ` : ""}${wet} of ${state.gauges.length} gauges recorded rain this storm; ${raining} in the hour before ${esc(tlabel(state.status.data_as_of_utc))}. <b>Enter a project address above</b> to see what this storm did at the site.</p>
+    </div></div>
+    <section class="sec">${secHead("", `Most severe gauges · ${state.dur}`, "Click a gauge to analyze the storm there. Switch the duration on the map legend.")}
+      <div class="wet">${rows.slice(0, 8).map((r) => `<span class="nm" data-g="${esc(r.id)}">${esc(shortName(r.name))}</span><span class="b"><span style="width:${(100 * r.by[state.dur].depth) / max}%"></span></span><span class="badge ${badgeClass(r.by[state.dur].rank)}">${esc(r.by[state.dur].short)}</span>`).join("")}</div>
+    </section>
+    <footer class="colophon"><div><b>Source</b><br>LA County Public Works gauge telemetry, archived in <a href="${REPO}" target="_blank" rel="noopener">the open repository</a> · NOAA Atlas 14</div><div><b>Limitations</b><br>${esc(state.status.disclaimer)}</div></footer>
+  </div>`;
+  $("results").querySelectorAll(".nm").forEach((el) => (el.onclick = () => {
+    const g = state.gmap[el.dataset.g];
+    runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}`, storm: st.id });
+  }));
+}
+
+// ------------------------------------------------------------------ location input
 function parseCoords(text) {
   const s = text.trim(), warn = [];
   const nums = (s.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
@@ -193,7 +255,7 @@ function parseCoords(text) {
   if (lon > 100) { lon = -lon; warn.push("Assumed west longitude."); }
   return { lat, lon, warn };
 }
-function looksLikeCoords(s) { return /^[\s\-+0-9.,°'"NSEWnsewdms:]+$/.test(s) && (s.match(/\d+(\.\d+)?/g) || []).length >= 2; }
+const looksLikeCoords = (s) => /^[\s\-+0-9.,°'"NSEWnsewdms:]+$/.test(s) && (s.match(/\d+(\.\d+)?/g) || []).length >= 2;
 async function locate() {
   const q = $("locInput").value.trim();
   $("locMatches").innerHTML = "";
@@ -201,45 +263,43 @@ async function locate() {
   const btn = $("btnLocate");
   busy(btn, true);
   try {
-    if (looksLikeCoords(q)) {
-      const c = parseCoords(q);
-      setSite(c.lat, c.lon, c.warn.join(" "));
-      map.setView([c.lat, c.lon], 14);
-      findStorms();
-      return;
-    }
+    if (looksLikeCoords(q)) { const c = parseCoords(q); await runSite(c.lat, c.lon, { label: c.warn.join(" ") || "Coordinates" }); return; }
     hint($("locStatus"), "Searching…");
     const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=us&viewbox=-119.0,34.9,-117.6,33.3&q=" + encodeURIComponent(q);
     const res = await (await fetch(url, { headers: { "Accept-Language": "en" } })).json();
-    if (!res.length) { hint($("locStatus"), "No match. Try a simpler address or coordinates, or click the map.", true); return; }
-    // de-duplicate (Nominatim often returns the same address as both a building and an address point)
-    const seen = new Set(), matches = [];
+    if (!res.length) { hint($("locStatus"), "No match. Try a simpler address, coordinates, or click the map.", true); return; }
+    const matches = [];
     for (const r of res) {
       const m = { address: r.display_name, lat: +r.lat, lon: +r.lon };
-      const key = m.address + "|" + m.lat.toFixed(3) + "," + m.lon.toFixed(3);
-      if (!seen.has(key) && !matches.some((x) => x.address === m.address && haversineMi(x.lat, x.lon, m.lat, m.lon) < 0.1)) { seen.add(key); matches.push(m); }
+      if (!matches.some((x) => x.address === m.address && haversineMi(x.lat, x.lon, m.lat, m.lon) < 0.1)) matches.push(m);
     }
     if (matches.length === 1) { pickMatch(matches[0]); return; }
-    hint($("locStatus"), "Select a match (search by OpenStreetMap Nominatim):");
+    hint($("locStatus"), "Select a match:");
     for (const m of matches) {
       const b = document.createElement("button");
       const dup = matches.filter((x) => x.address === m.address).length > 1;
-      b.type = "button"; b.textContent = m.address + (dup ? `  (${m.lat.toFixed(4)}, ${m.lon.toFixed(4)})` : ""); b.onclick = () => pickMatch(m);
+      b.type = "button"; b.textContent = m.address + (dup ? `  (${m.lat.toFixed(4)}, ${m.lon.toFixed(4)})` : "");
+      b.onclick = () => pickMatch(m);
       $("locMatches").appendChild(b);
     }
   } catch (e) { hint($("locStatus"), e.message, true); }
   finally { busy(btn, false); }
 }
-function pickMatch(m) {
-  $("locMatches").innerHTML = "";
-  setSite(m.lat, m.lon, m.address.split(",").slice(0, 3).join(",") + " ·");
-  map.setView([m.lat, m.lon], 15);
-  findStorms();
-}
+function pickMatch(m) { $("locMatches").innerHTML = ""; runSite(m.lat, m.lon, { label: m.address.split(",").slice(0, 3).join(","), zoom: 14 }); }
 $("btnLocate").onclick = locate;
 $("locInput").addEventListener("keydown", (e) => { if (e.key === "Enter") locate(); });
+$("btnLocateMe").onclick = () => {
+  if (!navigator.geolocation) { hint($("locStatus"), "Location isn't available in this browser.", true); return; }
+  const btn = $("btnLocateMe");
+  busy(btn, true);
+  navigator.geolocation.getCurrentPosition(
+    (p) => { busy(btn, false); runSite(p.coords.latitude, p.coords.longitude, { label: "Your location", zoom: 14 }); },
+    (err) => { busy(btn, false); hint($("locStatus"), "Couldn't get your location: " + err.message, true); },
+    { enableHighAccuracy: true, timeout: 15000 });
+};
+map.on("click", (e) => runSite(e.latlng.lat, e.latlng.lng, { label: "Map point" }));
 
-// ------------------------------------------------------------------ site overview (client-side)
+// ------------------------------------------------------------------ the one step: site -> gauges -> storm -> analysis
 function gaugeOk(g) {
   if (!g.last_record_utc) return false;
   const ref = g.last_pull_utc ? new Date(g.last_pull_utc) : new Date(state.status.data_as_of_utc);
@@ -252,123 +312,68 @@ function siteWarnings(lat, lon, nearestMi) {
   if (nearestMi > CFG.farMi) w.push(`Nearest DPW gauge is ${nearestMi.toFixed(1)} mi away; rainfall at the site may differ substantially.`);
   return w;
 }
-async function findStorms(opts = {}) {
-  if (!state.site) return;
-  const btn = $("btnSite");
-  busy(btn, true);
-  try {
-    const { lat, lon } = state.site;
-    const ranked = state.gauges.map((g) => ({ ...g, distance_mi: haversineMi(lat, lon, g.lat, g.lon), ok: gaugeOk(g) }))
-      .sort((a, b) => a.distance_mi - b.distance_mi);
-    const chosen = ranked.filter((g) => g.ok).slice(0, CFG.nGauges);
-    const primary = chosen[0];
-    const gs = primary ? await getJSON(`gauge/${primary.id}.json`) : { storms: [] };
-    state.siteInfo = { gauges: chosen, primary_id: primary && primary.id, events: gs.storms, warnings: siteWarnings(lat, lon, ranked[0].distance_mi) };
-    renderSite(state.siteInfo, opts);
-    hint($("siteStatus"), gs.storms.length ? "" : "No storms at the nearest gauge in the archive.");
-  } catch (e) { hint($("siteStatus"), e.message, true); }
-  finally { busy(btn, false); }
+async function runSite(lat, lon, opts = {}) {
+  state.view = "site";
+  state.site = { lat, lon };
+  state.siteElev = null;
+  const token = ++state.reqId;
+  if (!siteMarker) {
+    siteMarker = L.marker([lat, lon], { icon: siteIcon, draggable: true, title: "Project site", zIndexOffset: 1000 }).addTo(map);
+    siteMarker.on("dragend", () => { const p = siteMarker.getLatLng(); runSite(p.lat, p.lng, { label: "Pin moved" }); });
+  } else siteMarker.setLatLng([lat, lon]);
+  hint($("locStatus"), `${opts.label ? opts.label + " · " : ""}${lat.toFixed(5)}, ${lon.toFixed(5)}`);
+  $("results").innerHTML = `<p class="hint" style="font-size:14px">Finding the latest storm at this location…</p>`;
+  state.ranked = state.gauges.map((g) => ({ ...g, distance_mi: haversineMi(lat, lon, g.lat, g.lon), ok: gaugeOk(g) }))
+    .sort((a, b) => a.distance_mi - b.distance_mi);
+  const okIds = state.ranked.filter((g) => g.ok).map((g) => g.id);
+  state.sel = opts.ids && opts.ids.length ? opts.ids.filter((id) => state.gmap[id]) : okIds.slice(0, CFG.nGauges);
+  state.warnings = siteWarnings(lat, lon, state.ranked[0].distance_mi);
+  drawLinks();
+  fitToSelection(opts.zoom);
+  await loadSiteStorms(opts.storm, token);
 }
-$("btnSite").onclick = () => findStorms();
-
-async function primaryChanged(id) {
-  const keep = state.event && state.event.storm;
-  const gs = await getJSON(`gauge/${id}.json`);
-  state.siteInfo.primary_id = id;
-  state.siteInfo.events = gs.storms;
-  renderEvents(state.siteInfo, { storm: keep });   // stay on the same storm if this gauge recorded it
+async function loadSiteStorms(wantStorm, token = state.reqId) {
+  const gs = await getJSON(`gauge/${state.sel[0]}.json`).catch(() => ({ storms: [] }));
+  if (token !== state.reqId) return;
+  state.siteStorms = gs.storms || [];
+  const sid = wantStorm || (state.siteStorms[0] && state.siteStorms[0].storm) || (state.storms[0] && state.storms[0].id);
+  state.followLatest = !wantStorm || sid === (state.siteStorms[0] && state.siteStorms[0].storm);
+  if (!sid) { $("results").innerHTML = note("info", "No storms recorded at the nearest gauge in the archive."); return; }
+  await analyze(sid, { token });
 }
-function renderSite(d, opts = {}) {
-  $("siteWarnings").innerHTML = d.warnings.map((w) => note("warn", w)).join("");
-  let gh = `<div class="sublabel"><span class="kicker">Nearest gauges</span><span class="kicker">cite · compare</span></div><div class="rows">`;
-  d.gauges.forEach((g) => {
-    const bucket = g.bucket_in ? (g.bucket_in > 0.02 ? "1 mm bucket" : "0.01 in bucket") : "";
-    const checked = !opts.gauges || opts.gauges.includes(g.id);
-    gh += `<label class="row g-row">
-      <span class="ctrls"><input type="radio" name="primary" value="${esc(g.id)}" ${g.id === (opts.primary || d.primary_id) ? "checked" : ""} aria-label="Cite this gauge">
-      <input type="checkbox" class="cmp" value="${esc(g.id)}" ${checked ? "checked" : ""} aria-label="Compare"></span>
-      <span><div class="t1">${esc(shortName(g.name))}</div><div class="t2">${fmt(g.distance_mi, 1)} mi${bucket ? " · " + bucket : ""}${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}</div></span>
-      <span class="fresh">${ago(g.last_pull_utc)}</span></label>`;
-  });
-  $("gaugeList").innerHTML = gh + `</div>`;
-  $("gaugeList").querySelectorAll("input").forEach((i) => i.addEventListener("change", (e) => {
-    styleMarkers(); drawLinks();
-    if (e.target.name === "primary") {
-      const cb = $("gaugeList").querySelector(`input.cmp[value="${e.target.value}"]`); if (cb) cb.checked = true;
-      primaryChanged(e.target.value);              // reloads that gauge's storms, then re-analyses
-    } else if (state.event) analyzeStorm({ silent: true });   // comparison set changed
-  }));
-  renderEvents(d, opts);
-  styleMarkers();
-  drawLinks(!opts.noFit);
-}
-function renderEvents(d, opts = {}) {
-  const el = $("eventList");
-  const maxD = Math.max(0.01, ...d.events.map((e) => e.depth_in));
-  const pname = shortName((state.gmap[d.primary_id] || {}).name || "primary gauge");
-  let eh = `<div class="sublabel"><span class="kicker">Storms at ${esc(pname)}</span><span class="kicker">${d.events.length}</span></div>`;
-  if (!d.events.length) eh += `<p class="hint">No storms recorded at this gauge.</p>`;
-  else {
-    eh += `<div class="rows">`;
-    d.events.forEach((ev, i) => {
-      const p = dparts(ev.start), sameDay = dparts(ev.start).key === dparts(ev.end).key;
-      const chips = (ev.ongoing ? '<span class="chip warn">Ongoing</span>' : "") + (ev.lumps ? '<span class="chip">Delayed data</span>' : "");
-      const w = ev.worst;
-      eh += `<div class="row e-row" data-ev="${i}" tabindex="0" role="button" aria-label="Storm ${esc(evRange(ev.start, ev.end))}">
-        <div class="e-date"><div class="d">${p.day}</div><div class="m">${p.mon}</div></div>
-        <div class="e-main"><div class="depth">${fmt(ev.depth_in)} in<small>${fmt(ev.duration_h, 1)} h · ${esc(tlabel(ev.start, false))}${sameDay ? "" : " → " + esc(tlabel(ev.end))}</small>${chips ? `<span class="tagline">${chips}</span>` : ""}</div>
-          <div class="e-bar"><span style="width:${(100 * ev.depth_in) / maxD}%"></span></div></div>
-        ${w ? `<span class="badge ${badgeClass(w.rank)}" title="Worst recurrence interval: ${esc(w.label)} at ${esc(w.duration)}">${esc(w.short)}</span>` : "<span></span>"}</div>`;
-    });
-    eh += `</div>`;
-  }
-  el.innerHTML = eh;
-  el.querySelectorAll(".row").forEach((it) => {
-    const pick = () => { selectEvent(d.events[+it.dataset.ev], it); if (isMobile()) setPanel(false); };   // phones: reveal results
-    it.onclick = pick;
-    it.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
-  });
-  $("stepAnalyze").classList.remove("hidden");
-  const idx = opts.storm ? d.events.findIndex((e) => e.storm === opts.storm) : 0;
-  if (d.events.length) selectEvent(d.events[Math.max(0, idx)], el.querySelector(`.row[data-ev="${Math.max(0, idx)}"]`));
-  else clearResults("No storms recorded at this gauge in the archive.");
-}
-function drawLinks(fit = false) {
+function drawLinks() {
   linkLayer.clearLayers();
-  if (!state.site || !state.siteInfo) return;
-  const ids = selectedGaugeIds();
-  const gs = state.siteInfo.gauges.filter((g) => ids.includes(g.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
-  gs.forEach((g, i) => L.polyline([[state.site.lat, state.site.lon], [g.lat, g.lon]],
-    { color: i === 0 ? C.accent : "#ffffff", weight: i === 0 ? 3 : 1.5, dashArray: i === 0 ? null : "3 6", opacity: 0.95, interactive: false }).addTo(linkLayer));
-  if (fit && gs.length) map.fitBounds(L.latLngBounds([[state.site.lat, state.site.lon], ...gs.map((g) => [g.lat, g.lon])]).pad(0.35));
+  if (!state.site) return;
+  state.sel.forEach((id, i) => {
+    const g = state.gmap[id];
+    L.polyline([[state.site.lat, state.site.lon], [g.lat, g.lon]],
+      { color: i === 0 ? C.accent : "#ffffff", weight: i === 0 ? 3 : 1.5, dashArray: i === 0 ? null : "3 6", opacity: 0.95, interactive: false }).addTo(linkLayer);
+  });
 }
-async function selectEvent(ev, el) {
-  document.querySelectorAll("#eventList .row").forEach((x) => x.classList.remove("sel"));
-  if (el) el.classList.add("sel");
-  state.event = ev;
-  updateFab();
-  $("stormWindow").innerHTML = `<div class="kicker">Countywide storm window</div><b>${esc(ev.storm)}</b><p class="hint">Loading…</p>`;
-  try {
-    const s = await getJSON(`storm/${ev.storm}/summary.json`);
-    if (state.event !== ev) return;                // user already picked something else
-    ev.window = s;
-    $("stormWindow").innerHTML = `<div class="kicker">Countywide storm window</div><b>${esc(evRange(s.start, s.end))}</b>
-      <p class="hint">${fmt(s.duration_h, 1)} h · every gauge is analysed over this same window, padded 24 h for the longest duration.</p>`;
-  } catch { /* summary may be missing for tiny storms */ }
-  analyzeStorm({ silent: true });                  // results always follow the selected site + storm
+function fitToSelection(zoom) {
+  if (!state.site) return;
+  const pts = [[state.site.lat, state.site.lon], ...state.sel.map((id) => [state.gmap[id].lat, state.gmap[id].lon])];
+  map.invalidateSize({ pan: false });
+  map.fitBounds(L.latLngBounds(pts).pad(0.35), { maxZoom: zoom || 14, animate: false });   // snap: avoids a half-finished zoom if more actions follow
 }
-function selectedGaugeIds() {
-  const p = document.querySelector("input[name=primary]:checked");
-  const cmp = [...document.querySelectorAll("input.cmp:checked")].map((c) => c.value);
-  return p ? [p.value, ...cmp.filter((x) => x !== p.value)] : cmp;
+async function cite(id) {
+  if (!state.site) return;
+  const rest = state.sel.filter((x) => x !== id);
+  state.sel = [id, ...rest].slice(0, Math.max(CFG.nGauges, state.sel.includes(id) ? state.sel.length : CFG.nGauges));
+  drawLinks();
+  const keep = state.stormId;
+  const token = ++state.reqId;
+  const gs = await getJSON(`gauge/${id}.json`).catch(() => ({ storms: [] }));
+  if (token !== state.reqId) return;
+  state.siteStorms = gs.storms || [];
+  await analyze(keep, { token, silent: true });
 }
 
 // ------------------------------------------------------------------ analysis (assembled from pre-built files)
 async function siteElevation() {
-  // USGS EPQS can be slow: never let it hold up results (3-s limit; the elevation check is skipped if it times out)
   if (state.siteElev != null || !state.site) return state.siteElev;
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 3000);
+  const timer = setTimeout(() => ctl.abort(), 3000);     // USGS can be slow: never hold up results
   try {
     const r = await (await fetch(`https://epqs.nationalmap.gov/v1/json?x=${state.site.lon}&y=${state.site.lat}&units=Feet&wkid=4326&includeDate=false`, { signal: ctl.signal })).json();
     const v = +r.value;
@@ -377,22 +382,19 @@ async function siteElevation() {
   finally { clearTimeout(timer); }
   return state.siteElev;
 }
-async function analyzeStorm(opts = {}) {
-  if (!state.event) return;
-  const ids = selectedGaugeIds();
-  if (!ids.length) { hint($("stormStatus"), "Select at least one gauge.", true); return; }
-  const btn = $("btnAnalyze");
-  busy(btn, true);
-  const token = state.reqId = (state.reqId || 0) + 1;   // only the latest request may render
+async function analyze(sid, opts = {}) {
+  const token = opts.token ?? ++state.reqId;
+  const prev = state.result;
   try {
-    const sid = state.event.storm;
-    const [summary, siteElev, ...files] = await Promise.all([getJSON(`storm/${sid}/summary.json`), siteElevation(),
+    const ids = state.sel;
+    const [summary, siteElev, ...files] = await Promise.all([loadStorm(sid), siteElevation(),
       ...ids.map((id) => getJSON(`storm/${sid}/${id}.json`).catch(() => null))]);
-    const info = Object.fromEntries(state.siteInfo.gauges.map((g) => [g.id, g]));
+    if (token !== state.reqId) return;
+    const ranked = Object.fromEntries(state.ranked.map((g) => [g.id, g]));
     const gauges = ids.map((id, i) => {
-      const meta = info[id] || state.gmap[id], f = files[i];
+      const meta = ranked[id] || state.gmap[id], f = files[i];
       const base = { id, name: meta.name, short: meta.short, distance_mi: meta.distance_mi, elev_ft: meta.elev_ft, bucket_in: meta.bucket_in };
-      if (!f) return { ...base, error: "No record at this gauge for this storm window." };
+      if (!f) return { ...base, error: "No record at this gauge for this storm." };
       const g = { ...f, ...base, flags: [...(f.flags || [])] };
       if (siteElev != null && g.elev_ft != null && Math.abs(siteElev - g.elev_ft) > CFG.elevDiffFt)
         g.flags.push({ level: "warn", msg: `Gauge elevation (${Math.round(g.elev_ft)} ft) differs from the site (${Math.round(siteElev)} ft) by more than ${CFG.elevDiffFt} ft.` });
@@ -400,7 +402,7 @@ async function analyzeStorm(opts = {}) {
       return g;
     });
     const valid = gauges.filter((g) => g.durations && g.durations.length);
-    valid.forEach((g) => {   // neighbour comparison
+    valid.forEach((g) => {
       const others = valid.filter((o) => o !== g).map((o) => o.event_total_in).sort((a, b) => a - b);
       if (others.length < 2) return;
       const med = others.length % 2 ? others[(others.length - 1) / 2] : (others[others.length / 2 - 1] + others[others.length / 2]) / 2;
@@ -409,55 +411,39 @@ async function analyzeStorm(opts = {}) {
     });
     const p = valid[0];
     if (p) extremeCheck(p, valid.slice(1));
-    let headline = null;
-    if (p) {
-      const d = Object.fromEntries(p.durations.map((x) => [x.duration, x]));
-      headline = { gauge_id: p.id, gauge_name: p.name, distance_mi: p.distance_mi, event_total_in: p.event_total_in, event_total_excl_in: p.event_total_excl_in,
-        peak15: d["15-min"], peak60: d["60-min"], d24: d["24-hr"], worst: p.worst, ongoing: summary.ongoing };
-    }
-    const result = { mode: "static", storm: sid, event: { start: summary.start, end: summary.end, duration_h: summary.duration_h }, headline, gauges,
-      site: { ...state.site, elev_ft: siteElev }, site_warnings: state.siteInfo.warnings, outages: summary.outages || [],
+    const result = { storm: sid, event: { start: summary.start, end: summary.end, duration_h: summary.duration_h, ongoing: summary.ongoing },
+      gauges, primary: p, site: { ...state.site, elev_ft: siteElev }, site_warnings: state.warnings || [], outages: summary.outages || [],
       disclaimer: state.status.disclaimer, noaa_version: (p && p.pfds && p.pfds.version) || state.status.noaa_version,
       analyzed_at: state.status.data_as_of_utc };
-    if (token !== state.reqId) return;               // a newer request superseded this one
-    renderResults(result, opts);
+    renderResults(result, prev);
     writePermalink();
   } catch (e) { if (token === state.reqId) $("results").innerHTML = note("error", e.message); }
-  finally { if (token === state.reqId) busy(btn, false); }
 }
-
-// Extreme-value QC: anything beyond NOAA's 100-yr depth must be verified before it is cited.
-// NOAA's long-return-period estimates are the least certain part of the table, and a single
-// gauge can malfunction, so report whether nearby gauges corroborate it.
 function extremeCheck(p, others) {
   const worst = p.durations.reduce((a, b) => ((b.ri.value || 0) > (a.ri.value || 0) ? b : a), p.durations[0]);
   if (!worst || !(worst.ri.value >= 100)) return;
   const peers = others.map((g) => g.durations.find((x) => x.duration === worst.duration)).filter(Boolean);
   const strong = peers.filter((x) => (x.ri.value || 0) >= 25).length;
-  const verdict = !peers.length ? "No comparison gauges are selected, so it cannot be corroborated here."
-    : strong ? `${strong} of ${peers.length} selected nearby gauge(s) also exceeded the 25-yr depth at this duration, so the reading is corroborated.`
-    : `None of the ${peers.length} selected nearby gauge(s) exceeded the 25-yr depth at this duration, so it is NOT corroborated: treat with caution and check the raw record.`;
-  p.flags.unshift({ level: "warn", msg: `Extreme value: the ${worst.duration} depth (${fmt(worst.depth_in)} in) is beyond NOAA's 100-year estimate (${worst.ri.label}). ${verdict} NOAA's estimates are least certain at these return periods; verify against the raw gauge record (Download data) before citing.` });
+  const verdict = !peers.length ? "No comparison gauges are available, so it cannot be corroborated here."
+    : strong ? `${strong} of ${peers.length} nearby gauge(s) also exceeded the 25-yr depth at this duration, so the reading is corroborated.`
+    : `None of the ${peers.length} nearby gauge(s) exceeded the 25-yr depth at this duration, so it is NOT corroborated: treat with caution and check the raw record.`;
+  p.flags.unshift({ level: "warn", msg: `Extreme value: the ${disp(worst)} depth (${fmt(worst.depth_in)} in) is beyond NOAA's 100-year estimate (${worst.ri.label}). ${verdict} NOAA's estimates are least certain at these return periods; verify against the raw gauge record (Download data) before citing.` });
 }
-$("btnAnalyze").onclick = () => analyzeStorm();
 
-// ------------------------------------------------------------------ permalinks + download
+// ------------------------------------------------------------------ permalinks, download, refresh
 function writePermalink() {
-  if (!state.site || !state.event) return;
-  const ids = selectedGaugeIds();
-  const h = `site=${state.site.lat.toFixed(5)},${state.site.lon.toFixed(5)}&storm=${state.event.storm}&g=${ids.join(",")}`;
-  history.replaceState(null, "", "#" + h);
+  if (!state.site || !state.stormId) return;
+  history.replaceState(null, "", `#site=${state.site.lat.toFixed(5)},${state.site.lon.toFixed(5)}&storm=${state.stormId}&g=${state.sel.join(",")}`);
 }
 async function applyPermalink() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (!h.get("site")) return false;
   const [lat, lon] = h.get("site").split(",").map(Number);
   if (!isFinite(lat) || !isFinite(lon)) return false;
-  setSite(lat, lon, "Shared link ·");
-  // selecting the linked storm triggers the analysis automatically
-  await findStorms({ storm: h.get("storm"), gauges: (h.get("g") || "").split(",").filter(Boolean), primary: (h.get("g") || "").split(",")[0] || null });
+  await runSite(lat, lon, { label: "Shared link", storm: h.get("storm") || null, ids: (h.get("g") || "").split(",").filter(Boolean) });
   return true;
 }
+const linkIcon = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2L10 5.8M11.5 8.5a3 3 0 0 0-4.2 0L4.7 11.1a3 3 0 0 0 4.2 4.2l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 async function copyLink(btn) {
   writePermalink();
   try { await navigator.clipboard.writeText(location.href); btn.textContent = "Link copied"; }
@@ -468,14 +454,34 @@ function downloadData() {
   const d = state.result;
   if (!d) return;
   const out = { generated: new Date().toISOString(), source: REPO, permalink: location.href, ...d };
-  const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+  delete out.primary;
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }));
   a.download = `storm-${d.storm}-${d.site.lat.toFixed(4)}_${d.site.lon.toFixed(4)}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
 }
-const linkIcon = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2L10 5.8M11.5 8.5a3 3 0 0 0-4.2 0L4.7 11.1a3 3 0 0 0 4.2 4.2l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+// live updates: check for a newer archive build; refresh results + map in place
+async function poll(force = false) {
+  try {
+    const s = await (await fetch(API + "status.json", { cache: "no-store" })).json();
+    if (!force && state.status && s.data_as_of_utc === state.status.data_as_of_utc) { renderStatus(); return false; }
+    cache.clear();
+    const [gauges, storms] = await Promise.all([getJSON("gauges.json"), getJSON("storms.json")]);
+    state.status = s; state.storms = storms; state.gauges = gauges;
+    gauges.forEach((g) => (state.gmap[g.id] = g));
+    renderStatus();
+    if (state.view === "landing") await showLanding();
+    else if (state.site) {
+      const gs = await getJSON(`gauge/${state.sel[0]}.json`).catch(() => ({ storms: [] }));
+      state.siteStorms = gs.storms || [];
+      // stay on the most recent storm if that's what the user is watching (a new storm may have started)
+      const sid = state.followLatest && state.siteStorms[0] ? state.siteStorms[0].storm : state.stormId;
+      await analyze(sid, { silent: true });
+    }
+    return true;
+  } catch { return false; }
+}
 
 // ------------------------------------------------------------------ results rendering
 function rangeText(d, key, unit = " in", digits = 2) {
@@ -504,22 +510,20 @@ function riMeter(d) {
 function headlineText(w, wd) {
   const ri = w.ri, rx = w.ri_excl;
   if (ri.label === "< 1-yr") return `Below a <em>1-year</em> storm`;
-  // precise claim: the depth exceeded NOAA's 1,000-yr point estimate at one duration (not "rarer than")
   if (ri.label.startsWith(">")) return `Beyond NOAA's <em>1,000-year</em> depth`;
   if (wd && wd.has_range && rx && rx.label !== ri.label) return `≈ <em>${rx.value != null ? niceT(rx.value) : "<1"}–${niceT(ri.value)}</em>-year storm`;
   return `≈ <em>${niceT(ri.value)}</em>-year storm`;
 }
-function deck(d, h, wd) {
-  const w = h.worst, g = shortName(h.gauge_name);
-  const durWord = { "15-min": "15-minute", "60-min": "1-hour", "3-hr": "3-hour", "6-hr": "6-hour", "24-hr": "24-hour" }[w.duration] || w.duration;
+function deck(d, p, wd) {
+  const w = p.worst, g = shortName(p.name), d1 = p.durations.find((x) => disp(x) === "1-hr");
+  const lead = `Storm total <b>${fmt(p.event_total_in)} in</b> at ${esc(g)}, ${fmt(p.distance_mi, 1)} mi from the site; peak 1-hour intensity <b>${fmt(d1 && d1.intensity_inhr)} in/hr</b>. `;
   if (w.ri.label === "< 1-yr")
-    return `No duration reached the NOAA 1-year depth. The closest was the <b>${durWord}</b> total, ${esc(w.ri.pct_1yr)}% of the 1-year depth. The storm dropped <b>${fmt(h.event_total_in)} in</b> over ${fmt(d.event.duration_h, 1)} h at ${esc(g)}, ${fmt(h.distance_mi, 1)} mi from the site.`;
-  const prim = d.gauges.find((x) => x.id === h.gauge_id);
-  const row = prim && prim.pfds && prim.pfds.depth_in[w.duration];
+    return lead + `No duration reached the NOAA 1-year depth; the closest was the <b>${esc(disp(w))}</b> total, ${esc(w.ri.pct_1yr)}% of the 1-year depth.`;
+  const row = p.pfds && p.pfds.depth_in[w.duration];
   const rarity = w.ri.label.startsWith(">") && row
     ? `above the NOAA Atlas 14 1,000-year depth for that duration (${fmt(row[row.length - 1])} in). That is the edge of NOAA's table, where its estimates are least certain, so read it as "extreme", not as a precise return period`
     : `a ${esc(riRange(wd))} event relative to NOAA Atlas 14`;
-  return `The most severe part was the <b>${durWord}</b> burst starting ${esc(tlabel(wd.window_start))}: <b>${rangeText(wd, "depth_in")}</b> (${fmt(wd.intensity_inhr)} in/hr), ${rarity}. Storm total <b>${fmt(h.event_total_in)} in</b> at ${esc(g)}, ${fmt(h.distance_mi, 1)} mi from the site.`;
+  return lead + `The rarest part was the <b>${esc(disp(w))}</b> total starting ${esc(tlabel(wd.window_start))}: <b>${rangeText(wd, "depth_in")}</b>, ${rarity}.`;
 }
 function sparkline(hy) {
   if (!hy || !hy.length) return "";
@@ -528,86 +532,121 @@ function sparkline(hy) {
   return `<div class="spark" aria-hidden="true">${hy.map((b) => `<i class="${b.lump ? "lump" : ""}" style="height:${Math.max(1, (100 * b.depth_in) / max)}%"></i>`).join("")}</div>
     <div class="spark-cap"><span>${esc(tlabel(hy[0].t))}</span><span>peak ${fmt(peak.depth_in)} in / 15 min</span><span>${esc(tlabel(hy[hy.length - 1].t, false))}</span></div>`;
 }
-function stat(label, value, d, sub) {
-  return `<div class="stat"><div class="kicker">${esc(label)}</div><div class="v">${value}</div>${d ? `<div class="ri">${esc(riRange(d))}</div>` : ""}<div class="s">${sub || ""}</div>${d ? riMeter(d) : ""}</div>`;
+function secHead(n, title, dek) { return `<div class="sec-head">${n ? `<span class="n">${n}</span>` : ""}<h3>${esc(title)}</h3></div>${dek ? `<p class="dek">${dek}</p>` : ""}`; }
+function stormMenuHTML(d) {
+  const items = state.siteStorms.length ? state.siteStorms : [];
+  return `<div class="storm-menu"><button class="storm-btn" id="stormBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+      ${esc(evRange(d.event.start, d.event.end))}${d.event.ongoing ? ' <span class="chip warn">Ongoing</span>' : ""}
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="menu hidden" id="stormList" role="listbox">${items.map((ev, i) => {
+      const p = dparts(ev.start);
+      return `<div class="row e-row${ev.storm === d.storm ? " sel" : ""}" role="option" data-s="${esc(ev.storm)}" tabindex="0">
+        <div class="e-date"><div class="d">${p.day}</div><div class="m">${p.mon}</div></div>
+        <div class="e-main"><div class="depth">${fmt(ev.depth_in)} in<small>${fmt(ev.duration_h, 1)} h${i === 0 ? '<span class="now-tag">latest</span>' : ""}</small></div></div>
+        ${ev.worst ? `<span class="badge ${badgeClass(ev.worst.rank)}">${esc(ev.worst.short)}</span>` : "<span></span>"}</div>`;
+    }).join("") || '<p class="hint" style="padding:8px">No other storms at this gauge.</p>'}</div></div>`;
 }
-function secHead(n, title, dek) { return `<div class="sec-head"><span class="n">${n}</span><h3>${esc(title)}</h3></div>${dek ? `<p class="dek">${dek}</p>` : ""}`; }
+function bindBar() {
+  $("btnCopy").onclick = (e) => copyLink(e.currentTarget);
+  $("btnDownload").onclick = downloadData;
+  $("btnRefresh").onclick = async (e) => {
+    const b = e.currentTarget; busy(b, true);
+    const changed = await poll(true);
+    busy(b, false);
+    if (!changed) b.title = "Already up to date";
+  };
+  const btn = $("stormBtn"), list = $("stormList");
+  btn.onclick = (e) => { e.stopPropagation(); const open = list.classList.toggle("hidden") === false; btn.setAttribute("aria-expanded", open); };
+  list.querySelectorAll("[data-s]").forEach((el) => {
+    const go = () => { list.classList.add("hidden"); state.followLatest = el.dataset.s === (state.siteStorms[0] && state.siteStorms[0].storm); analyze(el.dataset.s); };
+    el.onclick = go;
+    el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+  });
+}
 
-function renderResults(d, opts = {}) {
+// close the storm menu on any outside click or Escape (one global listener)
+document.addEventListener("click", (e) => {
+  const list = $("stormList");
+  if (list && !e.target.closest(".storm-menu")) { list.classList.add("hidden"); $("stormBtn")?.setAttribute("aria-expanded", "false"); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("stormList")?.classList.add("hidden"); });
+
+function renderResults(d, prev) {
   state.result = d;
   state.charts.forEach((c) => c.destroy());
   state.charts = [];
-  const h = d.headline;
-  const prim = d.gauges.find((g) => g.durations && g.durations.length);
+  const p = d.primary;
   let html = `<div class="bar">
-    <span class="ev">${esc(evRange(d.event.start, d.event.end))}</span><span class="sep"></span><span>${h ? esc(shortName(h.gauge_name)) : "No data"}</span>
-    <span class="grow"></span><span class="fresh">Data as of ${esc(tlabel(d.analyzed_at))}</span>
+    ${stormMenuHTML(d)}<span class="sep"></span><span>${p ? esc(shortName(p.name)) : "No data"}</span>
+    <span class="grow"></span><span class="fresh">Latest data ${esc(ago(state.status.data_as_of_utc))}</span>
+    <button class="btn btn-sm" id="btnRefresh" type="button" title="Check for newer data">Refresh</button>
     <button class="btn btn-sm" id="btnCopy" type="button">${linkIcon}Copy link</button>
     <button class="btn btn-sm" id="btnDownload" type="button" title="Download this analysis as JSON">Download data</button>
   </div>`;
-  if (h && h.ongoing) html += `<div class="banner"><b>Provisional</b> — this storm may still be in progress or data may still be arriving. Results update automatically as the archive is refreshed.</div>`;
-  if (!h) {
+  if (d.event.ongoing) html += `<div class="banner"><b>Provisional</b> — this storm may still be in progress. Results update automatically as new data arrives.</div>`;
+  if (!p) {
     html += `<div class="notes-box">${note("error", "No selected gauge has data for this storm.")}${d.gauges.filter((g) => g.error).map((g) => note("warn", `${shortName(g.name)}: ${g.error}`)).join("")}</div>`;
     $("results").innerHTML = html;
     bindBar();
     return;
   }
-  const w = h.worst, wd = prim.durations.find((x) => x.duration === w.duration);
-  const sameDay = dparts(d.event.start).key === dparts(d.event.end).key;
-  const dateKick = sameDay ? new Date(d.event.start).toLocaleDateString("en-US", { timeZone: TZ, month: "long", day: "numeric", year: "numeric" })
-    : `${new Date(d.event.start).toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric" })} – ${new Date(d.event.end).toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric", year: "numeric" })}`;
+  const w = p.worst, wd = p.durations.find((x) => x.duration === w.duration);
   html += `<div class="hero fade-in">
-      <div><div class="kicker">${esc(dateKick)} · ${esc(shortName(h.gauge_name))} · ${fmt(h.distance_mi, 1)} mi from site</div>
-        <h1>${headlineText(w, wd)}</h1><p class="deck">${deck(d, h, wd)}</p></div>
-      <div>${sparkline(prim.hyetograph)}</div></div>
-    <div class="stats fade-in">
-      ${stat("Peak 15-min intensity", `${fmt(h.peak15.intensity_inhr)}<small>in/hr</small>`, h.peak15, `${rangeText(h.peak15, "depth_in")} in 15 min`)}
-      ${stat("Peak 1-hour", `${rangeText(h.peak60, "depth_in", "")}<small>in</small>`, h.peak60, `from ${esc(tlabel(h.peak60.window_start))}`)}
-      ${stat("Max 24-hour", `${rangeText(h.d24, "depth_in", "")}<small>in</small>`, h.d24, `from ${esc(tlabel(h.d24.window_start))}`)}
-      ${stat("Storm total", `${h.event_total_excl_in !== h.event_total_in ? fmt(h.event_total_excl_in) + "–" : ""}${fmt(h.event_total_in)}<small>in</small>`, null, `over the ${fmt(d.event.duration_h, 1)} h storm window`)}
-    </div>
-    <p class="lede">Recurrence intervals: NOAA Atlas 14 partial-duration estimates at the gauge. Scale under each value runs 1 → 100 years (log).</p>`;
-  html += `<section class="sec">${secHead("01", "Rainfall over time", `${esc(shortName(h.gauge_name))}, Pacific time. Bars are 15-minute totals.`)}
+      <div><div class="kicker">${esc(dateRange(d.event.start, d.event.end))} · ${esc(shortName(p.name))} · ${fmt(p.distance_mi, 1)} mi from site</div>
+        <h1 id="hHead">${headlineText(w, wd)}</h1><p class="deck">${deck(d, p, wd)}</p></div>
+      <div>${sparkline(p.hyetograph)}</div></div>
+    <div class="stats fade-in">${p.durations.map((x) => `<div class="stat" data-k="${esc(x.duration)}"><div class="kicker">Max ${esc(disp(x))}</div>
+      <div class="v">${rangeText(x, "depth_in", "")}<small>in</small></div><div class="ri">${esc(riRange(x))}</div>
+      <div class="s">${x.depth_in > 0 ? `from ${esc(tlabel(x.window_start))}` : "no rain"}</div>${riMeter(x)}</div>`).join("")}</div>
+    <p class="lede">Recurrence intervals vs NOAA Atlas 14 partial-duration estimates at the gauge; only this storm's rain counts. Scale under each value: 1 → 100 years (log).</p>`;
+  html += `<section class="sec">${secHead("01", "Rainfall over time", `${esc(shortName(p.name))}, Pacific time. Bars are 15-minute totals.`)}
     <div class="charts">
       <div class="fig"><h4>15-minute rainfall</h4><div class="cap">Depth per 15 minutes (in)</div><div class="canvaswrap"><canvas id="cHyeto"></canvas></div>
-        ${(prim.hyetograph || []).some((b) => b.lump) ? `<div class="key"><span><i style="background:${C.accent}"></i>Rainfall</span><span><i style="background:${C.lump}"></i>Delayed data · timing uncertain</span></div>` : ""}</div>
+        ${(p.hyetograph || []).some((b) => b.lump) ? `<div class="key"><span><i style="background:${C.accent}"></i>Rainfall</span><span><i style="background:${C.lump}"></i>Delayed data · timing uncertain</span></div>` : ""}</div>
       <div class="fig"><h4>Cumulative rainfall</h4><div class="cap">Mass curve (in)</div><div class="canvaswrap"><canvas id="cMass"></canvas></div></div>
     </div></section>`;
   html += `<section class="sec">${secHead("02", "How rare was it?", "This storm's maximum depth at each duration (dots) against NOAA Atlas 14 depth–duration–frequency curves at the gauge. Log–log axes.")}
     <div class="fig"><div class="canvaswrap tall"><canvas id="cDDF"></canvas></div><div class="key"><span><i style="background:${C.ink};border-radius:50%"></i>This storm</span><span><i style="background:linear-gradient(90deg,${C.ramp[0]},${C.ramp[6]})"></i>NOAA return periods, 1 → 100 yr</span></div></div></section>`;
   html += comparisonTable(d);
-  // most important first: gauge warnings (incl. extreme-value checks), then site, then informational notes
   const lvl = { error: 0, warn: 1, info: 2 };
-  const notes = [...[...prim.flags].sort((a, b) => lvl[a.level] - lvl[b.level]).map((f) => note(f.level, f.msg)),
-    ...d.site_warnings.map((m) => note("warn", m)), ...d.outages.map((m) => note("info", m)), ...(prim.notes || []).map((n) => note("info", n))];
+  const notes = [...[...p.flags].sort((a, b) => lvl[a.level] - lvl[b.level]).map((f) => note(f.level, f.msg)),
+    ...d.site_warnings.map((m) => note("warn", m)), ...d.outages.map((m) => note("info", m)), ...(p.notes || []).map((n) => note("info", n))];
   html += `<section class="sec">${secHead("04", "Data quality", "Automated checks on the cited gauge's record for this storm.")}<div class="notes-box">${notes.length ? notes.join("") : note("info", "No issues detected.")}</div></section>`;
   html += `<section class="sec">${secHead("05", "Details", "Per-gauge duration tables and the NOAA frequency tables used.")}`;
   d.gauges.forEach((g, i) => (html += gaugeDetail(g, i === 0)));
-  html += `</section>`;
-  html += `<footer class="colophon">
+  html += `</section><footer class="colophon">
       <div><b>Source</b><br>Rain: LA County Public Works gauge telemetry, archived in <a href="${REPO}" target="_blank" rel="noopener">the open repository</a><br>${esc(d.noaa_version || "NOAA Atlas 14")} · partial-duration series<br>Storm ${esc(d.storm)} · data as of ${esc(tlabel(d.analyzed_at))}</div>
       <div><b>Limitations</b><br>${esc(d.disclaimer)}</div></footer>`;
+  const scroll = $("mainpane").scrollTop;
   $("results").innerHTML = html;
+  $("mainpane").scrollTop = scroll;
   bindBar();
-  drawCharts(prim);
-  if (!opts.silent) $("results").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-function bindBar() {
-  if ($("btnCopy")) $("btnCopy").onclick = (e) => copyLink(e.currentTarget);
-  if ($("btnDownload")) $("btnDownload").onclick = downloadData;
+  drawCharts(p);
+  // live update: briefly highlight numbers that changed since the last render of the same storm
+  if (prev && prev.storm === d.storm && prev.primary && prev.primary.id === p.id) {
+    p.durations.forEach((x) => {
+      const o = prev.primary.durations.find((y) => y.duration === x.duration);
+      if (o && Math.abs(o.depth_in - x.depth_in) > 1e-6) document.querySelector(`.stat[data-k="${x.duration}"]`)?.classList.add("flash");
+    });
+  }
 }
 function comparisonTable(d) {
-  const gs = d.gauges.filter((g) => g.durations && g.durations.length);
-  if (gs.length < 2) return "";
-  let t = `<section class="sec">${secHead("03", "Nearby gauges", "The same storm window at each selected gauge: maximum depth (in) and recurrence interval. The spread shows how representative the cited gauge is.")}<div class="tablewrap"><table><thead><tr><th>Duration</th>`;
-  gs.forEach((g, i) => (t += `<th class="${i === 0 ? "primary" : ""}">${i === 0 ? "Cited · " : ""}${esc(shortName(g.short || g.name))}<span class="sub">${fmt(g.distance_mi, 1)} mi${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}</span></th>`));
+  const gs = d.gauges;
+  let t = `<section class="sec">${secHead("03", "Nearby gauges", "The same storm at each nearby gauge: maximum depth (in) and recurrence interval. Pick which gauge to cite; the spread shows how representative it is.")}<div class="tablewrap"><table><thead><tr><th>Duration</th>`;
+  gs.forEach((g, i) => (t += `<th class="cite-th ${i === 0 ? "primary" : ""}"><label><input type="radio" name="cite" value="${esc(g.id)}" ${i === 0 ? "checked" : ""}>${i === 0 ? "Cited · " : ""}${esc(shortName(g.short || g.name))}</label><span class="sub">${fmt(g.distance_mi, 1)} mi${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}</span></th>`));
   t += `</tr></thead><tbody>`;
-  gs[0].durations.forEach((_, k) => {
-    t += `<tr><td class="strong">${esc(gs[0].durations[k].duration)}</td>`;
-    gs.forEach((g, i) => { const x = g.durations[k]; t += `<td class="${x.touches_lump ? "flagged" : ""}${i === 0 ? " strong" : ""}">${rangeText(x, "depth_in", "")}<span class="sub">${esc(riRange(x))}</span></td>`; });
+  const ref = gs.find((g) => g.durations && g.durations.length);
+  if (ref) ref.durations.forEach((_, k) => {
+    t += `<tr><td class="strong">${esc(disp(ref.durations[k]))}</td>`;
+    gs.forEach((g, i) => {
+      const x = g.durations && g.durations[k];
+      t += x ? `<td class="${x.touches_lump ? "flagged" : ""}${i === 0 ? " strong" : ""}">${rangeText(x, "depth_in", "")}<span class="sub">${esc(riRange(x))}</span></td>` : `<td>–</td>`;
+    });
     t += `</tr>`;
   });
-  return t + `<tr><td class="strong">Storm total</td>${gs.map((g, i) => `<td class="${i === 0 ? "strong" : ""}">${fmt(g.event_total_in)}</td>`).join("")}</tr></tbody></table></div></section>`;
+  t += `<tr><td class="strong">Storm total</td>${gs.map((g, i) => `<td class="${i === 0 ? "strong" : ""}">${g.durations ? fmt(g.event_total_in) : "–"}</td>`).join("")}</tr></tbody></table></div></section>`;
+  setTimeout(() => document.querySelectorAll('input[name="cite"]').forEach((r) => r.addEventListener("change", (e) => cite(e.target.value))), 0);
+  return t;
 }
 function gaugeDetail(g, open) {
   const meta = `${fmt(g.distance_mi, 1)} mi${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}${g.bucket_in ? ` · ${g.bucket_in > 0.02 ? "1 mm" : "0.01 in"} bucket` : ""} · ID ${esc(g.id)}`;
@@ -617,15 +656,15 @@ function gaugeDetail(g, open) {
   if (g.durations && g.durations.length) {
     s += `<div class="tablewrap"><table><thead><tr><th>Duration</th><th>Max depth (in)</th><th>Intensity (in/hr)</th><th>Recurrence interval</th><th>Window (Pacific)</th><th>Notes</th></tr></thead><tbody>`;
     g.durations.forEach((x) => {
-      const n = [x.touches_lump && "delayed data (range)", x.touches_gap && "missing telemetry", x.incomplete && "exceeds record"].filter(Boolean).join(", ");
-      s += `<tr><td class="strong">${esc(x.duration)}</td><td class="${x.touches_lump ? "flagged" : ""}">${rangeText(x, "depth_in", "", 3)}</td><td>${fmt(x.intensity_inhr)}</td><td>${esc(riRange(x))}</td><td>${esc(tlabel(x.window_start))} – ${esc(tlabel(x.window_end, false))}</td><td>${esc(n)}</td></tr>`;
+      const n = [x.touches_lump && "delayed data (range)", x.touches_gap && "missing telemetry", x.incomplete && "record incomplete"].filter(Boolean).join(", ");
+      s += `<tr><td class="strong">${esc(disp(x))}</td><td class="${x.touches_lump ? "flagged" : ""}">${rangeText(x, "depth_in", "", 3)}</td><td>${fmt(x.intensity_inhr)}</td><td>${esc(riRange(x))}</td><td>${x.depth_in > 0 ? `${esc(tlabel(x.window_start))} – ${esc(tlabel(x.window_end))}` : "–"}</td><td>${esc(n)}</td></tr>`;
     });
     s += `</tbody></table></div>`;
   }
   if (g.pfds) {
-    const durs = ["15-min", "60-min", "3-hr", "6-hr", "24-hr"], p = g.pfds;
+    const p = g.pfds, rows = [["1-hr", "60-min"], ["6-hr", "6-hr"], ["12-hr", "12-hr"], ["24-hr", "24-hr"], ["48-hr", "2-day"]];
     s += `<div class="sublabel"><span class="kicker">NOAA Atlas 14 at this gauge · depth (in)</span><span class="kicker">${esc(p.series)}</span></div><div class="tablewrap"><table><thead><tr><th>Duration</th>${p.aris.map((a) => `<th>${a}-yr</th>`).join("")}</tr></thead><tbody>`;
-    durs.forEach((dn) => { const r = p.depth_in[dn]; if (r) s += `<tr><td class="strong">${dn}</td>${r.map((v) => `<td>${fmt(v)}</td>`).join("")}</tr>`; });
+    rows.forEach(([lab, k]) => { const r = p.depth_in[k]; if (r) s += `<tr><td class="strong">${lab}</td>${r.map((v) => `<td>${fmt(v)}</td>`).join("")}</tr>`; });
     s += `</tbody></table></div>`;
   }
   return s + `</div></details>`;
@@ -636,7 +675,7 @@ function baseOpts() {
   Chart.defaults.font.family = "Inter, system-ui, sans-serif";
   Chart.defaults.font.size = 11;
   Chart.defaults.color = C.muted;
-  return { maintainAspectRatio: false, animation: { duration: 500, easing: "easeOutQuart" }, interaction: { mode: "index", intersect: false },
+  return { maintainAspectRatio: false, animation: { duration: 400, easing: "easeOutQuart" }, interaction: { mode: "index", intersect: false },
     plugins: { legend: { display: false }, tooltip: { backgroundColor: C.ink, padding: 10, cornerRadius: 8, displayColors: false, titleFont: { weight: "600" }, bodyFont: { size: 12 } } },
     scales: { x: { grid: { display: false }, border: { color: C.ink }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 5 } },
               y: { grid: { color: C.rule }, border: { display: false }, beginAtZero: true, ticks: { maxTicksLimit: 5 } } } };
@@ -659,7 +698,6 @@ const endLabels = {
     ctx.restore();
   },
 };
-function fmtDur(h) { return h < 1 ? `${Math.round(h * 60)}-min` : `${h}-hr`; }
 function drawCharts(g) {
   const hy = g.hyetograph || [];
   let lastDay = "";
@@ -677,145 +715,34 @@ function drawCharts(g) {
     borderColor: C.accent, borderWidth: 2.25, pointRadius: 0, pointHoverRadius: 4, tension: 0.15, fill: true, backgroundColor: grad }] }, options: o2 }));
   const p = g.pfds;
   if (!p) return;
-  const durMin = { "15-min": 15, "60-min": 60, "3-hr": 180, "6-hr": 360, "24-hr": 1440 };
+  const keys = [["60-min", 1], ["6-hr", 6], ["12-hr", 12], ["24-hr", 24], ["2-day", 48]];
   const ds = [1, 2, 5, 10, 25, 50, 100].map((T, i) => ({ type: "line", label: `${T}-yr`, endLabel: `${T}-yr`, borderColor: C.ramp[i], borderWidth: T === 100 || T === 10 ? 2 : 1.4,
     pointRadius: 0, pointHitRadius: 6, tension: 0.25,
-    data: Object.keys(durMin).filter((k) => p.depth_in[k]).map((k) => ({ x: durMin[k] / 60, y: p.depth_in[k][p.aris.indexOf(T)] })) }));
+    data: keys.filter(([k]) => p.depth_in[k]).map(([k, h]) => ({ x: h, y: p.depth_in[k][p.aris.indexOf(T)] })) }));
   ds.push({ type: "line", label: "This storm", showLine: true, borderColor: "rgba(11,18,32,.25)", borderDash: [3, 4], borderWidth: 1,
     data: g.durations.map((x) => ({ x: x.minutes / 60, y: Math.max(x.depth_in, 0.005), lump: x.touches_lump, ri: riRange(x) })),
     pointRadius: 6, pointHoverRadius: 8, pointBackgroundColor: C.ink, pointBorderColor: "#ffffff", pointBorderWidth: 2.5 });
   const o3 = baseOpts();
   o3.layout = { padding: { right: 46, top: 8 } };
   o3.interaction = { mode: "nearest", intersect: false };
+  const fh = (h) => `${h}-hr`;
   o3.plugins.tooltip.callbacks = { title: () => "", label: (c) => c.dataset.label === "This storm"
-    ? `This storm · ${fmtDur(c.raw.x)}: ${c.raw.y.toFixed(2)} in → ${c.raw.ri}${c.raw.lump ? " (range)" : ""}` : `NOAA ${c.dataset.label} · ${fmtDur(c.raw.x)}: ${c.raw.y.toFixed(2)} in` };
-  o3.scales.x = { type: "logarithmic", min: 0.22, max: 26, grid: { color: C.rule }, border: { color: C.ink }, title: { display: true, text: "Duration", color: C.muted },
-    afterBuildTicks: (ax) => { ax.ticks = [0.25, 1, 3, 6, 24].map((v) => ({ value: v })); }, ticks: { autoSkip: false, maxRotation: 0, callback: (v) => fmtDur(v) } };
+    ? `This storm · ${fh(c.raw.x)}: ${c.raw.y.toFixed(2)} in → ${c.raw.ri}${c.raw.lump ? " (range)" : ""}` : `NOAA ${c.dataset.label} · ${fh(c.raw.x)}: ${c.raw.y.toFixed(2)} in` };
+  o3.scales.x = { type: "logarithmic", min: 0.8, max: 60, grid: { color: C.rule }, border: { color: C.ink }, title: { display: true, text: "Duration", color: C.muted },
+    afterBuildTicks: (ax) => { ax.ticks = [1, 6, 12, 24, 48].map((v) => ({ value: v })); }, ticks: { autoSkip: false, maxRotation: 0, callback: (v) => fh(v) } };
   o3.scales.y = { type: "logarithmic", grid: { color: C.rule }, border: { display: false }, title: { display: true, text: "Depth (in)", color: C.muted },
     afterBuildTicks: (ax) => { ax.ticks = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20].filter((v) => v >= ax.min && v <= ax.max).map((v) => ({ value: v })); },
     ticks: { autoSkip: false, callback: (v) => String(v) } };
   state.charts.push(new Chart($("cDDF"), { data: { datasets: ds }, options: o3, plugins: [endLabels] }));
 }
 
-// ------------------------------------------------------------------ landing view
-async function renderIntro() {
-  const gs = state.gauges;
-  const raining = gs.filter((g) => (g.totals.h1 || 0) > 0).length;
-  const wet = gs.filter((g) => (g.totals.h24 || 0) > 0).sort((a, b) => b.totals.h24 - a.totals.h24);
-  const key = wet.length ? "h24" : "season";
-  const top = (wet.length ? wet : [...gs].sort((a, b) => (b.totals.season || 0) - (a.totals.season || 0))).slice(0, 7);
-  const max = Math.max(0.01, ...top.map((g) => g.totals[key] || 0));
-  let storms = [];
-  try { storms = (await getJSON("storms.json")).slice(0, 5); } catch { /* optional */ }
-  $("results").innerHTML = `<div class="intro fade-in">
-      <div class="kicker">Storm event lookup · Los Angeles County</div>
-      <h1>What storm hit <em>your site?</em></h1>
-      <p class="deck">Find the rain gauges nearest a project, pick a storm, and see how rare it was against NOAA Atlas 14: peak intensity, worst recurrence interval and data-quality checks, with a shareable link.</p>
-      <div class="how">
-        <div><div class="n">01</div><h4>Locate</h4><p>Search an address, paste coordinates, or click the map.</p></div>
-        <div><div class="n">02</div><h4>Pick a storm</h4><p>Storms at the nearest gauges, each tagged with its worst recurrence interval.</p></div>
-        <div><div class="n">03</div><h4>Analyze</h4><p>Peak 15-min to 24-hr depths vs NOAA, plus a countywide storm map.</p></div>
-      </div>
-      <div class="now">
-        <div class="sec-head"><span class="n">Now</span><h3>${wet.length ? "Rain in the last 24 hours" : "Wettest gauges this season"}</h3></div>
-        <div class="now-grid">
-          <div><div class="big">${raining}<small>of ${gs.length} gauges</small></div><p class="hint" style="margin-top:8px">recorded rain in the hour before ${esc(tlabel(state.status.data_as_of_utc))}</p></div>
-          <div class="wet">${top.map((g) => `<span class="nm" data-g="${esc(g.id)}" title="Analyze at this gauge">${esc(shortName(g.name))}</span><span class="b"><span style="width:${(100 * (g.totals[key] || 0)) / max}%"></span></span><span class="v">${fmt(g.totals[key] || 0)}</span>`).join("")}</div>
-        </div>
-      </div>
-      ${storms.length ? `<div class="now"><div class="sec-head"><span class="n">Recent</span><h3>Latest storms countywide</h3></div>
-        <div class="wet" style="grid-template-columns:minmax(0,1fr) auto auto">${storms.map((s) => `<span class="nm" data-s="${esc(s.id)}" data-g="${esc(s.top.id)}">${esc(evRange(s.start, s.end))}</span><span class="v" style="font-weight:400;color:#8a93a1">${s.n_wet} gauges</span><span class="badge ${badgeClass(s.top.worst_rank)}" title="Most severe: ${esc(shortName(s.top.name))}, ${esc(s.top.worst_duration)}">${esc(s.top.worst_label)}</span>`).join("")}</div></div>` : ""}
-    </div>`;
-  $("results").querySelectorAll(".nm").forEach((el) => (el.onclick = async () => {
-    const g = state.gmap[el.dataset.g];
-    setSite(g.lat, g.lon, `At ${shortName(g.name)} ·`);
-    map.setView([g.lat, g.lon], 13);
-    await findStorms({ storm: el.dataset.s });   // selecting the storm runs the analysis
-  }));
-}
-
-// ------------------------------------------------------------------ countywide storm map
-const RI_BINS = [
-  { max: 1, label: "< 1-yr", color: "#e3ebf5" }, { max: 2, label: "1–2-yr", color: "#a9cbf3" }, { max: 10, label: "2–10-yr", color: "#4f92e2" },
-  { max: 25, label: "10–25-yr", color: "#256abf" }, { max: 100, label: "25–100-yr", color: "#17488a" }, { max: Infinity, label: "≥ 100-yr", color: "#0b1220" },
-];
-const binFor = (r) => RI_BINS.find((b) => r < b.max) || RI_BINS[RI_BINS.length - 1];
-async function stormMap() {
-  if (!state.event) return;
-  const btn = $("btnStorm");
-  busy(btn, true);
-  try {
-    const d = await getJSON(`storm/${state.event.storm}/summary.json`);
-    state.stormMode = true;
-    Object.values(state.markers).forEach((m) => { m._storm = "#c9ced5"; });
-    for (const r of d.gauges) {
-      const m = state.markers[r.id];
-      if (!m) continue;
-      m._storm = binFor(r.worst_rank ?? -1).color;
-      m.setTooltipContent(`<b>${esc(shortName(r.name))}</b><br>Total ${fmt(r.total_in)} in<br>Worst <b>${esc(r.worst_label)}</b> · ${esc(r.worst_duration)}${r.has_range ? `<br>Without delayed data: ${esc(r.worst_excl_label)}` : ""}${r.flags.length ? `<br><span style="color:#a8670f">${r.flags.length} data-quality flag(s)</span>` : ""}`);
-    }
-    styleMarkers();
-    showLegend();
-    const top = [...d.gauges].sort((a, b) => b.worst_rank - a.worst_rank)[0];
-    hint($("stormStatus"), `${d.gauges.length} of ${state.gauges.length} gauges mapped.${top ? ` Most severe: ${shortName(top.name)}, ${top.worst_label} (${top.worst_duration}).` : ""}`);
-    map.fitBounds(L.latLngBounds(d.gauges.map((r) => [r.lat, r.lon])).pad(0.05));
-  } catch (err) { hint($("stormStatus"), err.message, true); }
-  finally { busy(btn, false); }
-}
-function showLegend() {
-  const el = $("legend");
-  el.innerHTML = `<button class="x" type="button" aria-label="Clear storm map">×</button><div class="kicker">Worst recurrence interval</div>` +
-    RI_BINS.map((b) => `<div class="r"><span class="sw" style="background:${b.color}"></span>${b.label}</div>`).join("") + `<div class="r"><span class="sw" style="background:#c9ced5"></span>No data</div>`;
-  el.classList.remove("hidden");
-  el.querySelector(".x").onclick = clearStorm;
-}
-function clearStorm() {
-  state.stormMode = false;
-  $("legend").classList.add("hidden");
-  for (const g of state.gauges) if (state.markers[g.id]) state.markers[g.id].setTooltipContent(gaugeTip(g));
-  styleMarkers();
-  hint($("stormStatus"), "");
-}
-$("btnStorm").onclick = stormMap;
-
-// ------------------------------------------------------------------ layout: collapsible panel, map splitter, map size
-const store = {   // per-viewer layout preferences; storage can be unavailable (private mode), so never required
+// ------------------------------------------------------------------ layout: map splitter + size toggle
+const store = {
   get(k) { try { return localStorage.getItem("se:" + k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem("se:" + k, v); } catch { /* ignore */ } },
 };
-const isMobile = () => window.matchMedia("(max-width: 900px)").matches;
-function afterLayout() {   // Leaflet must be told when its container changes size
-  requestAnimationFrame(() => map.invalidateSize({ pan: false }));
-  setTimeout(() => map.invalidateSize({ pan: false }), 320);   // after the CSS transition
-}
-function setPanel(open, persist = true) {
-  $("layout").classList.toggle("collapsed", !open);
-  $("controls").inert = !open;
-  $("scrim").hidden = !(open && isMobile());
-  if (persist && !isMobile()) store.set("panel", open ? "open" : "closed");
-  afterLayout();
-  if (!persist) return;                            // restoring on load: don't move keyboard focus
-  if (open) setTimeout(() => $("btnCollapse").focus({ preventScroll: true }), 50);
-  else $("btnExpandPanel").focus({ preventScroll: true });
-}
-function updateFab() {
-  const parts = [];
-  if (state.siteInfo && state.siteInfo.primary_id) parts.push(shortName(state.gmap[state.siteInfo.primary_id].name));
-  if (state.event) parts.push(new Date(state.event.start).toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric" }) + " storm");
-  $("fabContext").textContent = parts.join(" · ");
-}
-$("btnCollapse").onclick = () => setPanel(false);
-$("btnExpandPanel").onclick = () => setPanel(true);
-$("scrim").onclick = () => setPanel(false);
-document.addEventListener("keydown", (e) => {
-  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName);
-  if (e.key === "[" && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); setPanel($("layout").classList.contains("collapsed")); }
-  if (e.key === "Escape" && isMobile() && !$("layout").classList.contains("collapsed")) setPanel(false);
-});
-
-// map height: drag the handle (mouse/touch/pen), arrow keys, double-click to reset; remembered per viewer
-const MAP_DEFAULT = () => Math.round(window.innerHeight * 0.42);
-const clampMap = (h) => Math.max(180, Math.min(Math.round(window.innerHeight * 0.8), h));
+const MAP_DEFAULT = () => Math.round(window.innerHeight * 0.46);
+const clampMap = (h) => Math.max(200, Math.min(Math.round(window.innerHeight * 0.82), h));
 function setMapHeight(h, persist = true) {
   const v = clampMap(h);
   document.documentElement.style.setProperty("--map-h", v + "px");
@@ -827,20 +754,9 @@ function setMapHeight(h, persist = true) {
 (function initSplitter() {
   const sp = $("splitter");
   let startY = 0, startH = 0, raf = 0;
-  sp.addEventListener("pointerdown", (e) => {
-    startY = e.clientY; startH = $("map").getBoundingClientRect().height;
-    sp.setPointerCapture(e.pointerId); sp.classList.add("dragging"); document.body.classList.add("resizing");
-  });
-  sp.addEventListener("pointermove", (e) => {
-    if (!sp.classList.contains("dragging")) return;
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => setMapHeight(startH + (e.clientY - startY), false));
-  });
-  const end = () => {
-    if (!sp.classList.contains("dragging")) return;
-    sp.classList.remove("dragging"); document.body.classList.remove("resizing");
-    store.set("mapH", String(Math.round($("map").getBoundingClientRect().height)));
-  };
+  sp.addEventListener("pointerdown", (e) => { startY = e.clientY; startH = $("map").getBoundingClientRect().height; sp.setPointerCapture(e.pointerId); sp.classList.add("dragging"); document.body.classList.add("resizing"); });
+  sp.addEventListener("pointermove", (e) => { if (!sp.classList.contains("dragging")) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setMapHeight(startH + (e.clientY - startY), false)); });
+  const end = () => { if (!sp.classList.contains("dragging")) return; sp.classList.remove("dragging"); document.body.classList.remove("resizing"); store.set("mapH", String(Math.round($("map").getBoundingClientRect().height))); };
   sp.addEventListener("pointerup", end);
   sp.addEventListener("pointercancel", end);
   sp.addEventListener("dblclick", () => setMapHeight(MAP_DEFAULT()));
@@ -851,12 +767,10 @@ function setMapHeight(h, persist = true) {
     if (e.key === "Home") { e.preventDefault(); setMapHeight(MAP_DEFAULT()); }
   });
 })();
-
-// one-click map size toggle (compact strip <-> tall map), as a native map control
 const ICON_EXPAND = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICON_SHRINK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h4V3M17 7h-4V3M3 13h4v4M17 13h-4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let mapSizeBtn = null;
-const isTall = () => $("map").getBoundingClientRect().height > window.innerHeight * 0.55;
+const isTall = () => $("map").getBoundingClientRect().height > window.innerHeight * 0.58;
 function updateMapSizeIcon() {
   if (!mapSizeBtn) return;
   const tall = isTall();
@@ -871,27 +785,16 @@ L.Control.MapSize = L.Control.extend({
     mapSizeBtn = L.DomUtil.create("a", "", box);
     mapSizeBtn.href = "#"; mapSizeBtn.setAttribute("role", "button");
     L.DomEvent.disableClickPropagation(box);
-    L.DomEvent.on(mapSizeBtn, "click", (e) => {
-      L.DomEvent.preventDefault(e);
-      setMapHeight(isTall() ? Math.round(window.innerHeight * 0.3) : Math.round(window.innerHeight * 0.72));
-    });
+    L.DomEvent.on(mapSizeBtn, "click", (e) => { L.DomEvent.preventDefault(e); setMapHeight(isTall() ? Math.round(window.innerHeight * 0.32) : Math.round(window.innerHeight * 0.74)); });
     setTimeout(updateMapSizeIcon, 0);
     return box;
   },
 });
 new L.Control.MapSize().addTo(map);
-
-// restore preferences: panel open by default on desktop, closed (drawer) on phones
 (function initLayout() {
   const h = parseInt(store.get("mapH"), 10);
-  if (h) setMapHeight(h, false);
-  setPanel(isMobile() ? false : store.get("panel") !== "closed", false);
-  let wasMobile = isMobile();
-  window.addEventListener("resize", () => {
-    const m = isMobile();
-    if (m !== wasMobile) { wasMobile = m; setPanel(!m, false); }
-    afterLayout();
-  });
+  setMapHeight(h || MAP_DEFAULT(), false);
+  window.addEventListener("resize", () => map.invalidateSize({ pan: false }));
 })();
 
 boot();

@@ -250,15 +250,20 @@ def analyze_gauge(gs: GaugeSeries, ev_start: pd.Timestamp, ev_end: pd.Timestamp,
         res["durations"] = []
         return res
 
+    # The grid is padded by the longest duration so a window may START before the storm (e.g. a 48-hr
+    # window around a 20-hr storm), but only rain INSIDE the storm window counts: rain from a neighbouring
+    # storm never leaks into this storm's totals.
     g_start = max(ev_start - pd.Timedelta(minutes=config.PAD_MIN), gs.record_start)
     g_end = min(ev_end + pd.Timedelta(minutes=config.PAD_MIN), gs.record_end)
-    clipped_start = g_start == gs.record_start and gs.record_start > ev_start - pd.Timedelta(minutes=config.PAD_MIN)
-    clipped_end = g_end == gs.record_end and gs.record_end < ev_end + pd.Timedelta(minutes=config.PAD_MIN)
     gs_ = build_grid(gs, g_start, g_end, "spread")
     gx_ = build_grid(gs, g_start, g_end, "exclude")
     n = len(gs_.depth)
     es = max(0, gs_.idx(ev_start))
     ee = min(n - 1, gs_.idx(ev_end))
+    for grid in (gs_, gx_):                       # storm-only rain
+        grid.depth[:es] = 0.0
+        grid.depth[ee + 1:] = 0.0
+    record_short = bool(gs.record_start > ev_start or gs.record_end < ev_end)
 
     total = float(gs_.depth[es:ee + 1].sum())
     total_x = float(gx_.depth[es:ee + 1].sum())
@@ -266,9 +271,9 @@ def analyze_gauge(gs: GaugeSeries, ev_start: pd.Timestamp, ev_end: pd.Timestamp,
     res["event_total_excl_in"] = round(total_x, 3)
 
     durs = []
-    for label, w in config.DURATIONS:
+    for label, w, display in config.DURATIONS:
         row = pfds["depth_in"].get(label) if pfds else None
-        out = {"duration": label, "minutes": w}
+        out = {"duration": label, "display": display, "minutes": w}
         for key, grid in (("", gs_), ("_excl", gx_)):
             sums = _rolling(grid.depth, w)
             if len(sums) == 1:
@@ -291,18 +296,17 @@ def analyze_gauge(gs: GaugeSeries, ev_start: pd.Timestamp, ev_end: pd.Timestamp,
                 sl = slice(k, min(k + w, n))
                 out["touches_lump"] = bool(grid.lump[sl].any())
                 out["touches_gap"] = bool(grid.nodata[sl].any())
-                out["incomplete"] = bool((clipped_start and k == 0) or (clipped_end and k + w >= n) or w > n)
+                out["incomplete"] = record_short
         out["has_range"] = abs(out["depth_in"] - out["depth_in_excl"]) > 1e-6
         durs.append(out)
     res["durations"] = durs
     if durs:
         worst = max(durs, key=lambda d: ri_rank(d["ri"]))
-        res["worst"] = {"duration": worst["duration"], "ri": worst["ri"], "ri_excl": worst["ri_excl"],
-                        "has_range": worst["has_range"], "touches_lump": worst["touches_lump"]}
+        res["worst"] = {"duration": worst["duration"], "display": worst["display"], "ri": worst["ri"],
+                        "ri_excl": worst["ri_excl"], "has_range": worst["has_range"], "touches_lump": worst["touches_lump"]}
 
-    # hyetograph (15-min bins, spread mode) around the event
-    h0 = max(0, es - 60)
-    h1 = min(n, ee + 61)
+    # hyetograph (15-min bins, spread mode) over the storm window only
+    h0, h1 = es, ee + 1
     seg = gs_.depth[h0:h1]
     lseg = gs_.lump[h0:h1]
     bins = []
@@ -316,7 +320,7 @@ def analyze_gauge(gs: GaugeSeries, ev_start: pd.Timestamp, ev_end: pd.Timestamp,
 
     # ---- QC flags
     flags = res["flags"]
-    lumps = [l for l in gs.lumps if l[1] > g_start and l[0] < g_end]
+    lumps = [l for l in gs.lumps if l[1] > ev_start and l[0] < ev_end]
     if lumps:
         biggest = max(lumps, key=lambda l: l[2])
         flags.append({"level": "warn", "msg": (
@@ -329,11 +333,11 @@ def analyze_gauge(gs: GaugeSeries, ev_start: pd.Timestamp, ev_end: pd.Timestamp,
     burst = _rolling(gs_.depth, 5).max() if n >= 5 else 0
     if burst > config.BURST_5MIN_IN:
         flags.append({"level": "warn", "msg": f"Implausible burst: {burst:.2f} in within 5 minutes."})
-    if _dst_change(g_start, g_end):
+    if _dst_change(ev_start, ev_end):
         flags.append({"level": "info", "msg": "A daylight-saving change falls inside the analysis window; "
                                               "DPW timestamps near it may be ambiguous."})
-    if any(d["incomplete"] for d in durs):
-        flags.append({"level": "warn", "msg": "Some duration windows run past the start/end of the available record."})
+    if record_short:
+        flags.append({"level": "warn", "msg": "This gauge's record does not cover the whole storm window; totals may be incomplete."})
     if (now - gs.record_end) > pd.Timedelta(hours=config.STALE_H):
         flags.append({"level": "warn", "msg": f"Gauge has not reported since {local_label(gs.record_end)} (offline?)."})
     if gs.bucket_in is None:

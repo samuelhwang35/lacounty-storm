@@ -34,7 +34,7 @@ def main():
         from . import sweep
         r = sweep.run(force=a.force)
         print(r)
-        sweep.write_github_output(new_rows=r["new_rows"], mode=r["mode"])
+        sweep.write_github_output(new_rows=r["new_rows"], mode=r["mode"], publish=str(r["publish"]).lower())
         return
     if a.cmd == "build":
         from . import static_build
