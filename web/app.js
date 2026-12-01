@@ -117,9 +117,20 @@ function gaugeTip(g) {
   const t = g.totals || {};
   return `<b>${esc(shortName(g.name))}</b><br><span style="color:#8a93a1">ID ${esc(g.id)}${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}</span><br>Last 24 h <b>${fmt(t.h24)} in</b> · Season ${fmt(t.season)} in`;
 }
+function clearResults(msg) {
+  state.result = null;
+  state.reqId = (state.reqId || 0) + 1;            // invalidate any analysis still in flight
+  state.charts.forEach((c) => c.destroy());
+  state.charts = [];
+  $("results").innerHTML = msg ? `<p class="hint" style="font-size:14px">${esc(msg)}</p>` : "";
+  history.replaceState(null, "", location.pathname + location.search);
+}
 function setSite(lat, lon, msg) {
+  // a new location invalidates the previous analysis: never leave another site's result on screen
   state.site = { lat, lon };
   state.siteElev = null;
+  state.event = null;
+  clearResults("Finding storms near the new location…");
   if (!siteMarker) {
     siteMarker = L.marker([lat, lon], { icon: siteIcon, draggable: true, title: "Project site", zIndexOffset: 1000 }).addTo(map);
     siteMarker.on("dragend", () => { const p = siteMarker.getLatLng(); setSite(p.lat, p.lng, "Pin moved ·"); findStorms(); });
@@ -252,10 +263,11 @@ async function findStorms(opts = {}) {
 $("btnSite").onclick = () => findStorms();
 
 async function primaryChanged(id) {
+  const keep = state.event && state.event.storm;
   const gs = await getJSON(`gauge/${id}.json`);
   state.siteInfo.primary_id = id;
   state.siteInfo.events = gs.storms;
-  renderEvents(state.siteInfo);
+  renderEvents(state.siteInfo, { storm: keep });   // stay on the same storm if this gauge recorded it
 }
 function renderSite(d, opts = {}) {
   $("siteWarnings").innerHTML = d.warnings.map((w) => note("warn", w)).join("");
@@ -271,11 +283,11 @@ function renderSite(d, opts = {}) {
   });
   $("gaugeList").innerHTML = gh + `</div>`;
   $("gaugeList").querySelectorAll("input").forEach((i) => i.addEventListener("change", (e) => {
+    styleMarkers(); drawLinks();
     if (e.target.name === "primary") {
       const cb = $("gaugeList").querySelector(`input.cmp[value="${e.target.value}"]`); if (cb) cb.checked = true;
-      primaryChanged(e.target.value);
-    }
-    styleMarkers(); drawLinks();
+      primaryChanged(e.target.value);              // reloads that gauge's storms, then re-analyses
+    } else if (state.event) analyzeStorm({ silent: true });   // comparison set changed
   }));
   renderEvents(d, opts);
   styleMarkers();
@@ -310,6 +322,7 @@ function renderEvents(d, opts = {}) {
   $("stepAnalyze").classList.remove("hidden");
   const idx = opts.storm ? d.events.findIndex((e) => e.storm === opts.storm) : 0;
   if (d.events.length) selectEvent(d.events[Math.max(0, idx)], el.querySelector(`.row[data-ev="${Math.max(0, idx)}"]`));
+  else clearResults("No storms recorded at this gauge in the archive.");
 }
 function drawLinks(fit = false) {
   linkLayer.clearLayers();
@@ -327,10 +340,12 @@ async function selectEvent(ev, el) {
   $("stormWindow").innerHTML = `<div class="kicker">Countywide storm window</div><b>${esc(ev.storm)}</b><p class="hint">Loading…</p>`;
   try {
     const s = await getJSON(`storm/${ev.storm}/summary.json`);
-    state.event.window = s;
+    if (state.event !== ev) return;                // user already picked something else
+    ev.window = s;
     $("stormWindow").innerHTML = `<div class="kicker">Countywide storm window</div><b>${esc(evRange(s.start, s.end))}</b>
       <p class="hint">${fmt(s.duration_h, 1)} h · every gauge is analysed over this same window, padded 24 h for the longest duration.</p>`;
   } catch { /* summary may be missing for tiny storms */ }
+  analyzeStorm({ silent: true });                  // results always follow the selected site + storm
 }
 function selectedGaugeIds() {
   const p = document.querySelector("input[name=primary]:checked");
@@ -358,6 +373,7 @@ async function analyzeStorm(opts = {}) {
   if (!ids.length) { hint($("stormStatus"), "Select at least one gauge.", true); return; }
   const btn = $("btnAnalyze");
   busy(btn, true);
+  const token = state.reqId = (state.reqId || 0) + 1;   // only the latest request may render
   try {
     const sid = state.event.storm;
     const [summary, siteElev, ...files] = await Promise.all([getJSON(`storm/${sid}/summary.json`), siteElevation(),
@@ -382,6 +398,7 @@ async function analyzeStorm(opts = {}) {
       else if (med >= 0.1 && g.event_total_in > 3 * med) g.flags.push({ level: "warn", msg: `Storm total (${fmt(g.event_total_in)} in) is far above nearby gauges (median ${fmt(med)} in).` });
     });
     const p = valid[0];
+    if (p) extremeCheck(p, valid.slice(1));
     let headline = null;
     if (p) {
       const d = Object.fromEntries(p.durations.map((x) => [x.duration, x]));
@@ -392,10 +409,25 @@ async function analyzeStorm(opts = {}) {
       site: { ...state.site, elev_ft: siteElev }, site_warnings: state.siteInfo.warnings, outages: summary.outages || [],
       disclaimer: state.status.disclaimer, noaa_version: (p && p.pfds && p.pfds.version) || state.status.noaa_version,
       analyzed_at: state.status.data_as_of_utc };
+    if (token !== state.reqId) return;               // a newer request superseded this one
     renderResults(result, opts);
     writePermalink();
-  } catch (e) { $("results").innerHTML = note("error", e.message); }
-  finally { busy(btn, false); }
+  } catch (e) { if (token === state.reqId) $("results").innerHTML = note("error", e.message); }
+  finally { if (token === state.reqId) busy(btn, false); }
+}
+
+// Extreme-value QC: anything beyond NOAA's 100-yr depth must be verified before it is cited.
+// NOAA's long-return-period estimates are the least certain part of the table, and a single
+// gauge can malfunction, so report whether nearby gauges corroborate it.
+function extremeCheck(p, others) {
+  const worst = p.durations.reduce((a, b) => ((b.ri.value || 0) > (a.ri.value || 0) ? b : a), p.durations[0]);
+  if (!worst || !(worst.ri.value >= 100)) return;
+  const peers = others.map((g) => g.durations.find((x) => x.duration === worst.duration)).filter(Boolean);
+  const strong = peers.filter((x) => (x.ri.value || 0) >= 25).length;
+  const verdict = !peers.length ? "No comparison gauges are selected, so it cannot be corroborated here."
+    : strong ? `${strong} of ${peers.length} selected nearby gauge(s) also exceeded the 25-yr depth at this duration, so the reading is corroborated.`
+    : `None of the ${peers.length} selected nearby gauge(s) exceeded the 25-yr depth at this duration, so it is NOT corroborated: treat with caution and check the raw record.`;
+  p.flags.unshift({ level: "warn", msg: `Extreme value: the ${worst.duration} depth (${fmt(worst.depth_in)} in) is beyond NOAA's 100-year estimate (${worst.ri.label}). ${verdict} NOAA's estimates are least certain at these return periods; verify against the raw gauge record (Download data) before citing.` });
 }
 $("btnAnalyze").onclick = () => analyzeStorm();
 
@@ -412,8 +444,8 @@ async function applyPermalink() {
   const [lat, lon] = h.get("site").split(",").map(Number);
   if (!isFinite(lat) || !isFinite(lon)) return false;
   setSite(lat, lon, "Shared link ·");
+  // selecting the linked storm triggers the analysis automatically
   await findStorms({ storm: h.get("storm"), gauges: (h.get("g") || "").split(",").filter(Boolean), primary: (h.get("g") || "").split(",")[0] || null });
-  if (h.get("storm") && state.event && state.event.storm === h.get("storm")) await analyzeStorm({ silent: false });
   return true;
 }
 async function copyLink(btn) {
@@ -462,7 +494,8 @@ function riMeter(d) {
 function headlineText(w, wd) {
   const ri = w.ri, rx = w.ri_excl;
   if (ri.label === "< 1-yr") return `Below a <em>1-year</em> storm`;
-  if (ri.label.startsWith(">")) return `Rarer than a <em>1,000-year</em> storm`;
+  // precise claim: the depth exceeded NOAA's 1,000-yr point estimate at one duration (not "rarer than")
+  if (ri.label.startsWith(">")) return `Beyond NOAA's <em>1,000-year</em> depth`;
   if (wd && wd.has_range && rx && rx.label !== ri.label) return `≈ <em>${rx.value != null ? niceT(rx.value) : "<1"}–${niceT(ri.value)}</em>-year storm`;
   return `≈ <em>${niceT(ri.value)}</em>-year storm`;
 }
@@ -471,7 +504,12 @@ function deck(d, h, wd) {
   const durWord = { "15-min": "15-minute", "60-min": "1-hour", "3-hr": "3-hour", "6-hr": "6-hour", "24-hr": "24-hour" }[w.duration] || w.duration;
   if (w.ri.label === "< 1-yr")
     return `No duration reached the NOAA 1-year depth. The closest was the <b>${durWord}</b> total, ${esc(w.ri.pct_1yr)}% of the 1-year depth. The storm dropped <b>${fmt(h.event_total_in)} in</b> over ${fmt(d.event.duration_h, 1)} h at ${esc(g)}, ${fmt(h.distance_mi, 1)} mi from the site.`;
-  return `The most severe part was the <b>${durWord}</b> burst starting ${esc(tlabel(wd.window_start))}: <b>${rangeText(wd, "depth_in")}</b> (${fmt(wd.intensity_inhr)} in/hr), a ${esc(riRange(wd))} event relative to NOAA Atlas 14. Storm total <b>${fmt(h.event_total_in)} in</b> at ${esc(g)}, ${fmt(h.distance_mi, 1)} mi from the site.`;
+  const prim = d.gauges.find((x) => x.id === h.gauge_id);
+  const row = prim && prim.pfds && prim.pfds.depth_in[w.duration];
+  const rarity = w.ri.label.startsWith(">") && row
+    ? `above the NOAA Atlas 14 1,000-year depth for that duration (${fmt(row[row.length - 1])} in). That is the edge of NOAA's table, where its estimates are least certain, so read it as "extreme", not as a precise return period`
+    : `a ${esc(riRange(wd))} event relative to NOAA Atlas 14`;
+  return `The most severe part was the <b>${durWord}</b> burst starting ${esc(tlabel(wd.window_start))}: <b>${rangeText(wd, "depth_in")}</b> (${fmt(wd.intensity_inhr)} in/hr), ${rarity}. Storm total <b>${fmt(h.event_total_in)} in</b> at ${esc(g)}, ${fmt(h.distance_mi, 1)} mi from the site.`;
 }
 function sparkline(hy) {
   if (!hy || !hy.length) return "";
@@ -528,8 +566,10 @@ function renderResults(d, opts = {}) {
   html += `<section class="sec">${secHead("02", "How rare was it?", "This storm's maximum depth at each duration (dots) against NOAA Atlas 14 depth–duration–frequency curves at the gauge. Log–log axes.")}
     <div class="fig"><div class="canvaswrap tall"><canvas id="cDDF"></canvas></div><div class="key"><span><i style="background:${C.ink};border-radius:50%"></i>This storm</span><span><i style="background:linear-gradient(90deg,${C.ramp[0]},${C.ramp[6]})"></i>NOAA return periods, 1 → 100 yr</span></div></div></section>`;
   html += comparisonTable(d);
-  const notes = [...d.site_warnings.map((m) => note("warn", m)), ...d.outages.map((m) => note("info", m)),
-    ...prim.flags.map((f) => note(f.level, f.msg)), ...(prim.notes || []).map((n) => note("info", n))];
+  // most important first: gauge warnings (incl. extreme-value checks), then site, then informational notes
+  const lvl = { error: 0, warn: 1, info: 2 };
+  const notes = [...[...prim.flags].sort((a, b) => lvl[a.level] - lvl[b.level]).map((f) => note(f.level, f.msg)),
+    ...d.site_warnings.map((m) => note("warn", m)), ...d.outages.map((m) => note("info", m)), ...(prim.notes || []).map((n) => note("info", n))];
   html += `<section class="sec">${secHead("04", "Data quality", "Automated checks on the cited gauge's record for this storm.")}<div class="notes-box">${notes.length ? notes.join("") : note("info", "No issues detected.")}</div></section>`;
   html += `<section class="sec">${secHead("05", "Details", "Per-gauge duration tables and the NOAA frequency tables used.")}`;
   d.gauges.forEach((g, i) => (html += gaugeDetail(g, i === 0)));
@@ -680,8 +720,7 @@ async function renderIntro() {
     const g = state.gmap[el.dataset.g];
     setSite(g.lat, g.lon, `At ${shortName(g.name)} ·`);
     map.setView([g.lat, g.lon], 13);
-    await findStorms({ storm: el.dataset.s });
-    if (el.dataset.s) analyzeStorm();
+    await findStorms({ storm: el.dataset.s });   // selecting the storm runs the analysis
   }));
 }
 
