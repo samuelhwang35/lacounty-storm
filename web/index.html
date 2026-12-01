@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA Storm Events</title>
+<meta name="description" content="What storm hit your site? LA County rain-gauge storms compared with NOAA Atlas 14 recurrence intervals.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23256abf' d='M16 3c-5 6.4-8.3 11.1-8.3 15.3a8.3 8.3 0 0 0 16.6 0C24.3 14.1 21 9.4 16 3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="LA Storm Events home">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="drop" d="M16 3c-5 6.4-8.3 11.1-8.3 15.3a8.3 8.3 0 0 0 16.6 0C24.3 14.1 21 9.4 16 3z"/>
+      <path class="ripple" d="M11.2 19.6c.6 2.4 2.5 4 4.8 4.3" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="wordmark">Storm<span>Events</span></span>
+    <span class="tag">LA County</span>
+  </a>
+  <nav class="topbar-right">
+    <span id="archiveChip" class="status-pill" tabindex="0">
+      <span class="dot"></span><span id="archiveText">Loading…</span>
+    </span>
+    <a class="link-btn" href="https://github.com/samuelhwang35/lacounty-storm" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+      Source &amp; data
+    </a>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="controls" aria-label="Controls">
+    <section class="step">
+      <div class="step-head"><span class="num">01</span><h2>Project location</h2></div>
+      <div class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="locInput" type="text" placeholder="Address, or lat, lon" autocomplete="off" aria-label="Address or coordinates">
+        <button id="btnLocate" class="btn btn-ink" type="button">Search</button>
+      </div>
+      <div id="locMatches" class="matches"></div>
+      <p id="locStatus" class="hint">Or click anywhere on the map, or on a gauge. Drag the pin to fine-tune.</p>
+    </section>
+
+    <section class="step" id="stepEvents">
+      <div class="step-head"><span class="num">02</span><h2>Gauges &amp; storms</h2></div>
+      <button id="btnSite" class="btn btn-block" type="button" disabled>Find storms near the site</button>
+      <p id="siteStatus" class="hint"></p>
+      <div id="siteWarnings"></div>
+      <div id="gaugeList"></div>
+      <div id="eventList"></div>
+    </section>
+
+    <section class="step hidden" id="stepAnalyze">
+      <div class="step-head"><span class="num">03</span><h2>Analyze</h2></div>
+      <div class="window" id="stormWindow"></div>
+      <button id="btnAnalyze" class="btn btn-primary btn-block" type="button">Analyze storm</button>
+      <button id="btnStorm" class="btn btn-block btn-ghost" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="14" cy="5" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="15" cy="15" r="2"/><circle cx="4" cy="15" r="2"/></svg>
+        Map this storm countywide
+      </button>
+      <p id="stormStatus" class="hint"></p>
+    </section>
+
+    <footer class="panel-foot">Rain: LA County Public Works gauges · Frequency: NOAA Atlas 14 · Open source (MIT)</footer>
+  </aside>
+
+  <div class="mainpane" id="mainpane">
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div id="legend" class="legend hidden"></div>
+    </div>
+    <section id="results" class="results" aria-live="polite"></section>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

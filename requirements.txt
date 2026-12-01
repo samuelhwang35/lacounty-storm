@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pandas>=2.0
+numpy>=1.24
+requests>=2.31
+truststore>=0.9      # use the Windows certificate store (corporate TLS inspection)
+openpyxl>=3.1        # manual DPW "Export to Excel" import
+python-multipart>=0.0.9
+pytest>=8
+# optional fallback if DPW starts blocking plain requests:
+#   pip install playwright && playwright install chromium

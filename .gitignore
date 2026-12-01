@@ -1,0 +1,13 @@
+# build output and local caches
+_site/
+__pycache__/
+.pytest_cache/
+*.tmp
+
+# local-app data (the live local archive lives in %LOCALAPPDATA%\larain, not here)
+data/cache/
+data/snapshots/
+data/rain.db*
+
+# private working notes (not for the public repo)
+CONTEXT.md

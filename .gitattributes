@@ -1,0 +1,4 @@
+# Keep LF line endings everywhere: the archive is written by the Linux collector in GitHub Actions,
+# so Windows checkouts must not rewrite data files with CRLF.
+* text=auto eol=lf
+*.ps1 text eol=crlf

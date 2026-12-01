@@ -1,0 +1,933 @@
+[
+ {
+  "id": "2510100",
+  "lat": 34.168889,
+  "lon": -118.090833,
+  "name": "Eaton Dam Precip",
+  "short": "Eaton Dam"
+ },
+ {
+  "id": "2510300",
+  "lat": 34.185556,
+  "lon": -118.173333,
+  "name": "Devil's Gate Dam Precip",
+  "short": "Devil's Gate Dam"
+ },
+ {
+  "id": "2510400",
+  "lat": 34.18084,
+  "lon": -118.18598,
+  "name": "Flintridge Precip",
+  "short": "Flintridge"
+ },
+ {
+  "id": "2510600",
+  "lat": 34.25593,
+  "lon": -118.09476,
+  "name": "Camp Hi Hill Precip",
+  "short": "Camp Hi Hill"
+ },
+ {
+  "id": "2510800",
+  "lat": 34.25073,
+  "lon": -118.02646,
+  "name": "West Fork Heliport Precip",
+  "short": "West Fork"
+ },
+ {
+  "id": "2510900",
+  "lat": 34.08659,
+  "lon": -118.14925,
+  "name": "Fremont DPW Headquarters Precip",
+  "short": "DPW HQ"
+ },
+ {
+  "id": "2511000",
+  "lat": 34.07444,
+  "lon": -118.05576,
+  "name": "Eaton Wash @ Loftus Drive Precip",
+  "short": "Eaton Wsh"
+ },
+ {
+  "id": "2511100",
+  "lat": 33.995,
+  "lon": -117.86756,
+  "name": "Road Maintenance Sub Yard 417 Precip",
+  "short": "RD Yard #417"
+ },
+ {
+  "id": "2511200",
+  "lat": 34.0225,
+  "lon": -118.290833,
+  "name": "USC Precip",
+  "short": "USC"
+ },
+ {
+  "id": "2511300",
+  "lat": 34.140739,
+  "lon": -117.967728,
+  "name": "Duarte Fire Station 44 Precip",
+  "short": "Duarte"
+ },
+ {
+  "id": "2511400",
+  "lat": 34.157889,
+  "lon": -118.034756,
+  "name": "Arcadia Fire Station 107 Precip",
+  "short": "Arcadia"
+ },
+ {
+  "id": "2511600",
+  "lat": 34.07542,
+  "lon": -118.04229,
+  "name": "El Monte Fire Station 166 Precip",
+  "short": "El Monte"
+ },
+ {
+  "id": "2511700",
+  "lat": 34.20278,
+  "lon": -118.21444,
+  "name": "Descanso Gardens Precip",
+  "short": "Descanso"
+ },
+ {
+  "id": "2511900",
+  "lat": 34.2431,
+  "lon": -117.9608,
+  "name": "Cogswell Dam Precip",
+  "short": "Cogswell Dam"
+ },
+ {
+  "id": "2512000",
+  "lat": 34.05528,
+  "lon": -118.0083,
+  "name": "L.A. County Parks & Rec Precip",
+  "short": "LA Park & Rec"
+ },
+ {
+  "id": "2512200",
+  "lat": 34.01896,
+  "lon": -118.10456,
+  "name": "Montebello Fire Station HQ Precip",
+  "short": "Montebello"
+ },
+ {
+  "id": "2512300",
+  "lat": 34.09851,
+  "lon": -117.92972,
+  "name": "Irwindale Spreading Basin Precip",
+  "short": "Irwindale SB"
+ },
+ {
+  "id": "2512400",
+  "lat": 34.31633,
+  "lon": -118.00909,
+  "name": "Chilao-State Hwy Maintenance Yard Precip",
+  "short": "Chilao"
+ },
+ {
+  "id": "2512500",
+  "lat": 34.04596,
+  "lon": -117.80742,
+  "name": "Pomona Fire Station 187 Precip",
+  "short": "Pomona"
+ },
+ {
+  "id": "2512900",
+  "lat": 34.05202,
+  "lon": -118.23499,
+  "name": "LA - Ducommun St Precip",
+  "short": "LA Ducommun"
+ },
+ {
+  "id": "2513000",
+  "lat": 34.00203,
+  "lon": -118.10073,
+  "name": "Rio Hondo Spreading Grounds Precip",
+  "short": "Rio Hondo"
+ },
+ {
+  "id": "2513100",
+  "lat": 34.34861,
+  "lon": -118.04923,
+  "name": "Loomis Ranch Precip",
+  "short": "Loomis Ranch"
+ },
+ {
+  "id": "2513200",
+  "lat": 34.087222,
+  "lon": -118.292222,
+  "name": "Los Angeles City College Precip",
+  "short": "LACC"
+ },
+ {
+  "id": "2513300",
+  "lat": 34.117778,
+  "lon": -118.331389,
+  "name": "Hollywood Reservoir Precip",
+  "short": "Hollywood Rsvr"
+ },
+ {
+  "id": "2513400",
+  "lat": 34.23591,
+  "lon": -117.82489,
+  "name": "San Gabriel River East Fork Camp 19 Precip",
+  "short": "East Fork"
+ },
+ {
+  "id": "2513500",
+  "lat": 33.95488,
+  "lon": -118.23359,
+  "name": "RD 241 Precip",
+  "short": "RD 241"
+ },
+ {
+  "id": "2513600",
+  "lat": 33.93077,
+  "lon": -118.1749,
+  "name": "Imperial Yard - South FMD Precip",
+  "short": "Imperial Yrd"
+ },
+ {
+  "id": "2514300",
+  "lat": 34.311667,
+  "lon": -118.607222,
+  "name": "Brown's Canyon Precip",
+  "short": "Brown's Cyn"
+ },
+ {
+  "id": "2514400",
+  "lat": 33.883056,
+  "lon": -118.016667,
+  "name": "La Mirada Precip",
+  "short": "La Mirada"
+ },
+ {
+  "id": "2514500",
+  "lat": 33.88793,
+  "lon": -118.09227,
+  "name": "Norwalk Fire Station 115 Precip",
+  "short": "Norwalk"
+ },
+ {
+  "id": "2514600",
+  "lat": 34.05128,
+  "lon": -118.40477,
+  "name": "Hillcrest Country Club Precip",
+  "short": "Hillcrest"
+ },
+ {
+  "id": "2514700",
+  "lat": 34.11565,
+  "lon": -117.75145,
+  "name": "Amherst Reservoir Precip",
+  "short": "Amherst"
+ },
+ {
+  "id": "2514800",
+  "lat": 34.194167,
+  "lon": -118.656389,
+  "name": "Bell Cyn Debris Basin Precip",
+  "short": "Bell Cyn DB"
+ },
+ {
+  "id": "2514900",
+  "lat": 33.96263,
+  "lon": -118.37682,
+  "name": "83rd Street Yard - FMD Precip",
+  "short": "83rd Yard"
+ },
+ {
+  "id": "2515000",
+  "lat": 33.909419,
+  "lon": -118.31461,
+  "name": "Hollypark Drain #21 Precip",
+  "short": "Hollypark Drain"
+ },
+ {
+  "id": "2515100",
+  "lat": 34.13058,
+  "lon": -118.49226,
+  "name": "Sepulveda Canyon @ Mulholland Precip",
+  "short": "Sepul Cyn"
+ },
+ {
+  "id": "2515200",
+  "lat": 33.80455,
+  "lon": -118.31204,
+  "name": "RD 232A Lomita Precip",
+  "short": "RD 232A"
+ },
+ {
+  "id": "2515700",
+  "lat": 34.10416,
+  "lon": -117.80077,
+  "name": "San Dimas Yard Precip",
+  "short": "San Dimas Yard"
+ },
+ {
+  "id": "2515800",
+  "lat": 34.22295,
+  "lon": -117.66715,
+  "name": "San Antonio Canyon - Sierra Powerhouse Precip",
+  "short": "San Antonio Cyn"
+ },
+ {
+  "id": "2515900",
+  "lat": 33.831389,
+  "lon": -118.224722,
+  "name": "Dominguez Water Company Precip",
+  "short": "Dominguez Water"
+ },
+ {
+  "id": "2516000",
+  "lat": 34.128531,
+  "lon": -118.07352,
+  "name": "San Gabriel Fire Station 5 Precip",
+  "short": "San Gabriel"
+ },
+ {
+  "id": "2516100",
+  "lat": 33.765306,
+  "lon": -118.204452,
+  "name": "Seaside Pump Plant Precip",
+  "short": "Seaside"
+ },
+ {
+  "id": "2516200",
+  "lat": 33.819722,
+  "lon": -118.205556,
+  "name": "LA River @ Wardlow Rd Precip",
+  "short": "LA Rvr @ Wardlow"
+ },
+ {
+  "id": "2516300",
+  "lat": 33.7789,
+  "lon": -118.106389,
+  "name": "Alamitos Yard Precip",
+  "short": "Alamitos Yard"
+ },
+ {
+  "id": "2516400",
+  "lat": 33.84161,
+  "lon": -118.05941,
+  "name": "Garnet Pump Plant Precip",
+  "short": "Garnet Pump Plant"
+ },
+ {
+  "id": "2516500",
+  "lat": 34.086389,
+  "lon": -118.445556,
+  "name": "Bel Air Hotel Precip",
+  "short": "Bel Air"
+ },
+ {
+  "id": "2518600",
+  "lat": 34.175,
+  "lon": -117.985278,
+  "name": "Sawpit Dam Precip",
+  "short": "Sawpit Dam"
+ },
+ {
+  "id": "2518700",
+  "lat": 34.095825,
+  "lon": -117.723764,
+  "name": "Claremont Fire Station 101 Precip",
+  "short": "Claremont"
+ },
+ {
+  "id": "2520000",
+  "lat": 34.01683,
+  "lon": -118.01514,
+  "name": "Rose Hills (ISD Repeater) Precip",
+  "short": "Rose Hill"
+ },
+ {
+  "id": "2520100",
+  "lat": 34.184167,
+  "lon": -118.019722,
+  "name": "Santa Anita Dam Precip",
+  "short": "Santa Anita Dam"
+ },
+ {
+  "id": "2520500",
+  "lat": 34.13084,
+  "lon": -117.78309,
+  "name": "Puddingstone Diversion Dam Precip",
+  "short": "Pud Dvr Dam"
+ },
+ {
+  "id": "2520600",
+  "lat": 33.994167,
+  "lon": -117.990833,
+  "name": "Hacienda Heights Fire Station 91 Precip",
+  "short": "Hacienda Hgts"
+ },
+ {
+  "id": "2520700",
+  "lat": 34.17047,
+  "lon": -117.81,
+  "name": "Big Dalton Dam Precip",
+  "short": "Big D Dam"
+ },
+ {
+  "id": "2520800",
+  "lat": 34.252937,
+  "lon": -117.769227,
+  "name": "Bridge Fire Precip",
+  "short": "Bridge Fire"
+ },
+ {
+  "id": "2520900",
+  "lat": 34.194771,
+  "lon": -118.06237,
+  "name": "Eaton Fire Precip",
+  "short": "Eaton Fire"
+ },
+ {
+  "id": "2521400",
+  "lat": 34.07468,
+  "lon": -117.87302,
+  "name": "Walnut Crk Precip",
+  "short": "Walnut Crk"
+ },
+ {
+  "id": "2521500",
+  "lat": 34.155556,
+  "lon": -117.907778,
+  "name": "San Gabriel Canyon - Powerhouse Precip",
+  "short": "SG Cyn - Pwrhse"
+ },
+ {
+  "id": "2530100",
+  "lat": 34.18496,
+  "lon": -118.27689,
+  "name": "Brand Park Precip",
+  "short": "Brand Park"
+ },
+ {
+  "id": "2530200",
+  "lat": 34.32531,
+  "lon": -118.45842,
+  "name": "Schoolhouse DB Precip",
+  "short": "Schoolhouse DB"
+ },
+ {
+  "id": "2530300",
+  "lat": 34.328333,
+  "lon": -118.554722,
+  "name": "Aliso Canyon Precip",
+  "short": "Aliso Cyn"
+ },
+ {
+  "id": "2530400",
+  "lat": 34.031585,
+  "lon": -118.840067,
+  "name": "Trancas Treatment Plant Precip",
+  "short": "Trancas"
+ },
+ {
+  "id": "2530500",
+  "lat": 34.077778,
+  "lon": -118.692222,
+  "name": "Monte Nido Fire Station 67 Precip",
+  "short": "Monte Nido"
+ },
+ {
+  "id": "2530900",
+  "lat": 33.998611,
+  "lon": -118.401389,
+  "name": "Ballona Crk @ Sawtelle Blvd Precip",
+  "short": "Ballona Crk"
+ },
+ {
+  "id": "2531000",
+  "lat": 33.91709,
+  "lon": -118.38805,
+  "name": "El Segundo Yard Precip",
+  "short": "El Segundo"
+ },
+ {
+  "id": "2531100",
+  "lat": 33.88351,
+  "lon": -118.38923,
+  "name": "Manhattan Beach Precip",
+  "short": "Manhattan Bch"
+ },
+ {
+  "id": "2531300",
+  "lat": 33.856597,
+  "lon": -118.384075,
+  "name": "Redondo Yard Precip",
+  "short": "Redondo"
+ },
+ {
+  "id": "2531400",
+  "lat": 33.796667,
+  "lon": -118.1675,
+  "name": "Signal Hill City Hall Precip",
+  "short": "Signal Hill"
+ },
+ {
+  "id": "2531500",
+  "lat": 34.1513,
+  "lon": -118.69756,
+  "name": "Calabasas Fire Station 125 Precip",
+  "short": "Calabasas"
+ },
+ {
+  "id": "2531600",
+  "lat": 34.135556,
+  "lon": -118.751944,
+  "name": "Agoura Fire Station 65 Precip",
+  "short": "Agoura"
+ },
+ {
+  "id": "2531700",
+  "lat": 34.07629,
+  "lon": -118.88086,
+  "name": "Lechusa Patrol Station Precip",
+  "short": "Lechusa Patrol"
+ },
+ {
+  "id": "2531900",
+  "lat": 33.948333,
+  "lon": -117.964167,
+  "name": "La Habra Heights Precip",
+  "short": "La Habra Hgts"
+ },
+ {
+  "id": "2532100",
+  "lat": 34.13336,
+  "lon": -117.74523,
+  "name": "Live Oak Dam Precip",
+  "short": "Live Oak Dam"
+ },
+ {
+  "id": "2532600",
+  "lat": 34.17504,
+  "lon": -117.88123,
+  "name": "Morris Dam Precip",
+  "short": "Morris Dam"
+ },
+ {
+  "id": "2532700",
+  "lat": 34.31704,
+  "lon": -117.84214,
+  "name": "Crystal Lake Precip",
+  "short": "Crystal Lake"
+ },
+ {
+  "id": "2532800",
+  "lat": 34.23639,
+  "lon": -118.32787,
+  "name": "La Tuna DB Precip",
+  "short": "La Tuna DB"
+ },
+ {
+  "id": "2532900",
+  "lat": 34.20528,
+  "lon": -117.86176,
+  "name": "San Gabriel Dam Precip",
+  "short": "S.G. Dam"
+ },
+ {
+  "id": "2533100",
+  "lat": 34.33,
+  "lon": -118.399444,
+  "name": "Pacoima Dam Precip",
+  "short": "Pacoima Dam"
+ },
+ {
+  "id": "2534300",
+  "lat": 33.99306,
+  "lon": -118.47293,
+  "name": "Electric Ave Pumping Plant Precip",
+  "short": "Electric Ave Plant"
+ },
+ {
+  "id": "2534400",
+  "lat": 34.145556,
+  "lon": -118.19,
+  "name": "Eagle Rock Resevoir Precip",
+  "short": "Eagle Rock Rsvr"
+ },
+ {
+  "id": "2540400",
+  "lat": 34.3775,
+  "lon": -118.4135,
+  "name": "Sand Canyon Fire Station 123 Precip",
+  "short": "Sand Cyn"
+ },
+ {
+  "id": "2540500",
+  "lat": 34.43086,
+  "lon": -118.44317,
+  "name": "Mint Canyon Crk above Sierra Highway Precip",
+  "short": "Mint Cyn Crk"
+ },
+ {
+  "id": "2540700",
+  "lat": 34.3945,
+  "lon": -118.5348,
+  "name": "Newhall - Soledad Canyon Precip",
+  "short": "Newhall"
+ },
+ {
+  "id": "2540800",
+  "lat": 34.44867,
+  "lon": -118.506944,
+  "name": "Bouquet Canyon @ Urbandale Precip",
+  "short": "Bouquet Cyn"
+ },
+ {
+  "id": "2541100",
+  "lat": 34.43893,
+  "lon": -118.60686,
+  "name": "Castaic Junction Precip",
+  "short": "Castaic Jct"
+ },
+ {
+  "id": "2541200",
+  "lat": 34.26209,
+  "lon": -118.44374,
+  "name": "Pacoima Wash Spreading Grounds Precip",
+  "short": "Pacoima SG"
+ },
+ {
+  "id": "2541300",
+  "lat": 34.5336,
+  "lon": -118.52522,
+  "name": "San Francisquito Powerhouse No 2 Precip",
+  "short": "San Francisquito Pwrhse"
+ },
+ {
+  "id": "2541400",
+  "lat": 34.42974,
+  "lon": -118.66708,
+  "name": "Del Valle Training Center Precip",
+  "short": "Del Valle"
+ },
+ {
+  "id": "2541500",
+  "lat": 34.49672,
+  "lon": -118.61627,
+  "name": "Castaic Fire Station 149 Precip",
+  "short": "Castaic"
+ },
+ {
+  "id": "2541600",
+  "lat": 34.6082,
+  "lon": -118.5595,
+  "name": "Elizabeth Lake - Warm Springs Camp Precip",
+  "short": "Elizabeth Lake"
+ },
+ {
+  "id": "2541700",
+  "lat": 34.58813,
+  "lon": -118.65503,
+  "name": "Castaic Powerhouse Precip",
+  "short": "Castaic Pwrhse"
+ },
+ {
+  "id": "2541800",
+  "lat": 34.23488,
+  "lon": -118.4074,
+  "name": "Tujunga Spreading Grounds Precip",
+  "short": "Tujunga SG"
+ },
+ {
+  "id": "2541900",
+  "lat": 34.23174,
+  "lon": -118.54196,
+  "name": "Northridge - LADWP Precip",
+  "short": "Northridge"
+ },
+ {
+  "id": "2542000",
+  "lat": 34.49387,
+  "lon": -118.2744,
+  "name": "Acton-Escondido Canyon Precip",
+  "short": "Actom-Escondido"
+ },
+ {
+  "id": "2542100",
+  "lat": 34.51923,
+  "lon": -118.28698,
+  "name": "Agua Dulce Fire Station 81 Precip",
+  "short": "Agua Dulce"
+ },
+ {
+  "id": "2542200",
+  "lat": 34.75962,
+  "lon": -118.7977,
+  "name": "Hungry Valley Fire Station 77 Precip",
+  "short": "Hungry Valley"
+ },
+ {
+  "id": "2542400",
+  "lat": 34.74321,
+  "lon": -118.72501,
+  "name": "Sandberg - Airways Station Precip",
+  "short": "Sandberg"
+ },
+ {
+  "id": "2550100",
+  "lat": 34.415833,
+  "lon": -118.090556,
+  "name": "Aliso Canyon-Wagon Wheel Ranch Precip",
+  "short": "Wagon Wheel Ranch"
+ },
+ {
+  "id": "2550200",
+  "lat": 34.46644,
+  "lon": -118.19623,
+  "name": "Acton Pump Station Precip",
+  "short": "Acton Pump"
+ },
+ {
+  "id": "2550300",
+  "lat": 34.61786,
+  "lon": -118.28487,
+  "name": "Leona Valley Fire Station 140 Precip",
+  "short": "Leona Valley"
+ },
+ {
+  "id": "2550400",
+  "lat": 34.44775,
+  "lon": -118.19647,
+  "name": "Acton Camp Precip",
+  "short": "Acton Camp"
+ },
+ {
+  "id": "2550500",
+  "lat": 34.48824,
+  "lon": -118.14184,
+  "name": "Acton Fire Station 80 Precip",
+  "short": "Acton Fire Station"
+ },
+ {
+  "id": "2550600",
+  "lat": 34.79459,
+  "lon": -118.62226,
+  "name": "Neenach - Check 43 Precip",
+  "short": "Neenach"
+ },
+ {
+  "id": "2550700",
+  "lat": 34.64939,
+  "lon": -118.2173,
+  "name": "Quartz Hill Precip",
+  "short": "Quartz Hill"
+ },
+ {
+  "id": "2550800",
+  "lat": 34.6743,
+  "lon": -118.43088,
+  "name": "Pine Canyon Patrol Station Precip",
+  "short": "Pine Cyn"
+ },
+ {
+  "id": "2550900",
+  "lat": 34.783056,
+  "lon": -118.469444,
+  "name": "Scott Ranch Precip",
+  "short": "Scott Ranch"
+ },
+ {
+  "id": "2551000",
+  "lat": 34.38202,
+  "lon": -117.682994,
+  "name": "JPL - Table Mountain Facility Precip",
+  "short": "JPL - Table Mtn"
+ },
+ {
+  "id": "2551100",
+  "lat": 34.66707,
+  "lon": -118.12526,
+  "name": "Lancaster Waterworks Precip",
+  "short": "Lancaster"
+ },
+ {
+  "id": "2551200",
+  "lat": 34.67313,
+  "lon": -118.01087,
+  "name": "Roper Ranch Precip",
+  "short": "Roper"
+ },
+ {
+  "id": "2551300",
+  "lat": 34.795278,
+  "lon": -118.84694,
+  "name": "Gorman-RD526A Precip",
+  "short": "Gorman"
+ },
+ {
+  "id": "2551500",
+  "lat": 34.73457,
+  "lon": -117.82829,
+  "name": "G-168 Pumping Station Precip",
+  "short": "G-168"
+ },
+ {
+  "id": "2551600",
+  "lat": 34.76503,
+  "lon": -117.92615,
+  "name": "Redman Precip",
+  "short": "Redman"
+ },
+ {
+  "id": "2551700",
+  "lat": 34.76122,
+  "lon": -118.10719,
+  "name": "North Lancaster Precip",
+  "short": "N Lancaster"
+ },
+ {
+  "id": "2551800",
+  "lat": 34.75439,
+  "lon": -118.28833,
+  "name": "Antelope Acres Fire Station 112 Precip",
+  "short": "Antelope Acres"
+ },
+ {
+  "id": "2551900",
+  "lat": 34.539167,
+  "lon": -117.923056,
+  "name": "Avek Precip",
+  "short": "Avek"
+ },
+ {
+  "id": "2552000",
+  "lat": 34.48568,
+  "lon": -117.83458,
+  "name": "Llano Precip",
+  "short": "Llano"
+ },
+ {
+  "id": "2552100",
+  "lat": 34.4675,
+  "lon": -117.711111,
+  "name": "Mescal Smith Precip",
+  "short": "Mescal Smith"
+ },
+ {
+  "id": "2552200",
+  "lat": 34.378889,
+  "lon": -117.688889,
+  "name": "Big Pines Recreation Park Precip",
+  "short": "Big Pines"
+ },
+ {
+  "id": "2552300",
+  "lat": 34.355833,
+  "lon": -117.876111,
+  "name": "Cedar Springs Precip",
+  "short": "Cedar Springs"
+ },
+ {
+  "id": "2552400",
+  "lat": 34.388333,
+  "lon": -118.087778,
+  "name": "Mill Creek Summit Precip",
+  "short": "Mill Crk Summit"
+ },
+ {
+  "id": "2570000",
+  "lat": 33.741667,
+  "lon": -118.410556,
+  "name": "Point Vicente Lighthouse Precip",
+  "short": "Pt Vicente"
+ },
+ {
+  "id": "2570100",
+  "lat": 34.039167,
+  "lon": -118.616667,
+  "name": "Big Rock Mesa Precip",
+  "short": "Big Rock Mesa"
+ },
+ {
+  "id": "2570200",
+  "lat": 34.084167,
+  "lon": -118.599167,
+  "name": "Topanga Canyon Patrol Station Precip",
+  "short": "Topanga Cyn"
+ },
+ {
+  "id": "2570300",
+  "lat": 33.75701,
+  "lon": -118.35439,
+  "name": "Rolling Hills Fire Station 56 Precip",
+  "short": "Rolling Hills"
+ },
+ {
+  "id": "2570400",
+  "lat": 34.03877,
+  "lon": -118.64996,
+  "name": "Malibu Fire Station 70 Precip",
+  "short": "Malibu"
+ },
+ {
+  "id": "2580000",
+  "lat": 34.37834,
+  "lon": -118.15021,
+  "name": "Little Gleason Precip",
+  "short": "Little Gleason"
+ },
+ {
+  "id": "2580100",
+  "lat": 34.27765,
+  "lon": -118.17094,
+  "name": "Clear Crk School Precip",
+  "short": "Clear Crk"
+ },
+ {
+  "id": "2580200",
+  "lat": 34.30696,
+  "lon": -118.11552,
+  "name": "Colby Ranch Precip",
+  "short": "Colby Ranch"
+ },
+ {
+  "id": "2580300",
+  "lat": 34.293056,
+  "lon": -118.183889,
+  "name": "Big Tujunga Dam Precip",
+  "short": "Big Tujunga Dam"
+ },
+ {
+  "id": "2590000",
+  "lat": 34.42,
+  "lon": -117.886389,
+  "name": "Lewis Ranch Precip",
+  "short": "Lewis Ranch"
+ },
+ {
+  "id": "2590100",
+  "lat": 34.478056,
+  "lon": -118.023333,
+  "name": "Little Rock Crk above Little Rock Dam Precip",
+  "short": "Little Rock Crk"
+ },
+ {
+  "id": "2590400",
+  "lat": 34.606667,
+  "lon": -117.825556,
+  "name": "Lake Los Angeles Fire Station 114 Precip",
+  "short": "Lake LA"
+ },
+ {
+  "id": "2590500",
+  "lat": 34.64606,
+  "lon": -117.84531,
+  "name": "Rocky Buttes Precip",
+  "short": "Rocky Buttes"
+ },
+ {
+  "id": "2590700",
+  "lat": 34.58823,
+  "lon": -118.094,
+  "name": "Palmdale Water District Precip",
+  "short": "Palmdale WD"
+ }
+]

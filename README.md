@@ -1,1 +1,75 @@
-# lacounty-storm
+# LA County Storm Events
+
+**What storm hit your site?** Search an address in Los Angeles County, pick a storm, and see how rare it was. The tool reports peak 15-minute to 24-hour rainfall at the nearest LA County Public Works rain gauges, compared with NOAA Atlas 14 recurrence intervals, with data-quality checks and a shareable link.
+
+**Live site:** https://samuelhwang35.github.io/lacounty-storm/
+
+It's free, has no servers and no accounts, and is fully open: the code and the rain-gauge archive both live in this repository.
+
+## How it works
+
+```
+GitHub Actions (every 30 min)                     GitHub Pages
+┌───────────────────────────────┐                 ┌─────────────────────────┐
+│ 1. collect  DPW gauge data    │  data/ (git)    │ static site (web/)      │
+│ 2. commit   new records       │ ──────────────▶ │ + pre-built JSON (api/) │
+│ 3. build    storms + analyses │   _site/        │ map · storms · results  │
+│ 4. deploy   to Pages          │                 └─────────────────────────┘
+└───────────────────────────────┘
+```
+
+1. **Collect** (`python -m larain sweep`). The collector first requests DPW's rainfall page, which carries every gauge's recent totals, and pulls detailed records only for gauges with new rain.
+   - That page is intermittently served incomplete, so the request is retried twice with the identical request.
+   - If the full page doesn't arrive, the collector falls back to a polite sweep of every gauge: about every 25 min while it's raining, every 3 h otherwise.
+   - Requests identify themselves honestly (`lacounty-storm/1.0 (+repo URL)`) and never try to get around DPW's protections.
+2. **Archive.** Records are stored in `data/records/<gauge>/<YYYY-MM>.csv` exactly as DPW reported them, de-duplicated. DPW only serves the current season, so **this repository is a growing public archive** of LA County gauge data.
+3. **Build** (`python -m larain build`):
+   - Storms are detected countywide: a 6-hour dry gap separates storms, and events are merged across gauges.
+   - Every gauge is analysed over each storm window, with the results written as static JSON.
+4. **Publish.** A static site on GitHub Pages reads those files. Results are instant, and nothing is computed on a server.
+
+## Method
+
+- **Depth:** tip counts × bucket size. The bucket size (0.01 in or 1 mm) is inferred for each gauge from DPW's tip counter. DPW reports 1-mm tips rounded to 0.04 in; the tool corrects this.
+- **Peak depths:** 15-min, 1-hr, 3-hr, 6-hr and 24-hr peaks use **sliding windows** on a 1-minute grid, not clock hours.
+- **Recurrence intervals:** log-log interpolation of **NOAA Atlas 14 partial-duration** depths at the gauge. Shown as a bin plus an estimate, e.g. `10–25-yr (≈ 14-yr)`, or `< 1-yr` / `> 1000-yr`.
+- **Delayed data:** when several tips arrive in one report after a telemetry gap, they're spread over the gap and also excluded, and the result is shown as a **range**. DPW timestamps carry no time zone, so daylight-saving changes are handled explicitly.
+- **Quality flags:**
+  - missing telemetry, and outages shared by many gauges
+  - implausible bursts
+  - offline gauges
+  - distance or elevation difference between gauge and site
+  - totals far from neighbouring gauges
+  - windows that run past the end of the record
+  - storms still in progress (provisional)
+
+The analysis code is in `larain/` and covered by tests in `tests/`, including a real-data fixture of a daylight-saving catch-up report.
+
+## Run it yourself
+
+```bash
+pip install -r requirements-ci.txt
+python -m larain sweep          # collect (polite; uses the archive in data/)
+python -m larain build          # build _site/
+python -m http.server -d _site  # open http://localhost:8000
+pytest -q
+```
+
+There's also a full local FastAPI version (`python -m larain`, see `requirements.txt`) with a background collector and on-demand refresh. It's useful offline or for development.
+
+## Limitations
+
+- Point gauge data. Rainfall at a site can differ from the nearest gauge, especially in the foothills and mountains.
+- DPW telemetry is provisional and provided as-is; check important results against official sources.
+- NOAA Atlas 14 assumes a stationary climate. Results are "relative to NOAA Atlas 14", not a statement about future risk.
+- Durations stop at 24 hours, so multi-day storms may be rarest over longer durations.
+- The archive starts in October 2026 (the 2026–27 water year).
+- **Not a warning system.** For live conditions, follow the National Weather Service.
+
+## Data & licenses
+
+- **Code:** MIT (see `LICENSE`).
+- **Rain-gauge data:** LA County Department of Public Works real-time telemetry. Provided "as is" by DPW, subject to transmission errors. Not affiliated with or endorsed by LA County.
+- **Precipitation frequency:** NOAA Atlas 14 Volume 6 (public domain).
+- **Imagery:** USGS The National Map (public domain) and LA County LARIAC.
+- **Map labels:** © OpenStreetMap contributors (ODbL), via OpenFreeMap. Address search uses OpenStreetMap Nominatim.

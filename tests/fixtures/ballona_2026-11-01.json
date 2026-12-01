@@ -1,0 +1,356 @@
+{
+ "gauge_id": "2530900",
+ "source": "DPW ViewDuration duration=100, retrieved 2026-12-01T03:33:14.443767+00:00",
+ "rows": [
+  {
+   "Report_Time": "11/1/2026 11:00:23 AM",
+   "Raw_Val": "97",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.97",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 10:00:23 AM",
+   "Raw_Val": "97",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.97",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 9:00:23 AM",
+   "Raw_Val": "97",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.97",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 8:00:24 AM",
+   "Raw_Val": "97",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.97",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 7:00:23 AM",
+   "Raw_Val": "97",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.97",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 6:00:23 AM",
+   "Raw_Val": "97",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.97",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 5:00:23 AM",
+   "Raw_Val": "97",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.97",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 4:13:27 AM",
+   "Raw_Val": "97",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.97",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 4:00:23 AM",
+   "Raw_Val": "96",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.96",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 3:07:56 AM",
+   "Raw_Val": "96",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.96",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 3:01:20 AM",
+   "Raw_Val": "95",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.95",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 3:00:23 AM",
+   "Raw_Val": "94",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.94",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 2:30:04 AM",
+   "Raw_Val": "94",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.94",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 2:16:55 AM",
+   "Raw_Val": "93",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.93",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 2:03:23 AM",
+   "Raw_Val": "92",
+   "Rating1_Val": "0.20",
+   "Rating2_Val": "0.92",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 12:37:50 AM",
+   "Raw_Val": "72",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.72",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 12:25:01 AM",
+   "Raw_Val": "71",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.71",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 12:09:29 AM",
+   "Raw_Val": "70",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.70",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "11/1/2026 12:00:23 AM",
+   "Raw_Val": "69",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.69",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 11:47:43 PM",
+   "Raw_Val": "69",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.69",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 11:33:11 PM",
+   "Raw_Val": "68",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.68",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 11:24:45 PM",
+   "Raw_Val": "67",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.67",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 11:15:03 PM",
+   "Raw_Val": "66",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.66",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 11:02:49 PM",
+   "Raw_Val": "65",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.65",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 11:00:23 PM",
+   "Raw_Val": "64",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.64",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 10:48:43 PM",
+   "Raw_Val": "64",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.64",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 10:31:23 PM",
+   "Raw_Val": "63",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.63",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 10:19:58 PM",
+   "Raw_Val": "62",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.62",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 10:11:45 PM",
+   "Raw_Val": "61",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.61",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 10:02:35 PM",
+   "Raw_Val": "60",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.60",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 10:00:23 PM",
+   "Raw_Val": "59",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.59",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 9:44:33 PM",
+   "Raw_Val": "59",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.59",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 9:21:41 PM",
+   "Raw_Val": "58",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.58",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 9:06:08 PM",
+   "Raw_Val": "57",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.57",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 9:00:23 PM",
+   "Raw_Val": "56",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.56",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 8:50:43 PM",
+   "Raw_Val": "56",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.56",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 8:28:42 PM",
+   "Raw_Val": "55",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.55",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 7:59:29 PM",
+   "Raw_Val": "54",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.54",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 7:32:30 PM",
+   "Raw_Val": "53",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.53",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 7:04:26 PM",
+   "Raw_Val": "52",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.52",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 7:00:23 PM",
+   "Raw_Val": "51",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.51",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 6:41:51 PM",
+   "Raw_Val": "51",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.51",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 6:15:40 PM",
+   "Raw_Val": "50",
+   "Rating1_Val": "0.01",
+   "Rating2_Val": "0.50",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 6:00:23 PM",
+   "Raw_Val": "49",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.49",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 5:00:24 PM",
+   "Raw_Val": "49",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.49",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 4:00:23 PM",
+   "Raw_Val": "49",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.49",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 3:00:23 PM",
+   "Raw_Val": "49",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.49",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 2:00:23 PM",
+   "Raw_Val": "49",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.49",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 1:00:23 PM",
+   "Raw_Val": "49",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.49",
+   "DisplayName": "Ballona Crk "
+  },
+  {
+   "Report_Time": "10/31/2026 12:00:23 PM",
+   "Raw_Val": "49",
+   "Rating1_Val": "0",
+   "Rating2_Val": "0.49",
+   "DisplayName": "Ballona Crk "
+  }
+ ]
+}
