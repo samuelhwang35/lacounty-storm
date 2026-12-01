@@ -315,7 +315,7 @@ function renderEvents(d, opts = {}) {
   }
   el.innerHTML = eh;
   el.querySelectorAll(".row").forEach((it) => {
-    const pick = () => selectEvent(d.events[+it.dataset.ev], it);
+    const pick = () => { selectEvent(d.events[+it.dataset.ev], it); if (isMobile()) setPanel(false); };   // phones: reveal results
     it.onclick = pick;
     it.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
   });
@@ -337,6 +337,7 @@ async function selectEvent(ev, el) {
   document.querySelectorAll("#eventList .row").forEach((x) => x.classList.remove("sel"));
   if (el) el.classList.add("sel");
   state.event = ev;
+  updateFab();
   $("stormWindow").innerHTML = `<div class="kicker">Countywide storm window</div><b>${esc(ev.storm)}</b><p class="hint">Loading…</p>`;
   try {
     const s = await getJSON(`storm/${ev.storm}/summary.json`);
@@ -767,5 +768,121 @@ function clearStorm() {
   hint($("stormStatus"), "");
 }
 $("btnStorm").onclick = stormMap;
+
+// ------------------------------------------------------------------ layout: collapsible panel, map splitter, map size
+const store = {   // per-viewer layout preferences; storage can be unavailable (private mode), so never required
+  get(k) { try { return localStorage.getItem("se:" + k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem("se:" + k, v); } catch { /* ignore */ } },
+};
+const isMobile = () => window.matchMedia("(max-width: 900px)").matches;
+function afterLayout() {   // Leaflet must be told when its container changes size
+  requestAnimationFrame(() => map.invalidateSize({ pan: false }));
+  setTimeout(() => map.invalidateSize({ pan: false }), 320);   // after the CSS transition
+}
+function setPanel(open, persist = true) {
+  $("layout").classList.toggle("collapsed", !open);
+  $("controls").inert = !open;
+  $("scrim").hidden = !(open && isMobile());
+  if (persist && !isMobile()) store.set("panel", open ? "open" : "closed");
+  afterLayout();
+  if (!persist) return;                            // restoring on load: don't move keyboard focus
+  if (open) setTimeout(() => $("btnCollapse").focus({ preventScroll: true }), 50);
+  else $("btnExpandPanel").focus({ preventScroll: true });
+}
+function updateFab() {
+  const parts = [];
+  if (state.siteInfo && state.siteInfo.primary_id) parts.push(shortName(state.gmap[state.siteInfo.primary_id].name));
+  if (state.event) parts.push(new Date(state.event.start).toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric" }) + " storm");
+  $("fabContext").textContent = parts.join(" · ");
+}
+$("btnCollapse").onclick = () => setPanel(false);
+$("btnExpandPanel").onclick = () => setPanel(true);
+$("scrim").onclick = () => setPanel(false);
+document.addEventListener("keydown", (e) => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName);
+  if (e.key === "[" && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); setPanel($("layout").classList.contains("collapsed")); }
+  if (e.key === "Escape" && isMobile() && !$("layout").classList.contains("collapsed")) setPanel(false);
+});
+
+// map height: drag the handle (mouse/touch/pen), arrow keys, double-click to reset; remembered per viewer
+const MAP_DEFAULT = () => Math.round(window.innerHeight * 0.42);
+const clampMap = (h) => Math.max(180, Math.min(Math.round(window.innerHeight * 0.8), h));
+function setMapHeight(h, persist = true) {
+  const v = clampMap(h);
+  document.documentElement.style.setProperty("--map-h", v + "px");
+  if (persist) store.set("mapH", String(v));
+  map.invalidateSize({ pan: false });
+  updateMapSizeIcon();
+  return v;
+}
+(function initSplitter() {
+  const sp = $("splitter");
+  let startY = 0, startH = 0, raf = 0;
+  sp.addEventListener("pointerdown", (e) => {
+    startY = e.clientY; startH = $("map").getBoundingClientRect().height;
+    sp.setPointerCapture(e.pointerId); sp.classList.add("dragging"); document.body.classList.add("resizing");
+  });
+  sp.addEventListener("pointermove", (e) => {
+    if (!sp.classList.contains("dragging")) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => setMapHeight(startH + (e.clientY - startY), false));
+  });
+  const end = () => {
+    if (!sp.classList.contains("dragging")) return;
+    sp.classList.remove("dragging"); document.body.classList.remove("resizing");
+    store.set("mapH", String(Math.round($("map").getBoundingClientRect().height)));
+  };
+  sp.addEventListener("pointerup", end);
+  sp.addEventListener("pointercancel", end);
+  sp.addEventListener("dblclick", () => setMapHeight(MAP_DEFAULT()));
+  sp.addEventListener("keydown", (e) => {
+    const h = $("map").getBoundingClientRect().height;
+    if (e.key === "ArrowUp") { e.preventDefault(); setMapHeight(h - 40); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setMapHeight(h + 40); }
+    if (e.key === "Home") { e.preventDefault(); setMapHeight(MAP_DEFAULT()); }
+  });
+})();
+
+// one-click map size toggle (compact strip <-> tall map), as a native map control
+const ICON_EXPAND = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_SHRINK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h4V3M17 7h-4V3M3 13h4v4M17 13h-4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let mapSizeBtn = null;
+const isTall = () => $("map").getBoundingClientRect().height > window.innerHeight * 0.55;
+function updateMapSizeIcon() {
+  if (!mapSizeBtn) return;
+  const tall = isTall();
+  mapSizeBtn.innerHTML = tall ? ICON_SHRINK : ICON_EXPAND;
+  mapSizeBtn.title = tall ? "Shrink map" : "Enlarge map";
+  mapSizeBtn.setAttribute("aria-label", mapSizeBtn.title);
+}
+L.Control.MapSize = L.Control.extend({
+  options: { position: "topright" },
+  onAdd() {
+    const box = L.DomUtil.create("div", "leaflet-bar map-size");
+    mapSizeBtn = L.DomUtil.create("a", "", box);
+    mapSizeBtn.href = "#"; mapSizeBtn.setAttribute("role", "button");
+    L.DomEvent.disableClickPropagation(box);
+    L.DomEvent.on(mapSizeBtn, "click", (e) => {
+      L.DomEvent.preventDefault(e);
+      setMapHeight(isTall() ? Math.round(window.innerHeight * 0.3) : Math.round(window.innerHeight * 0.72));
+    });
+    setTimeout(updateMapSizeIcon, 0);
+    return box;
+  },
+});
+new L.Control.MapSize().addTo(map);
+
+// restore preferences: panel open by default on desktop, closed (drawer) on phones
+(function initLayout() {
+  const h = parseInt(store.get("mapH"), 10);
+  if (h) setMapHeight(h, false);
+  setPanel(isMobile() ? false : store.get("panel") !== "closed", false);
+  let wasMobile = isMobile();
+  window.addEventListener("resize", () => {
+    const m = isMobile();
+    if (m !== wasMobile) { wasMobile = m; setPanel(!m, false); }
+    afterLayout();
+  });
+})();
 
 boot();

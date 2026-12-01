@@ -160,5 +160,13 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
     if web_dir and Path(web_dir).exists():
         for f in Path(web_dir).iterdir():
             (shutil.copytree if f.is_dir() else shutil.copy2)(f, out / f.name)
+        # cache-busting: browsers may cache Pages files ~10 min; versioned URLs make a new deploy load as a
+        # matching set (never new HTML with an old script, or vice versa)
+        idx = out / "index.html"
+        if idx.exists():
+            ver = pd.Timestamp.now(tz="UTC").strftime("%Y%m%d%H%M%S")
+            html = idx.read_text(encoding="utf-8")
+            html = html.replace('src="app.js"', f'src="app.js?v={ver}"').replace('href="style.css"', f'href="style.css?v={ver}"')
+            idx.write_text(html, encoding="utf-8")
     (out / ".nojekyll").write_text("")
     return {"storms": len(storm_index), "gauges": len(gauges)}
