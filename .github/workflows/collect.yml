@@ -1,6 +1,7 @@
 # Collect LA County DPW rain-gauge data into the repo archive, rebuild the static site, publish to Pages.
 # Runs every 10 min; publishes only when new data arrived (or at least hourly). Free for public repos.
-# Scheduled runs can start a few minutes late when GitHub is busy.
+# GitHub may delay or drop scheduled runs under load, so an external scheduler can also call
+# workflow_dispatch every 10 min (see README, "Reliable scheduling"); overlapping runs just queue.
 name: Collect & publish
 
 on:
@@ -63,9 +64,11 @@ jobs:
             git push
           fi
 
+      # Publish on code pushes, forced runs, or when the collector found new data (or an hour passed).
+      # Plain workflow_dispatch runs (e.g. the external backup trigger) behave like scheduled runs.
       - name: Decide whether to publish
         id: decide
-        run: echo "publish=${{ github.event_name != 'schedule' || steps.sweep.outputs.publish == 'true' }}" >> "$GITHUB_OUTPUT"
+        run: echo "publish=${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.force) || steps.sweep.outputs.publish == 'true' }}" >> "$GITHUB_OUTPUT"
 
       - name: Build site
         if: steps.decide.outputs.publish == 'true'

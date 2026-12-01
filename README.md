@@ -28,6 +28,26 @@ GitHub Actions (every 30 min)                     GitHub Pages
    - Every gauge is analysed over each storm window, with the results written as static JSON.
 4. **Publish.** A static site on GitHub Pages reads those files. Results are instant, and nothing is computed on a server.
 
+## Reliable scheduling (backup trigger)
+
+GitHub runs the collector on a 10-minute schedule, but it may delay or skip scheduled runs when Actions is busy. A free external scheduler can call the workflow's `workflow_dispatch` endpoint as a backup:
+
+1. **Create a fine-grained token:** GitHub → Settings → Developer settings → Fine-grained tokens → *Generate new token*.
+   - *Repository access:* only this repository.
+   - *Permissions:* **Actions: Read and write**. Nothing else is needed; Metadata: read is added automatically.
+   - Set an expiry date.
+2. **Create a job at [cron-job.org](https://cron-job.org)** (free), running every 10 minutes:
+   - **URL:** `https://api.github.com/repos/<owner>/<repo>/actions/workflows/collect.yml/dispatches`
+   - **Method:** `POST`, with **Body:** `{"ref":"main"}`
+   - **Headers:**
+     - `Accept: application/vnd.github+json`
+     - `Authorization: Bearer <token>`
+     - `X-GitHub-Api-Version: 2022-11-28`
+     - `Content-Type: application/json`
+   - **Expected response:** `204 No Content`.
+
+Runs started this way behave like scheduled ones: they publish only when there's new data, and overlapping runs queue instead of doubling up. The token can only start workflows in this one repository. You can revoke it at any time under GitHub → Settings → Developer settings → Fine-grained tokens.
+
 ## Method
 
 - **Depth:** tip counts × bucket size. The bucket size (0.01 in or 1 mm) is inferred for each gauge from DPW's tip counter. DPW reports 1-mm tips rounded to 0.04 in; the tool corrects this.
