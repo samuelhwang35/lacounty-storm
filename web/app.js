@@ -81,10 +81,17 @@ const disp = (d) => d.display || d.duration;
 
 // ------------------------------------------------------------------ map
 const map = L.map("map", { zoomControl: false }).setView([34.15, -118.3], 9);
-L.control.zoom({ position: "topright" }).addTo(map);
+const isDesktop = () => window.matchMedia("(min-width: 901px)").matches;
+const zoomCtl = L.control.zoom({ position: "topright" }).addTo(map);
 L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
   { maxZoom: 20, maxNativeZoom: 16, attribution: "Imagery: USGS The National Map" }).addTo(map);
 L.control.scale({ imperial: true, metric: false, position: "bottomleft" }).addTo(map);
+// desktop: the results panel occupies the right side, so zoom + credits live bottom-left; phones keep top-right
+function placeControls() {
+  zoomCtl.setPosition(isDesktop() ? "bottomleft" : "topright");
+  map.attributionControl.setPosition(isDesktop() ? "bottomleft" : "bottomright");
+}
+placeControls();
 
 // Hybrid labels: OpenStreetMap vector tiles (OpenFreeMap) rendered client-side by MapLibre GL.
 const LABEL_LAYERS = {
@@ -354,9 +361,13 @@ function drawLinks() {
 function fitToSelection(zoom) {
   if (!state.site) return;
   const pts = [[state.site.lat, state.site.lon], ...state.sel.map((id) => [state.gmap[id].lat, state.gmap[id].lon])];
-  // fit inside the part of the map not covered by the search card (top) and the minimised sheet (bottom)
-  map.fitBounds(L.latLngBounds(pts).pad(0.2), { maxZoom: zoom || 14, animate: false,
-    paddingTopLeft: [30, 120], paddingBottomRight: [30, $("sheetHandle").offsetHeight + 80] });
+  // fit inside the part of the map not covered by the search card and the results panel/sheet
+  const full = $("sheet").dataset.state === "full";
+  const sideW = Math.min(660, window.innerWidth * 0.52);
+  const pad = isDesktop()
+    ? { paddingTopLeft: [40, 130], paddingBottomRight: [(full ? sideW : 420) + 40, 70] }
+    : { paddingTopLeft: [30, 120], paddingBottomRight: [30, $("sheetHandle").offsetHeight + 80] };
+  map.fitBounds(L.latLngBounds(pts).pad(0.2), { maxZoom: zoom || 14, animate: false, ...pad });
 }
 async function cite(id) {
   if (!state.site) return;
@@ -749,6 +760,7 @@ function setSheet(s) {
   sheet.style.top = "";
   $("sheetHandle").setAttribute("aria-expanded", String(s === "full"));
   $("sheetBody").inert = s !== "full";
+  document.body.classList.toggle("panel-open", s === "full");
 }
 const toggleSheet = () => setSheet($("sheet").dataset.state === "full" ? "peek" : "full");
 (function initSheet() {
@@ -760,7 +772,7 @@ const toggleSheet = () => setSheet($("sheet").dataset.state === "full" ? "peek" 
     handle.setPointerCapture(e.pointerId);
   });
   handle.addEventListener("pointermove", (e) => {
-    if (!drag) return;
+    if (!drag || isDesktop()) return;                      // desktop side panel: click to open/close only
     const dy = e.clientY - drag.y;
     if (!drag.moved && Math.abs(dy) < 5) return;          // a tap, not a drag
     drag.moved = true;
@@ -788,7 +800,7 @@ const toggleSheet = () => setSheet($("sheet").dataset.state === "full" ? "peek" 
     if (e.key === "Escape" && sheet.dataset.state === "full" && !document.querySelector(".menu:not(.hidden)")) setSheet("peek");
   });
   setSheet("peek");
-  window.addEventListener("resize", () => map.invalidateSize({ pan: false }));
+  window.addEventListener("resize", () => { placeControls(); map.invalidateSize({ pan: false }); });
 })();
 
 

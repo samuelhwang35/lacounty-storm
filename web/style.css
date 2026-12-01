@@ -431,4 +431,42 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
   .peek-h { font-size: 17px; }
   .peek-s { font-size: 12px; max-width: 100%; }
 }
+/* ------------------------------------------------------------------ desktop: right-hand side panel instead of the bottom sheet */
+@media (min-width: 901px) {
+  :root { --side-w: min(660px, 52vw); }
+  .sheet { left: auto; right: 14px; top: 14px; bottom: auto; width: 400px; border-radius: 14px;
+    box-shadow: 0 12px 34px -12px rgba(11,18,32,.5); transition: width .3s var(--ease), right .3s var(--ease), top .3s var(--ease), border-radius .3s; }
+  .sheet[data-state="full"] { top: 0; right: 0; bottom: 0; width: var(--side-w); border-radius: 0;
+    box-shadow: -16px 0 40px -18px rgba(11,18,32,.45); }
+  .sheet-handle { height: auto; min-height: 66px; padding: 12px 14px 12px 18px; touch-action: auto; }
+  .grip { display: none; }
+  .peek { flex-direction: column; align-items: flex-start; gap: 3px; margin: 0; }
+  .peek-h { font-size: 19px; white-space: normal; }
+  .peek-s { white-space: normal; }
+  .chev { transform: rotate(-90deg); }                         /* "<": open the panel */
+  .sheet[data-state="full"] .chev { transform: rotate(90deg); } /* ">": tuck it away */
+  .sheet[data-state="peek"] .sheet-body { display: none; }
+
+  /* results reflow for the ~660px panel */
+  .sheet .results { padding: 20px 26px 48px; max-width: none; }
+  .sheet .bar { margin: -20px -26px 22px; padding: 10px 26px; gap: 8px 10px; }
+  .sheet .bar .fresh { display: none; }
+  .sheet .hero { grid-template-columns: 1fr; gap: 18px; }
+  .sheet .hero h1 { font-size: 42px; }
+  .sheet .deck { font-size: 15px; }
+  .sheet .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 6px; }
+  .sheet .stat:nth-child(4) { border-left: 0; padding-left: 0; }
+  .sheet .stat .v { font-size: 26px; }
+  .sheet .charts { grid-template-columns: 1fr; gap: 26px; }
+  .sheet .colophon { grid-template-columns: 1fr; gap: 14px; }
+  .sheet .sec { margin-top: 44px; }
+
+  /* map furniture stays clear of the panel */
+  .legend.legend-strip { bottom: 22px; transition: left .3s var(--ease); }
+  body.panel-open .legend.legend-strip { left: calc((100% - var(--side-w)) / 2 + 24px); max-width: calc(100% - var(--side-w) - 110px);
+    flex-wrap: wrap; justify-content: center; white-space: normal; row-gap: 6px; }
+  body.panel-open .legend-strip .kicker, body.panel-open .legend-strip .unit { display: none; }
+  body.panel-open .legend-strip .bins { flex-wrap: wrap; justify-content: center; }
+  .mapwrap .leaflet-bottom { bottom: 0; }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
