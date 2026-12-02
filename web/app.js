@@ -34,6 +34,7 @@ const state = {
   gauges: [], gmap: {}, status: null, storms: [], markers: {}, charts: [],
   site: null, siteElev: null, ranked: [], sel: [], siteStorms: [], stormId: null, summary: null, result: null,
   dur: "24-hr", view: "landing", reqId: 0, followLatest: true,
+  streams: [], smap: {}, smarkers: {}, streamPeaks: {}, streamId: null, streamBack: "landing",
   metric: (() => { try { return localStorage.getItem("metric") === "depth" ? "depth" : "ri"; } catch { return "ri"; } })(),   // map: recurrence or depth
 };
 
@@ -295,7 +296,162 @@ function popupHTML(id) {
 map.on("popupopen", (e) => {
   const el = e.popup.getElement();
   el.querySelector("[data-view]")?.addEventListener("click", (ev) => { map.closePopup(); showGauge(ev.currentTarget.dataset.view); });
+  el.querySelector("[data-stream]")?.addEventListener("click", (ev) => { map.closePopup(); showStream(ev.currentTarget.dataset.stream); });
 });
+
+// ------------------------------------------------------------------ stream gauges (v2): triangles, popup, detailed view
+const FLOOD_KEYS = ["action", "minor", "moderate", "major"];
+const FLOOD_NAME = { action: "action stage", minor: "minor flood stage", moderate: "moderate flood stage", major: "major flood stage" };
+const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const cfs = (v) => `${Math.round(v).toLocaleString("en-US")} cfs`;
+const streamIcon = (sel) => L.divIcon({ className: "stream-ico" + (sel ? " sel" : ""), iconSize: sel ? [24, 24] : [17, 17], iconAnchor: sel ? [12, 15] : [8.5, 11],
+  html: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18.2 17H1.8z"/></svg>' });
+const peakOf = (id) => (state.streamPeaks ? state.streamPeaks[id] : null);
+// flood stages are only compared with NWS stage (same sensor and datum)
+function floodLine(p, g) {
+  if (!p || p.peak_stage == null || p.stage_src !== "NWS" || !g.flood || !Object.keys(g.flood).length) return "";
+  if (p.category === "below") {
+    const k = FLOOD_KEYS.find((x) => g.flood[x] != null);
+    return `${fmt(g.flood[k] - p.peak_stage, 1)} ft below ${FLOOD_NAME[k]} (${fmt(g.flood[k], 1)} ft)`;
+  }
+  return p.category ? `Reached ${FLOOD_NAME[p.category]} (${fmt(g.flood[p.category], 1)} ft)` : "";
+}
+function streamTip(id) {
+  const g = state.smap[id], p = peakOf(id);
+  if (!p) return `<b>${esc(g.name)}</b><br>Stream gauge · no data for this storm`;
+  const bits = [p.peak_stage != null ? `${fmt(p.peak_stage)} ft` : null, p.peak_flow != null ? cfs(p.peak_flow) : null].filter(Boolean).join(" · ");
+  return `<b>${esc(g.name)}</b><br>Peak ${bits}`;
+}
+function streamPopup(id) {
+  const g = state.smap[id], p = peakOf(id), fl = floodLine(p, g);
+  const ids = [g.nwps && `NWS ${g.nwps}`, g.dpw && `DPW ${g.dpw}`, g.usgs && `USGS ${g.usgs}`].filter(Boolean).join(" · ");
+  const body = !p ? `<div class="m">No record for this storm.</div>`
+    : `<div class="g">${p.peak_stage != null ? `<span>Peak stage</span><b>${fmt(p.peak_stage)} ft <small>${esc(tlabel(p.t_stage))}</small></b>` : ""}${p.peak_flow != null ? `<span>Peak flow</span><b>${cfs(p.peak_flow)} <small>${esc(tlabel(p.t_flow))}</small></b>` : ""}</div>` +
+      (fl ? `<div class="m">${esc(fl)}</div>` : "") +
+      (p.flags && p.flags.length ? `<div class="m warn">${p.flags.length === 1 ? esc(p.flags[0].msg) : `${p.flags.length} data-quality notes`}</div>` : "");
+  return `<div class="gpop"><div class="t">${esc(g.name)}</div><div class="m">Stream gauge · ${esc(ids)}</div>${body}
+    ${p ? `<button class="btn btn-sm" type="button" data-stream="${esc(id)}">Open detailed view</button>` : ""}</div>`;
+}
+function drawStreamMarkers() {
+  for (const g of state.streams) {
+    const m = L.marker([g.lat, g.lon], { icon: streamIcon(false), keyboard: true, title: g.name, riseOnHover: true }).addTo(map);
+    m.bindTooltip(() => streamTip(g.id), { direction: "top", offset: [0, -10] });
+    m.bindPopup(() => streamPopup(g.id), { maxWidth: 300 });
+    state.smarkers[g.id] = m;
+  }
+}
+function styleStreams() {
+  for (const [id, m] of Object.entries(state.smarkers)) {
+    const sel = state.view === "stream" && state.streamId === id;
+    m.setIcon(streamIcon(sel));
+    m.setOpacity(peakOf(id) ? 1 : 0.5);
+    m.setZIndexOffset(sel ? 900 : 0);
+  }
+}
+async function showStream(id, opts = {}) {
+  const g = state.smap[id];
+  if (!g || !state.stormId) return;
+  if (state.view !== "stream") state.streamBack = state.view === "site" && state.result ? "site" : "landing";
+  state.view = "stream";
+  state.streamId = id;
+  styleStreams();
+  if (opts.expand !== false) setSheet("full");
+  const token = ++state.reqId, sid = state.stormId;
+  if (!opts.silent) $("results").innerHTML = `<p class="hint" style="font-size:14px">Loading ${esc(g.name)}…</p>`;
+  const [d, rain] = await Promise.all([getJSON(`storm/${sid}/stream/${id}.json`).catch(() => null),
+    g.rain_gauge ? getJSON(`storm/${sid}/${g.rain_gauge}.json`).catch(() => null) : null]);
+  if (token !== state.reqId) return;
+  renderStream(g, d, rain);
+  writePermalink();
+}
+function leaveStream() {
+  state.streamId = null;
+  if (state.streamBack === "site" && state.result) { state.view = "site"; renderResults(state.result, state.result); writePermalink(); }
+  else { history.replaceState(null, "", location.pathname + location.search); showLanding(); }
+  styleStreams();
+}
+function renderStream(g, d, rain) {
+  state.charts.forEach((c) => c.destroy());
+  state.charts = [];
+  const s = state.summary;
+  const bar = `<div class="bar"><button class="btn btn-sm" id="btnBack" type="button">← Back</button><span class="ev">${esc(dateRange(s.start, s.end))}</span><span class="grow"></span>
+    <button class="btn btn-sm" id="btnCopy" type="button">${linkIcon}Copy link</button><button class="btn btn-sm" id="btnDl" type="button">Download data</button></div>`;
+  if (!d) {
+    setPeek(`<span class="peek-k">Stream gauge</span><span class="peek-h">${esc(g.name)}</span><span class="peek-s">No record for this storm</span>`);
+    $("results").innerHTML = bar + note("info", "No record at this gauge for this storm.");
+    bindStreamBar(g, d);
+    return;
+  }
+  const hasStage = d.peak_stage != null, hasFlow = d.peak_flow != null;
+  const head = hasStage ? `Peak <em>${fmt(d.peak_stage)} ft</em>` : `Peak <em>${cfs(d.peak_flow)}</em>`;
+  const fl = floodLine(d, g);
+  const noStages = hasStage && d.stage_src === "NWS" && !Object.keys(g.flood || {}).length;
+  const fact = [fl || (noStages ? "No NWS flood stages defined" : ""), tlabel(hasStage ? d.t_stage : d.t_flow), g.name].filter(Boolean).join(" · ");
+  const stages = d.stage_src === "NWS" ? FLOOD_KEYS.filter((k) => g.flood && g.flood[k] != null) : [];
+  const figs = [...(hasStage && hasFlow ? [["Peak flow", cfs(d.peak_flow)]] : []), ...stages.slice(0, 2).map((k) => [cap1(FLOOD_NAME[k]), `${fmt(g.flood[k], 1)} ft`])];
+  setPeek(`<span class="peek-k">Stream gauge</span><span class="peek-h">${head}</span><span class="peek-s">${esc(g.name)} · ${esc(dateRange(s.start, s.end))}</span>`);
+  const hy = rain && rain.hyetograph && rain.hyetograph.length ? rain.hyetograph : null;
+  let html = bar + `<div class="hero fade-in"><div><h1 id="hHead">${head}</h1><p class="aep-line">${esc(fact)}</p>
+      ${figs.length ? `<div class="keyfigs">${figs.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>` : ""}</div></div>`;
+  html += `<section class="sec">${secHead("", "Over the storm")}<div class="charts">
+      ${hasStage ? `<div class="fig"><h4>Stage (ft)</h4><div class="canvaswrap"><canvas id="cStage"></canvas></div></div>` : ""}
+      ${hasFlow ? `<div class="fig"><h4>Flow (cfs)</h4><div class="canvaswrap"><canvas id="cFlow"></canvas></div></div>` : ""}
+      ${hy ? `<div class="fig"><h4>Rainfall at ${esc(shortName(rain.name))} (in per 15 min)</h4><div class="canvaswrap short"><canvas id="cRain"></canvas></div></div>` : ""}
+    </div></section>`;
+  if (d.flags && d.flags.length) html += `<section class="sec">${secHead("", "Data quality")}<div class="notes-box">${d.flags.map((f) => note(f.level, f.msg)).join("")}</div></section>`;
+  const src = [hasStage && `Stage: ${d.stage_src === "NWS" ? `NWS${g.agency ? ` (${g.agency} sensor)` : ""}` : "LA County DPW"}`,
+    hasFlow && `Flow: ${d.flow_src === "DPW" ? "LA County DPW (provisional)" : "NWS"}`].filter(Boolean).join(" · ");
+  html += `<footer class="foot">${esc(src)} · 6 h before to 24 h after the storm · <a href="${REPO}" target="_blank" rel="noopener">Source &amp; method</a></footer>`;
+  $("results").innerHTML = html;
+  $("sheetBody").scrollTop = 0;
+  bindStreamBar(g, d);
+  drawStreamCharts(g, d, hy);
+}
+function bindStreamBar(g, d) {
+  $("btnBack").onclick = leaveStream;
+  $("btnCopy").onclick = (e) => copyLink(e.currentTarget);
+  $("btnDl").onclick = () => {
+    if (!d) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ generated: new Date().toISOString(), source: REPO, permalink: location.href, gauge: g, ...d }, null, 2)], { type: "application/json" }));
+    a.download = `stream-${g.id}-${d.storm}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+}
+// stage, flow and rainfall share one time axis (the storm window), so peaks and lag line up
+function drawStreamCharts(g, d, hy) {
+  const [w0, w1] = d.window.map((t) => new Date(t).getTime());
+  const T = d.t.map((t) => new Date(t).getTime());
+  const fmtX = (v) => new Date(v).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric" });
+  const xAxis = () => ({ type: "linear", min: w0, max: w1, grid: { display: false }, border: { color: C.ink }, ticks: { maxRotation: 0, maxTicksLimit: 5, callback: fmtX } });
+  const title = (c) => tlabel(new Date(c[0].parsed.x).toISOString());
+  const line = (canvas, pts, unit, extra = []) => {
+    const o = baseOpts();
+    o.scales.x = xAxis();
+    o.scales.y.beginAtZero = unit === "cfs";
+    o.interaction = { mode: "nearest", intersect: false, axis: "x" };
+    o.layout = { padding: { right: extra.length ? 78 : 8, top: 6 } };
+    o.plugins.tooltip.callbacks = { title, label: (c) => c.dataset.tip || `${c.parsed.y.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${unit}` };
+    state.charts.push(new Chart($(canvas), { type: "line", options: o, plugins: [endLabels],
+      data: { datasets: [{ data: pts, borderColor: C.accent, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.1, spanGaps: 3 * 3600e3 }, ...extra] } }));
+  };
+  if (d.peak_stage != null) {
+    const stages = d.stage_src === "NWS" ? FLOOD_KEYS.filter((k) => g.flood && g.flood[k] != null) : [];
+    const extra = stages.map((k) => ({ data: [{ x: w0, y: g.flood[k] }, { x: w1, y: g.flood[k] }], borderColor: k === "action" ? C.muted : C.ink,
+      borderDash: [5, 4], borderWidth: 1.2, pointRadius: 0, pointHitRadius: 0, endLabel: `${cap1(k)} ${fmt(g.flood[k], 1)}`, tip: `${cap1(FLOOD_NAME[k])} ${fmt(g.flood[k], 1)} ft` }));
+    line("cStage", T.map((x, i) => ({ x, y: d.stage[i] })).filter((p) => p.y != null), "ft", extra);
+  }
+  if (d.peak_flow != null) line("cFlow", T.map((x, i) => ({ x, y: d.flow[i] })).filter((p) => p.y != null), "cfs");
+  if (hy && $("cRain")) {
+    const o = baseOpts();
+    o.scales.x = xAxis();
+    o.plugins.tooltip.callbacks = { title, label: (c) => `${c.parsed.y.toFixed(2)} in` };
+    state.charts.push(new Chart($("cRain"), { type: "line", options: o,
+      data: { datasets: [{ data: hy.map((b) => ({ x: new Date(b.t).getTime(), y: b.depth_in })), stepped: "middle", fill: true,
+        backgroundColor: "rgba(37,106,191,.22)", borderColor: C.accent, borderWidth: 1, pointRadius: 0 }] } }));
+  }
+}
 
 // ------------------------------------------------------------------ boot
 async function boot() {
@@ -310,6 +466,9 @@ async function boot() {
       m.on("click", (e) => L.DomEvent.stopPropagation(e));
       state.markers[g.id] = m;
     }
+    state.streams = await getJSON("streams.json").catch(() => []);
+    state.streams.forEach((g) => (state.smap[g.id] = g));
+    drawStreamMarkers();
     renderLegend();
     placeToggle();
     renderStatus();
@@ -332,7 +491,9 @@ async function loadStorm(sid) {
   s._rows = new Map(s.gauges.map((r) => [r.id, r]));
   state.stormId = sid;
   state.summary = s;
+  state.streamPeaks = state.streams.length ? await getJSON(`storm/${sid}/streams.json`).catch(() => ({})) : {};
   colorMap();
+  styleStreams();
   return s;
 }
 
@@ -346,6 +507,7 @@ async function showLanding() {
 function renderLanding() {
   const s = state.summary, st = state.storms[0];
   if (!s) return;
+  styleStreams();
   const dm = depthMode(), isTotal = state.dur === "Total";
   // rank gauges by the active metric: rarest (return period) or wettest (absolute depth)
   const rows = s.gauges.map((r) => ({ r, v: valOf(r) })).filter((x) => x.v)
@@ -422,6 +584,21 @@ async function locate() {
 function pickMatch(m) { $("locMatches").innerHTML = ""; runSite(m.lat, m.lon, { label: m.address.split(",").slice(0, 3).join(","), zoom: 14 }); }
 $("btnLocate").onclick = locate;
 $("locInput").addEventListener("keydown", (e) => { if (e.key === "Enter") locate(); });
+// clear the site: pin, line and selection go; back to the county view of the latest storm
+function clearSite() {
+  state.reqId++;
+  state.site = null; state.siteElev = null; state.sel = []; state.result = null; state.siteStorms = [];
+  if (siteMarker) { siteMarker.remove(); siteMarker = null; }
+  linkLayer.clearLayers();
+  $("locInput").value = "";
+  $("locMatches").innerHTML = "";
+  hint($("locStatus"), "Search an address or lat, lon, use your location, or pick a gauge on the map.");
+  $("btnClear").hidden = true;
+  history.replaceState(null, "", location.pathname + location.search);
+  map.setView([34.15, -118.3], 9, { animate: false });
+  showLanding();
+}
+$("btnClear").onclick = clearSite;
 $("btnLocateMe").onclick = () => {
   if (!navigator.geolocation) { hint($("locStatus"), "Location isn't available in this browser.", true); return; }
   const btn = $("btnLocateMe");
@@ -455,6 +632,7 @@ async function runSite(lat, lon, opts = {}) {
   const token = ++state.reqId;
   if (!siteMarker) siteMarker = L.marker([lat, lon], { icon: siteIcon, interactive: false, title: "Project site", zIndexOffset: 1000 }).addTo(map);
   else siteMarker.setLatLng([lat, lon]);
+  $("btnClear").hidden = false;
   hint($("locStatus"), `${opts.label ? opts.label + " · " : ""}${lat.toFixed(5)}, ${lon.toFixed(5)}`);
   $("results").innerHTML = `<p class="hint" style="font-size:14px">Finding the latest storm at this location…</p>`;
   setPeek(`<span class="peek-k">Analyzing</span><span class="peek-s">Finding the latest storm at this location…</span>`);
@@ -495,11 +673,11 @@ function fitToSelection(zoom) {
     : { paddingTopLeft: [30, 120], paddingBottomRight: [30, $("sheetHandle").offsetHeight + 80] };
   map.fitBounds(L.latLngBounds(pts).pad(0.2), { maxZoom: zoom || 14, animate: false, ...pad });
 }
-// detailed view of one gauge. With an address/coordinate site, make it the gauge shown (site kept, line moves to it).
-// With no site, or a site that came from opening another gauge, start over at this gauge (the old selection is cleared).
-async function showGauge(id) {
+// detailed view of one gauge. From the map: always start over at that gauge (any site and its line are cleared), so
+// you can jump around the county. From the nearby-gauges table (opts.compare): keep the site, show that gauge instead.
+async function showGauge(id, opts = {}) {
   const g = state.gmap[id];
-  if (!state.site || state.site.gauge) return runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}`, gauge: id });
+  if (!opts.compare || !state.site || state.site.gauge) return runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}`, gauge: id });
   setSheet("full");
   if (state.sel[0] === id && state.result) return;
   const rest = state.sel.filter((x) => x !== id);
@@ -576,11 +754,18 @@ function extremeCheck(p, others) {
 
 // ------------------------------------------------------------------ permalinks, download, refresh
 function writePermalink() {
+  if (state.view === "stream" && state.streamId && state.stormId) { history.replaceState(null, "", `#stream=${state.streamId}&storm=${state.stormId}`); return; }
   if (!state.site || !state.stormId) return;
   history.replaceState(null, "", `#site=${state.site.lat.toFixed(5)},${state.site.lon.toFixed(5)}&storm=${state.stormId}&g=${state.sel.join(",")}`);
 }
 async function applyPermalink() {
   const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("stream") && state.smap[h.get("stream")] && state.storms.length) {
+    const sid = state.storms.some((s) => s.id === h.get("storm")) ? h.get("storm") : state.storms[0].id;
+    await loadStorm(sid);
+    await showStream(h.get("stream"));
+    return true;
+  }
   if (!h.get("site")) return false;
   const [lat, lon] = h.get("site").split(",").map(Number);
   if (!isFinite(lat) || !isFinite(lon)) return false;
@@ -616,6 +801,7 @@ async function poll(force = false) {
     gauges.forEach((g) => (state.gmap[g.id] = g));
     renderStatus();
     if (state.view === "landing") await showLanding();
+    else if (state.view === "stream") { await loadStorm(state.stormId); await showStream(state.streamId, { silent: true, expand: false }); }
     else if (state.site) {
       const gs = await getJSON(`gauge/${state.sel[0]}.json`).catch(() => ({ storms: [] }));
       state.siteStorms = gs.storms || [];
@@ -698,6 +884,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("stormLi
 
 function renderResults(d, prev) {
   state.result = d;
+  styleStreams();
   state.charts.forEach((c) => c.destroy());
   state.charts = [];
   const p = d.primary;
@@ -788,7 +975,7 @@ function comparisonTable(d) {
     t += `</tr>`;
   });
   t += `<tr><td class="strong">Storm total</td>${gs.map((g, i) => `<td class="${i === 0 ? "strong" : ""}">${g.durations ? fmt(g.event_total_in) : "–"}</td>`).join("")}</tr></tbody></table></div></section>`;
-  setTimeout(() => document.querySelectorAll(".gauge-link[data-view]").forEach((b) => (b.onclick = () => showGauge(b.dataset.view))), 0);
+  setTimeout(() => document.querySelectorAll(".gauge-link[data-view]").forEach((b) => (b.onclick = () => showGauge(b.dataset.view, { compare: true }))), 0);
   return t;
 }
 function gaugeDetail(g, open) {

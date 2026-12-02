@@ -28,6 +28,20 @@ GitHub Actions (every 10 min)                     GitHub Pages
    - Every gauge is analysed over each storm window, with the results written as static JSON.
 4. **Publish.** A static site on GitHub Pages reads those files. Results are instant, and nothing is computed on a server.
 
+## Stream gauges
+
+The map also shows about 50 LA County **stream gauges** as triangles: the LA River (Sepulveda Dam, Tujunga Ave, Arroyo Seco, Firestone, Wardlow Rd), its tributaries, the Rio Hondo, the San Gabriel River, Ballona Creek and others. They're there for post-storm reporting: what each stream did during a storm.
+
+- **Stage** comes every 15 minutes from the NWS National Water Prediction Service. It's the USACE, LA County or USGS sensor that NWS publishes.
+- **Flow (cfs)** comes from LA County DPW's Flow pages, with NWS flow where DPW has none.
+  - DPW and NWS stations are paired when they're within 0.3 mi of each other.
+  - A DPW station page always returns its whole record, so each station is pulled at most once a day, and only while it's wet.
+- **NWS action and flood stages** are compared only with NWS stage, the same sensor and datum. Many gauges have no flood stages defined.
+- The **storm window** for streams runs from 6 h before the rain starts to 24 h after it ends, to allow for runoff lag. A gauge's detailed view shows stage, flow and the nearest rain gauge's rainfall on one time axis.
+- **No flow return periods.** The channels are controlled by dams and concrete, so a Bulletin 17C frequency would mislead.
+- **Quality checks:** a stuck sensor (stage flat while rain fell nearby), isolated spikes, telemetry gaps, a stale gauge, and flow more than 3× any other gauge. Values are flagged, never hidden.
+- **Archive:** `data/streams/<nwps|dpw>/<station>/<YYYY-MM>.csv` (`t_utc, stage_ft, flow_cfs`). The merged gauge list is in `data/streams/gauges.json`.
+
 ## Reliable scheduling (backup trigger)
 
 GitHub runs the collector on a 10-minute schedule, but it may delay or skip scheduled runs when Actions is busy. A free external scheduler can call the workflow's `workflow_dispatch` endpoint as a backup:
@@ -92,6 +106,8 @@ There's also a full local FastAPI version (`python -m larain`, see `requirements
 - **Code:** MIT (see `LICENSE`).
 - **Rain-gauge data:** LA County Department of Public Works real-time telemetry. Provided "as is" by DPW, subject to transmission errors. Not affiliated with or endorsed by LA County.
 - **Precipitation frequency:** NOAA Atlas 14 Volume 6 (public domain).
+- **Stream stage and flood stages:** NOAA National Weather Service, National Water Prediction Service (public domain); sensors operated by USACE, LA County DPW and USGS.
+- **Stream flow:** LA County Department of Public Works real-time telemetry (provisional, provided "as is").
 - **Imagery:** USGS The National Map (public domain), over Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0; contains modified Copernicus Sentinel data) to fill ocean and gaps.
 - **County boundary:** US Census Bureau cartographic boundary (TIGERweb, public domain), simplified, in `web/la-county.geojson`.
 - **Map labels:** © OpenStreetMap contributors (ODbL), via OpenFreeMap. Address search uses OpenStreetMap Nominatim.

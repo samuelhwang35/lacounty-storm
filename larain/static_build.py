@@ -20,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import analysis as A
-from . import archive, config, dpw, noaa
+from . import archive, config, dpw, noaa, streams
 
 DRY_GAP_H = config.DEFAULT_DRY_GAP_H
 LIVE_H = 2                                   # "in progress" = rain somewhere in the county within this many hours
@@ -98,6 +98,14 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
                                  "season": _sum_between(gs, season0, now)}})
     _dump(api / "gauges.json", glist)
 
+    # ---- stream gauges: metadata + each one's nearest rain gauge (for the rain panel under its hydrograph)
+    sgauges = streams.gauges()
+    for sg in sgauges:
+        near = min(glist, key=lambda r: (r["lat"] - sg["lat"]) ** 2 + ((r["lon"] - sg["lon"]) * 0.83) ** 2, default=None)
+        sg["rain_gauge"] = near["id"] if near else None
+    _dump(api / "streams.json", [{k: sg.get(k) for k in ("id", "name", "lat", "lon", "agency", "flood", "nwps", "dpw",
+                                                         "dpw_name", "usgs", "rain_gauge")} for sg in sgauges])
+
     # ---- storms
     gauge_storms = {g["id"]: [] for g in gauges}
     storm_index = []
@@ -143,6 +151,19 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
         smeta = {"id": sid, "start": A.local(a), "end": A.local(b),
                  "duration_h": round((b - a).total_seconds() / 3600, 1), "ongoing": bool(ongoing)}
         _dump(api / "storm" / sid / "summary.json", {**smeta, "gauges": summary_rows, "outages": outages})
+        # stream peaks for this storm (6 h before the rain to 24 h after) + per-gauge series for the detailed view
+        if sgauges:
+            totals = {x["id"]: x["total_in"] for x in summary_rows}
+            near = {sg["id"]: (sg["rain_gauge"], totals.get(sg["rain_gauge"])) for sg in sgauges}
+            peaks, sser = streams.storm_peaks(sgauges, a, b, near, now)
+            _dump(api / "storm" / sid / "streams.json", peaks)
+            smap = {sg["id"]: sg for sg in sgauges}
+            for gid, ser in sser.items():
+                g = smap[gid]
+                _dump(api / "storm" / sid / "stream" / f"{gid}.json",
+                      {"id": gid, "name": g["name"], "agency": g.get("agency"), "flood": g.get("flood") or {},
+                       "nwps": g.get("nwps"), "dpw": g.get("dpw"), "usgs": g.get("usgs"), "storm": sid,
+                       **peaks[gid], **ser})
         wet_rows = [x for x in summary_rows if x["total_in"] >= config.MIN_EVENT_DEPTH_IN]
         top = max(summary_rows, key=lambda x: x["worst_rank"])
         storm_index.append({**smeta, "n_wet": len(wet_rows), "max_total_in": max(x["total_in"] for x in summary_rows),
@@ -155,7 +176,7 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
     status = {"built_utc": pd.Timestamp.now(tz="UTC").isoformat(), "data_as_of_utc": now.isoformat(),
               "collector": {k: st.get(k) for k in ("last_run_utc", "last_mode", "main_page_ok", "last_run_stats",
                                                     "last_sweep_utc", "last_rain_utc")},
-              "n_gauges": len(gauges), "n_storms": len(storm_index), "n_records": archive.record_count(),
+              "n_gauges": len(gauges), "n_stream_gauges": len(sgauges), "n_storms": len(storm_index), "n_records": archive.record_count(),
               "archive_start": min((A.local(series[g].record_start) for g in series if series[g].record_start is not None),
                                    default=None),
               "noaa_version": next((p["version"] for p in pfds.values() if p), None),

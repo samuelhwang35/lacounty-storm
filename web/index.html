@@ -35,6 +35,9 @@
       <div class="search">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <input id="locInput" type="text" placeholder="Address or lat, lon" autocomplete="off" aria-label="Project address or coordinates">
+        <button id="btnClear" class="icon-btn clear" type="button" title="Clear location" aria-label="Clear location" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
         <button id="btnLocateMe" class="icon-btn" type="button" title="Use my location" aria-label="Use my location">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="currentColor"/><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
@@ -50,6 +53,7 @@
       <div class="seg seg-full" id="durSeg" role="radiogroup" aria-label="Duration"></div>
       <div class="lg-cap" id="legendCap"></div>
       <div id="legendBins"></div>
+      <div class="lg-key"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18.2 17H1.8z"/></svg>Stream gauge · stage &amp; flow</div>
     </div>
   </div>
 

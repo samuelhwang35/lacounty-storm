@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from . import archive, config, dpw, geo, net, noaa
+from . import archive, config, dpw, geo, net, noaa, streams
 
 MAIN_ATTEMPTS = 3
 MAIN_RETRY_S = 15
@@ -132,10 +132,16 @@ def run(force=False) -> dict:
         st["last_rain_utc"] = max(tips)
     if mode == "sweep":
         st["last_sweep_utc"] = now.isoformat()
+    # stream gauges (stage + flow): own cadence and budget; a failure never blocks the rain archive
+    try:
+        stats.update(streams.collect(st, now))
+    except Exception as e:
+        stats["stream_errors"] = stats.get("stream_errors", 0) + 1
+        st.setdefault("streams", {})["fatal"] = f"{type(e).__name__}: {e}"[:300]
     # publish (rebuild + deploy) only when there is new data, or at least hourly so the site's
     # freshness stamp stays honest; runs every 10 min otherwise just check and exit quietly
     last_pub = st.get("last_publish_utc")
-    publish = force or stats["new_rows"] > 0 or not last_pub or \
+    publish = force or stats["new_rows"] > 0 or stats.get("stream_rows", 0) > 0 or not last_pub or \
         now - pd.Timestamp(last_pub) >= pd.Timedelta(minutes=PUBLISH_AT_LEAST_MIN)
     if publish:
         st["last_publish_utc"] = now.isoformat()
