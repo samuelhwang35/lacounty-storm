@@ -1,5 +1,6 @@
 {
- "generated_utc": "2026-12-02T22:36:14.147518+00:00",
+ "generated_utc": "2026-12-02T23:32:06.537676+00:00",
+ "pairing_v": 2,
  "gauges": [
   {
    "id": "ALWC1",
@@ -169,8 +170,8 @@
    "lat": 34.431111111111,
    "lon": -118.59972222222,
    "nwps": "BQUC1",
-   "dpw": null,
-   "dpw_name": null,
+   "dpw": "2540907",
+   "dpw_name": "Bouquet Cyn",
    "usgs": null,
    "agency": "Los Angeles County Department of Public Works",
    "flood": {
@@ -179,21 +180,8 @@
     "moderate": 9.9
    },
    "upstream": null,
-   "downstream": null
-  },
-  {
-   "id": "DPW2540907",
-   "name": "Bouquet Cyn",
-   "lat": 34.43103,
-   "lon": -118.53314,
-   "nwps": null,
-   "dpw": "2540907",
-   "dpw_name": "Bouquet Cyn",
-   "usgs": null,
-   "agency": "LA County DPW",
-   "flood": {},
-   "upstream": null,
-   "downstream": null
+   "downstream": null,
+   "paired_by": "stage"
   },
   {
    "id": "CYHC1",
@@ -432,29 +420,16 @@
    "lat": 34.446667,
    "lon": -118.4275,
    "nwps": "MNYC1",
-   "dpw": null,
-   "dpw_name": null,
+   "dpw": "2540507",
+   "dpw_name": "Mint Cyn Crk",
    "usgs": null,
    "agency": "Los Angeles County Department of Public Works",
    "flood": {
     "action": 9.8
    },
    "upstream": null,
-   "downstream": null
-  },
-  {
-   "id": "DPW2540507",
-   "name": "Mint Cyn Crk",
-   "lat": 34.43086,
-   "lon": -118.44317,
-   "nwps": null,
-   "dpw": "2540507",
-   "dpw_name": "Mint Cyn Crk",
-   "usgs": null,
-   "agency": "LA County DPW",
-   "flood": {},
-   "upstream": null,
-   "downstream": null
+   "downstream": null,
+   "paired_by": "stage"
   },
   {
    "id": "MSDC1",
@@ -633,27 +608,14 @@
    "lat": 34.032222,
    "lon": -118.010556,
    "nwps": "SJSC1",
-   "dpw": null,
-   "dpw_name": null,
+   "dpw": "2520307",
+   "dpw_name": "San Jose Crk",
    "usgs": null,
    "agency": "USACE",
    "flood": {},
    "upstream": null,
-   "downstream": null
-  },
-  {
-   "id": "DPW2520307",
-   "name": "San Jose Crk",
-   "lat": 34.023059,
-   "lon": -117.985156,
-   "nwps": null,
-   "dpw": "2520307",
-   "dpw_name": "San Jose Crk",
-   "usgs": null,
-   "agency": "LA County DPW",
-   "flood": {},
-   "upstream": null,
-   "downstream": null
+   "downstream": null,
+   "paired_by": "stage"
   },
   {
    "id": "SNIC1",
@@ -739,13 +701,14 @@
    "lat": 34.065,
    "lon": -117.9125,
    "nwps": "WCPC1",
-   "dpw": null,
-   "dpw_name": null,
+   "dpw": "2516807",
+   "dpw_name": "Walnut Crk @ Puente",
    "usgs": null,
    "agency": "USACE",
    "flood": {},
    "upstream": null,
-   "downstream": null
+   "downstream": null,
+   "paired_by": "stage"
   },
   {
    "id": "DPW2521407",
@@ -755,20 +718,6 @@
    "nwps": null,
    "dpw": "2521407",
    "dpw_name": "Walnut Crk",
-   "usgs": null,
-   "agency": "LA County DPW",
-   "flood": {},
-   "upstream": null,
-   "downstream": null
-  },
-  {
-   "id": "DPW2516807",
-   "name": "Walnut Crk @ Puente",
-   "lat": 34.065528,
-   "lon": -117.963167,
-   "nwps": null,
-   "dpw": "2516807",
-   "dpw_name": "Walnut Crk @ Puente",
    "usgs": null,
    "agency": "LA County DPW",
    "flood": {},
