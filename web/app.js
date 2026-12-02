@@ -95,16 +95,10 @@ function headlineFor(r, dur) {
   if (r >= 1000) return `Beyond NOAA's <em>1,000-year</em> ${dur}depth`;
   return `≈ <em>${niceT(r)}-year</em> ${dur}storm`;
 }
-function aepLine(r) {
-  if (r < 0) return "";
-  if (r < 1) return "Less than NOAA's 1-year depth for every duration";
-  if (r >= 1000) return "Less than a 0.1% chance in any year: the edge of NOAA's table";
-  return `${aepText(r).replace(" AEP", "")} annual exceedance probability: the chance of a storm at least this large in any given year`;
-}
 
 // continuous color scale on log(return period), 1 → 1,000 yr, interpolated in OKLab; one blue hue, light → dark
 const RI_STOPS = [[1, "#dce8f6"], [2, "#a9cbf3"], [10, "#4f92e2"], [25, "#256abf"], [100, "#17488a"], [1000, "#0b1220"]];
-const BELOW_1 = "#f4f7fb", NODATA = "#c9ced5";
+const NODATA = "#c9ced5";
 const _hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 const _lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const _gam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
@@ -130,16 +124,15 @@ function colorAt(f) {                                          // f = 0..1 along
 }
 function riColor(r) {
   if (r == null || r < 0) return NODATA;
-  if (r < 1) return BELOW_1;                                   // rain, but less than the 1-yr depth
-  return colorAt(Math.log10(r) / 3);
+  return colorAt(Math.log10(Math.max(r, 1)) / 3);               // below the 1-yr depth = the light end of the bar
 }
 // depth mode: the same ramp on a fixed, linear scale per duration, so a color means the same depth in every storm
 const DEPTH_MAX = { "1-hr": 2, "6-hr": 4, "12-hr": 8, "24-hr": 12, "48-hr": 16, Total: 20 };
 const depthMax = () => DEPTH_MAX[state.dur] || 12;
-function depthColor(d) { return d == null ? NODATA : d < 0.01 ? BELOW_1 : colorAt(d / depthMax()); }
+function depthColor(d) { return d == null ? NODATA : colorAt(d / depthMax()); }
 const riPos = (r) => Math.max(0, Math.min(1, Math.log10(Math.max(r, 1)) / 3));   // 0..1 along the 1 → 1,000-yr scale
 const RI_GRADIENT = `linear-gradient(90deg, ${Array.from({ length: 13 }, (_, i) => `${riColor(10 ** (i / 4))} ${((100 * i) / 12).toFixed(1)}%`).join(", ")})`;
-const RI_TICKS = [[1, "1"], [2, "2"], [10, "10"], [25, "25"], [100, "100"], [1000, "1k"]];
+const RI_TICKS = [[1, "≤1"], [2, "2"], [10, "10"], [25, "25"], [100, "100"], [1000, "1,000+"]];
 function scaleHTML(ticks, cls = "", pos = null, color = "") {   // ticks: [[0..1, label]]; optional marker at pos
   const mark = pos != null ? `<i class="mk" style="left:${(100 * pos).toFixed(1)}%;background:${color}"></i>` : "";
   return `<div class="ramp ${cls}"><div class="rbar" style="background:${RI_GRADIENT}">${mark}</div>
@@ -170,11 +163,13 @@ const isDesktop = () => window.matchMedia("(min-width: 901px)").matches;
 const zoomCtl = L.control.zoom({ position: "topright" }).addTo(map);
 L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
   { maxZoom: 20, maxNativeZoom: 16, attribution: "Imagery: USGS The National Map" }).addTo(map);
-L.control.scale({ imperial: true, metric: false, position: "bottomleft" }).addTo(map);
+const scaleCtl = L.control.scale({ imperial: true, metric: false, position: "bottomleft" }).addTo(map);
 // desktop: the results panel occupies the right side, so zoom + credits live bottom-left; phones keep top-right
 function placeControls() {
-  zoomCtl.setPosition(isDesktop() ? "bottomleft" : "topright");
+  // Leaflet stacks later-placed controls above earlier ones: credits along the very bottom, then scale, then zoom
   map.attributionControl.setPosition(isDesktop() ? "bottomleft" : "bottomright");
+  scaleCtl.setPosition("bottomleft");
+  zoomCtl.setPosition(isDesktop() ? "bottomleft" : "topright");
 }
 placeControls();
 
@@ -254,15 +249,15 @@ function tipHTML(id) {
 }
 function renderLegend() {
   const dm = depthMode();
-  $("metricSeg").innerHTML = [["ri", "Recurrence"], ["depth", "Depth"]].map(([k, l]) =>
-    `<button type="button" role="radio" aria-checked="${state.metric === k}" data-m="${k}">${l}</button>`).join("");
+  $("metricSeg").innerHTML = [["ri", "Recurrence interval", "Recurrence"], ["depth", "Rainfall depth", "Depth"]].map(([k, l, s]) =>
+    `<button type="button" role="radio" aria-checked="${state.metric === k}" data-m="${k}"><span class="l">${l}</span><span class="s">${s}</span></button>`).join("");
   $("metricSeg").querySelectorAll("button").forEach((b) => (b.onclick = () => setMetric(b.dataset.m)));
   $("durSeg").innerHTML = (dm ? [...DURS, "Total"] : DURS).map((d) =>
-    `<button type="button" role="radio" aria-checked="${d === state.dur}" data-d="${d}">${d === "Total" ? "Total" : d.replace("-hr", "h")}</button>`).join("");
+    `<button type="button" role="radio" aria-checked="${d === state.dur}" data-d="${d}">${d === "Total" ? "Total" : d.replace("-hr", " hr")}</button>`).join("");
   $("durSeg").querySelectorAll("button").forEach((b) => (b.onclick = () => setDuration(b.dataset.d)));
-  $("legendBins").innerHTML = `<span class="r"><span class="sw" style="background:${BELOW_1}"></span>${dm ? "0" : "&lt;1"}</span>` +
-    `${dm ? depthRampHTML("legend-ramp") : rampHTML(null, "legend-ramp")}<span class="unit">${dm ? "in" : "yr"}</span>` +
-    `<span class="r"><span class="sw" style="background:${NODATA}"></span>none</span>`;
+  $("legendCap").innerHTML = state.dur === "Total" ? `Storm total · <b>depth, inches</b>`
+    : `Max ${state.dur} rain · <b>${dm ? "depth, inches" : "recurrence interval, years"}</b>`;
+  $("legendBins").innerHTML = dm ? depthRampHTML("legend-ramp") : rampHTML(null, "legend-ramp");
 }
 function setMetric(m) {
   state.metric = m;
@@ -346,30 +341,22 @@ function renderLanding() {
   const rows = s.gauges.map((r) => ({ r, v: valOf(r) })).filter((x) => x.v)
     .sort((a, b) => (dm ? b.v.depth - a.v.depth : b.v.rank - a.v.rank));
   const top = rows[0] && rows[0].r, tv = rows[0] && rows[0].v;
-  const wet = s.gauges.filter((r) => r.total_in >= CFG.minDepth).length;
-  const raining = state.gauges.filter((g) => (g.totals.h1 || 0) > 0).length;
   const tr = tv ? tv.rank : -1, word = dm ? "wettest" : "rarest";
-  const riBits = (r) => `${riText(r)}${r >= 1 && r < 1000 ? `, ${aepText(r)}` : ""}`;
   const headline = !tv ? "Latest storm"
     : dm ? `Up to <em>${fmt(tv.depth)} in</em> ${isTotal ? "storm total" : `of ${state.dur} rain`}`
     : tr >= 1000 ? `Beyond NOAA's <em>1,000-year</em> ${state.dur} depth`
     : tr < 1 ? `Below <em>1-year</em> ${state.dur} rain` : `Up to <em>≈ ${niceT(tr)}-year</em> ${state.dur} rain`;
-  const sub = !tv ? "" : !dm ? aepLine(tr) : isTotal ? `Largest storm total, at ${shortName(top.name)}`
-    : `At ${shortName(top.name)}: ${riBits(tr)} relative to NOAA Atlas 14`;
-  const detail = !tv ? "" : isTotal ? `${fmt(tv.depth)} in storm total`
-    : `${fmt(tv.depth)} in over ${state.dur} (${riBits(tr)}), ${fmt(top.total_in)} in storm total`;
-  const max = Math.max(0.01, ...rows.slice(0, 8).map((x) => x.v.depth));
+  // one fact line: the number that isn't in the headline · where · when
+  const fact = !tv ? "" : [dm ? (isTotal ? "" : riText(tr)) : (tr >= 1 ? aepText(tr) : ""), shortName(top.name), dateRange(s.start, s.end)].filter(Boolean).join(" · ");
+  const shown = rows.slice(0, 5);
+  const max = Math.max(0.01, ...shown.map((x) => x.v.depth));
   setPeek(`<span class="peek-k">Latest storm${isLive(s.end) ? " · live" : ""}</span><span class="peek-h">${headline}</span><span class="peek-s">${esc(dateRange(s.start, s.end))}${top ? ` · ${word} at ${esc(shortName(top.name))}` : ""}</span>`);
   $("results").innerHTML = `<div class="landing fade-in">
-    <div class="hero"><div>
-      <div class="kicker">Latest storm · ${esc(dateRange(s.start, s.end))}${isLive(s.end) ? " · in progress" : ""}</div>
-      <h1>${headline}</h1>${tv ? `<p class="aep-line">${esc(sub)}</p>` : ""}
-      <p class="deck">${top ? `${dm ? "Wettest" : "Rarest"} at <b>${esc(shortName(top.name))}</b>: ${esc(detail)}. ` : ""}${wet} of ${state.gauges.length} gauges recorded rain this storm; ${raining} in the hour before ${esc(tlabel(state.status.data_as_of_utc))}. <b>Enter a project address above</b> to see what this storm did at the site.</p>
-    </div></div>
-    <section class="sec">${secHead("", `${dm ? "Wettest" : "Rarest"} gauges · ${durName()}`, `Ranked by ${dm ? "rainfall depth" : "recurrence interval"}. Click a gauge to analyze the storm there; switch between recurrence and depth, or the duration, on the map legend.`)}
-      <div class="wet">${rows.slice(0, 8).map(({ r, v }) => `<span class="nm" data-g="${esc(r.id)}">${esc(shortName(r.name))}</span><span class="b"><span style="width:${(100 * v.depth) / max}%"></span></span>${badgeFor(v)}`).join("")}</div>
+    <div class="hero"><div><h1>${headline}</h1>${fact ? `<p class="aep-line">${esc(fact)}</p>` : ""}</div></div>
+    <section class="sec">${secHead("", `${dm ? "Wettest" : "Rarest"} gauges · ${durName()}`)}
+      <div class="wet">${shown.map(({ r, v }) => `<span class="nm" data-g="${esc(r.id)}">${esc(shortName(r.name))}</span><span class="b"><span style="width:${(100 * v.depth) / max}%"></span></span>${badgeFor(v)}`).join("")}</div>
     </section>
-    <footer class="colophon"><div><b>Source</b><br>LA County Public Works gauge telemetry, archived in <a href="${REPO}" target="_blank" rel="noopener">the open repository</a> · NOAA Atlas 14</div><div><b>Limitations</b><br>${esc(state.status.disclaimer)}</div></footer>
+    ${footLine()}
   </div>`;
   $("results").querySelectorAll(".nm").forEach((el) => (el.onclick = () => {
     const g = state.gmap[el.dataset.g];
@@ -568,10 +555,10 @@ function extremeCheck(p, others) {
   if (!worst || !(worst.ri.value >= 100)) return;
   const peers = others.map((g) => g.durations.find((x) => x.duration === worst.duration)).filter(Boolean);
   const strong = peers.filter((x) => (x.ri.value || 0) >= 25).length;
-  const verdict = !peers.length ? "No comparison gauges are available, so it cannot be corroborated here."
-    : strong ? `${strong} of ${peers.length} nearby gauge(s) also exceeded the 25-yr depth at this duration, so the reading is corroborated.`
-    : `None of the ${peers.length} nearby gauge(s) exceeded the 25-yr depth at this duration, so it is NOT corroborated: treat with caution and check the raw record.`;
-  p.flags.unshift({ level: "warn", msg: `Extreme value: the ${disp(worst)} depth (${fmt(worst.depth_in)} in) is beyond NOAA's 100-year estimate (${riText(rankOf(worst.ri))}). ${verdict} NOAA's estimates are least certain at these return periods; verify against the raw gauge record (Download data) before citing.` });
+  const verdict = !peers.length ? "No nearby gauge to corroborate it."
+    : strong ? `Corroborated: ${strong} of ${peers.length} nearby gauges also exceeded 25-yr.`
+    : `Not corroborated by ${peers.length} nearby gauge${peers.length > 1 ? "s" : ""}; check the raw record.`;
+  p.flags.unshift({ level: "warn", msg: `Extreme ${disp(worst)} depth (${fmt(worst.depth_in)} in, ${riText(rankOf(worst.ri))}). ${verdict} Verify before citing.` });
 }
 
 // ------------------------------------------------------------------ permalinks, download, refresh
@@ -646,25 +633,9 @@ function riMeter(d) {
   return `<div class="meter" role="img" aria-label="Return period ${esc(riText(r))} on a 1 to 1,000-year scale">${rampHTML(r)}</div>`;
 }
 function headlineText(w) { return headlineFor(rankOf(w.ri), ""); }
-function deck(d, p, wd) {
-  const w = p.worst, g = shortName(p.name), d1 = p.durations.find((x) => disp(x) === "1-hr");
-  const lead = `Storm total <b>${fmt(p.event_total_in)} in</b> at ${esc(g)}, ${fmt(p.distance_mi, 1)} mi from the site; peak 1-hour intensity <b>${fmt(d1 && d1.intensity_inhr)} in/hr</b>. `;
-  const r = rankOf(w.ri);
-  if (r < 1)
-    return lead + `No duration reached the NOAA 1-year depth; the closest was the <b>${esc(disp(w))}</b> total, ${esc(w.ri.pct_1yr)}% of the 1-year depth.`;
-  const row = p.pfds && p.pfds.depth_in[w.duration];
-  const rarity = r >= 1000 && row
-    ? `above the NOAA Atlas 14 1,000-year depth for that duration (${fmt(row[row.length - 1])} in). That is the edge of NOAA's table, where its estimates are least certain, so read it as "extreme", not as a precise return period`
-    : `about a ${esc(niceT(r))}-year event (${esc(aepText(r))}) relative to NOAA Atlas 14`;
-  const delayed = wd.has_range ? ` Part of that window's rain arrived as delayed data, so its exact timing is uncertain (range in Details).` : "";
-  return lead + `The rarest part was the <b>${esc(disp(w))}</b> total starting ${esc(tlabel(wd.window_start))}: <b>${fmt(wd.depth_in)} in</b>, ${rarity}.${delayed}`;
-}
-function sparkline(hy) {
-  if (!hy || !hy.length) return "";
-  const max = Math.max(...hy.map((b) => b.depth_in), 0.01);
-  const peak = hy.reduce((a, b) => (b.depth_in > a.depth_in ? b : a), hy[0]);
-  return `<div class="spark" aria-hidden="true">${hy.map((b) => `<i class="${b.lump ? "lump" : ""}" style="height:${Math.max(1, (100 * b.depth_in) / max)}%"></i>`).join("")}</div>
-    <div class="spark-cap"><span>${esc(tlabel(hy[0].t))}</span><span>peak ${fmt(peak.depth_in)} in / 15 min</span><span>${esc(tlabel(hy[hy.length - 1].t, false))}</span></div>`;
+// one quiet source line for the bottom of the panel (the full disclaimer is in the README and the downloaded data)
+function footLine(asOf) {
+  return `<footer class="foot">LA County DPW gauge telemetry (provisional) · NOAA Atlas 14 Vol. 6, partial-duration${asOf ? ` · data as of ${esc(tlabel(asOf))}` : ""} · <a href="${REPO}" target="_blank" rel="noopener">Source &amp; method</a></footer>`;
 }
 function secHead(n, title, dek) { return `<div class="sec-head">${n ? `<span class="n">${n}</span>` : ""}<h3>${esc(title)}</h3></div>${dek ? `<p class="dek">${dek}</p>` : ""}`; }
 function stormMenuHTML(d) {
@@ -712,14 +683,13 @@ function renderResults(d, prev) {
   state.charts = [];
   const p = d.primary;
   let html = `<div class="bar">
-    ${stormMenuHTML(d)}<span class="sep"></span><span>${p ? esc(shortName(p.name)) : "No data"}</span>
-    <span class="grow"></span><span class="fresh">Latest data ${esc(ago(state.status.data_as_of_utc))}</span>
+    ${stormMenuHTML(d)}<span class="grow"></span>
     <button class="btn btn-sm" id="btnNewSearch" type="button" title="Search another location">New search</button>
     <button class="btn btn-sm" id="btnRefresh" type="button" title="Check for newer data">Refresh</button>
     <button class="btn btn-sm" id="btnCopy" type="button">${linkIcon}Copy link</button>
     <button class="btn btn-sm" id="btnDownload" type="button" title="Download this analysis as JSON">Download data</button>
   </div>`;
-  if (d.event.ongoing) html += `<div class="banner"><b>Provisional</b> — rain was recorded in the last ${LIVE_H} hours, so this storm may still be in progress. Results update automatically as new data arrives.</div>`;
+  if (d.event.ongoing) html += `<div class="banner"><b>Storm may still be in progress</b> · results are provisional and update automatically.</div>`;
   if (!p) {
     html += `<div class="notes-box">${note("error", "No selected gauge has data for this storm.")}${d.gauges.filter((g) => g.error).map((g) => note("warn", `${shortName(g.name)}: ${g.error}`)).join("")}</div>`;
     $("results").innerHTML = html;
@@ -729,32 +699,33 @@ function renderResults(d, prev) {
   const w = p.worst, wd = p.durations.find((x) => x.duration === w.duration);
   const wr = rankOf(w.ri);
   setPeek(`<span class="peek-k">${d.event.ongoing ? "Storm in progress" : "Latest storm"}</span><span class="peek-h">${headlineText(w)}${wr >= 1 && wr < 1000 ? ` <span class="peek-aep">${esc(aepText(wr))}</span>` : ""}</span><span class="peek-s">${esc(shortName(p.name))} · ${esc(dateRange(d.event.start, d.event.end))} · ${fmt(p.event_total_in)} in total</span>`);
-  html += `<div class="hero fade-in">
-      <div><div class="kicker">${esc(dateRange(d.event.start, d.event.end))} · ${esc(shortName(p.name))} · ${fmt(p.distance_mi, 1)} mi from site</div>
-        <h1 id="hHead">${headlineText(w)}</h1><p class="aep-line">${esc(aepLine(wr))}</p><p class="deck">${deck(d, p, wd)}</p></div>
-      <div>${sparkline(p.hyetograph)}</div></div>
+  const d1 = p.durations.find((x) => disp(x) === "1-hr");
+  // one fact line: AEP · which duration, at which gauge, how far · when (each said once)
+  const fact = [wr >= 1 ? aepText(wr) : "No duration reached NOAA's 1-year depth", `${disp(w)} rain at ${shortName(p.name)}, ${fmt(p.distance_mi, 1)} mi from site`,
+    dateRange(d.event.start, d.event.end)].join(" · ");
+  html += `<div class="hero fade-in"><div>
+      <h1 id="hHead">${headlineText(w)}</h1><p class="aep-line">${esc(fact)}</p>
+      <div class="keyfigs"><div><span>Storm total</span><b>${fmt(p.event_total_in)} in</b></div><div><span>Peak 1-hr intensity</span><b>${fmt(d1 && d1.intensity_inhr)} in/hr</b></div></div>
+    </div></div>
     <div class="stats fade-in">${p.durations.map((x) => `<div class="stat" data-k="${esc(x.duration)}"><div class="kicker">Max ${esc(disp(x))}</div>
-      <div class="v">${fmt(x.depth_in)}<small>in</small></div><div class="ri">${esc(riText(rankOf(x.ri)))}</div><div class="aep">${esc(aepText(rankOf(x.ri)))}</div>
-      <div class="s">${x.depth_in > 0 ? `from ${esc(tlabel(x.window_start))}${x.has_range ? " · includes delayed data" : ""}` : "no rain"}</div>${riMeter(x)}</div>`).join("")}</div>
-    <p class="lede">Return periods vs NOAA Atlas 14 partial-duration estimates at the gauge; only this storm's rain counts. AEP is the annual exceedance probability, the chance of at least this much rain over that duration in any given year. The scale under each value runs 1 → 1,000 years with the same colors as the map.</p>`;
-  html += `<section class="sec">${secHead("01", "Rainfall over time", `${esc(shortName(p.name))}, Pacific time. Bars are 15-minute totals.`)}
+      <div class="v">${fmt(x.depth_in)}<small>in</small></div><div class="ri">${esc(riText(rankOf(x.ri)))}</div><div class="aep">${esc(aepText(rankOf(x.ri)))}</div>${riMeter(x)}</div>`).join("")}</div>`;
+  html += `<section class="sec">${secHead("", "Rainfall over time")}
     <div class="charts">
-      <div class="fig"><h4>15-minute rainfall</h4><div class="cap">Depth per 15 minutes (in)</div><div class="canvaswrap"><canvas id="cHyeto"></canvas></div>
-        ${(p.hyetograph || []).some((b) => b.lump) ? `<div class="key"><span><i style="background:${C.accent}"></i>Rainfall</span><span><i style="background:${C.lump}"></i>Delayed data · timing uncertain</span></div>` : ""}</div>
-      <div class="fig"><h4>Cumulative rainfall</h4><div class="cap">Mass curve (in)</div><div class="canvaswrap"><canvas id="cMass"></canvas></div></div>
+      <div class="fig"><h4>15-minute rainfall (in)</h4><div class="canvaswrap"><canvas id="cHyeto"></canvas></div>
+        ${(p.hyetograph || []).some((b) => b.lump) ? `<div class="key"><span><i style="background:${C.accent}"></i>Rainfall</span><span><i style="background:${C.lump}"></i>Delayed data</span></div>` : ""}</div>
+      <div class="fig"><h4>Cumulative rainfall (in)</h4><div class="canvaswrap"><canvas id="cMass"></canvas></div></div>
     </div></section>`;
-  html += `<section class="sec">${secHead("02", "How rare was it?", "This storm's maximum depth at each duration (dots) against NOAA Atlas 14 depth–duration–frequency curves at the gauge. Log–log axes.")}
-    <div class="fig"><div class="canvaswrap tall"><canvas id="cDDF"></canvas></div><div class="key"><span><i style="background:${C.ink};border-radius:50%"></i>This storm</span><span><i style="background:linear-gradient(90deg,${C.ramp[0]},${C.ramp[6]})"></i>NOAA return periods, 1 → 100 yr</span></div></div></section>`;
+  html += `<section class="sec">${secHead("", "Compared with NOAA Atlas 14")}
+    <div class="fig"><div class="canvaswrap tall"><canvas id="cDDF"></canvas></div><div class="key"><span><i style="background:${C.ink};border-radius:50%"></i>This storm</span><span><i style="background:linear-gradient(90deg,${C.ramp[0]},${C.ramp[6]})"></i>NOAA 1 → 100-yr</span></div></div></section>`;
   html += comparisonTable(d);
-  const lvl = { error: 0, warn: 1, info: 2 };
-  const notes = [...[...p.flags].sort((a, b) => lvl[a.level] - lvl[b.level]).map((f) => note(f.level, f.msg)),
-    ...d.site_warnings.map((m) => note("warn", m)), ...d.outages.map((m) => note("info", m)), ...(p.notes || []).map((n) => note("info", n))];
-  html += `<section class="sec">${secHead("04", "Data quality", "Automated checks on this gauge's record for this storm.")}<div class="notes-box">${notes.length ? notes.join("") : note("info", "No issues detected.")}</div></section>`;
-  html += `<section class="sec">${secHead("05", "Details", "Per-gauge duration tables and the NOAA frequency tables used.")}`;
-  d.gauges.forEach((g, i) => (html += gaugeDetail(g, i === 0)));
-  html += `</section><footer class="colophon">
-      <div><b>Source</b><br>Rain: LA County Public Works gauge telemetry, archived in <a href="${REPO}" target="_blank" rel="noopener">the open repository</a><br>${esc(d.noaa_version || "NOAA Atlas 14")} · partial-duration series<br>Storm ${esc(d.storm)} · data as of ${esc(tlabel(d.analyzed_at))}</div>
-      <div><b>Limitations</b><br>${esc(d.disclaimer)}</div></footer>`;
+  // data quality: only real warnings; no section at all when the record is clean
+  const lvl = { error: 0, warn: 1 };
+  const notes = [...p.flags.filter((f) => f.level in lvl).sort((a, b) => lvl[a.level] - lvl[b.level]).map((f) => note(f.level, f.msg)),
+    ...d.site_warnings.map((m) => note("warn", m))];
+  if (notes.length) html += `<section class="sec">${secHead("", "Data quality")}<div class="notes-box">${notes.join("")}</div></section>`;
+  html += `<section class="sec">${secHead("", "Details")}`;
+  d.gauges.forEach((g) => (html += gaugeDetail(g, false)));
+  html += `</section>${footLine(d.analyzed_at)}`;
   const body = $("sheetBody"), scroll = body.scrollTop;
   $("results").innerHTML = html;
   body.scrollTop = prev && prev.storm === d.storm ? scroll : 0;   // keep place on live updates; top for a new storm
@@ -770,7 +741,7 @@ function renderResults(d, prev) {
 }
 function comparisonTable(d) {
   const gs = d.gauges;
-  let t = `<section class="sec">${secHead("03", "Nearby gauges", "The same storm at each nearby gauge: maximum depth (in), return period and AEP. The spread shows how representative the gauge is; click a gauge name to show it above.")}<div class="tablewrap"><table><thead><tr><th>Duration</th>`;
+  let t = `<section class="sec">${secHead("", "Nearby gauges · max depth (in)")}<div class="tablewrap"><table><thead><tr><th>Duration</th>`;
   gs.forEach((g, i) => (t += `<th class="gauge-th ${i === 0 ? "primary" : ""}">${i === 0 ? `<span class="shown">Shown above</span>${esc(shortName(g.short || g.name))}` : `<button type="button" class="gauge-link" data-view="${esc(g.id)}">${esc(shortName(g.short || g.name))}</button>`}<span class="sub">${fmt(g.distance_mi, 1)} mi${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}</span></th>`));
   t += `</tr></thead><tbody>`;
   const ref = gs.find((g) => g.durations && g.durations.length);

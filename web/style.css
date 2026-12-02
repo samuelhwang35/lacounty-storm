@@ -41,7 +41,18 @@ svg { flex: none; }
   border-bottom: 1px solid var(--rule); background: var(--paper); position: relative; z-index: 10; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
 .brand:hover { text-decoration: none; }
-.wordmark { font: 400 25px/1 "Instrument Serif", Georgia, "Times New Roman", serif; letter-spacing: -.005em; color: var(--ink); white-space: nowrap; }
+.wordmark { font: 650 18px/1 var(--display); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+
+/* map coloring switch: a pill in the top bar, centered (very visible; never collides with the map's cards) */
+.topbar { position: relative; }
+.metric-toggle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; display: inline-flex; gap: 2px; padding: 3px;
+  background: var(--wash); border: 1px solid var(--rule-strong); border-radius: 999px; }
+.metric-toggle button { border: 0; background: none; cursor: pointer; padding: 7px 16px; border-radius: 999px; white-space: nowrap;
+  font: 600 13px/1 var(--display); letter-spacing: -.005em; color: var(--ink-2); transition: background .2s var(--ease), color .2s var(--ease); }
+.metric-toggle button:hover { color: var(--ink); }
+.metric-toggle button[aria-checked="true"] { background: var(--accent); color: #fff; box-shadow: 0 1px 3px rgba(11,18,32,.25); }
+.metric-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.metric-toggle .s { display: none; }
 .topbar-right { display: flex; align-items: center; gap: 14px; }
 .status-pill { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--ink-2);
   font: 12.5px var(--text); cursor: default; padding: 6px 4px; }
@@ -78,13 +89,13 @@ svg { flex: none; }
 .searchcard .matches { max-height: 220px; overflow-y: auto; }
 
 /* compact horizontal legend strip along the bottom of the map: never collides with the controls */
-.legend.legend-strip { left: 50%; right: auto; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
-  padding: 7px 12px; min-width: 0; max-width: calc(100% - 24px); white-space: nowrap; }
-.legend-strip .kicker { margin: 0; padding: 0; }
-.legend-strip .seg { margin: 0; }
-.legend-strip .bins { display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: 11.5px; }
-.legend-strip .r { display: inline-flex; align-items: center; gap: 5px; line-height: 1; }
-.legend-strip .unit { color: var(--muted); }
+.legend.legend-card { left: 50%; right: auto; bottom: 22px; transform: translateX(-50%); width: 316px; padding: 10px 12px 8px;
+  display: flex; flex-direction: column; gap: 8px; }
+.legend-card .seg { margin: 0; }
+.seg-full { display: flex; }
+.seg-full button { flex: 1; padding: 6px 0; }
+.lg-cap { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+.lg-cap b { color: var(--ink-2); font-weight: 600; }
 
 /* continuous return-period scale (1 → 1,000 yr, log): map legend + the meter under each value */
 .ramp { position: relative; padding: 0 6px; }
@@ -93,8 +104,10 @@ svg { flex: none; }
 .ramp .tks span { position: absolute; top: 0; transform: translateX(-50%); }
 .ramp .mk { position: absolute; top: 50%; width: 13px; height: 13px; border-radius: 50%; transform: translate(-50%, -50%);
   border: 2.5px solid #fff; box-shadow: 0 0 0 1px rgba(11,18,32,.35), 0 1px 3px rgba(11,18,32,.3); }
-.legend-ramp { width: 190px; }
-.legend-ramp .tks { color: var(--ink-2); }
+.legend-ramp { padding: 0; }
+.legend-ramp .tks { color: var(--ink-2); font-size: 10.5px; }
+.ramp .tks span:first-child { transform: none; }
+.ramp .tks span:last-child { transform: translateX(-100%); }
 
 /* duration switch (inside the legend) */
 .seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--wash); border: 1px solid var(--rule); border-radius: 9px; margin: 2px 0 10px; }
@@ -283,6 +296,7 @@ input[type=datetime-local] { padding: 0 8px; font-variant-numeric: tabular-nums;
 .stat .s { font-size: 12px; color: var(--muted); margin-top: 3px; }
 .meter { margin-top: 12px; }
 .meter .ramp { padding: 0; }
+.meter .tks { display: none; }   /* the scale is labelled once, on the map legend */
 
 .lede { margin: 26px 0 0; font-size: 13px; color: var(--muted); }
 
@@ -385,11 +399,12 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
 @media (max-width: 900px) {
   .topbar { padding: 0 14px; }
   .searchcard { top: 10px; left: 10px; width: calc(100% - 70px); padding: 8px; }
-  .legend.legend-strip { bottom: 18px; gap: 8px; padding: 6px 8px; }
-  .legend.legend-strip { flex-wrap: wrap; justify-content: center; white-space: normal; row-gap: 6px; width: calc(100% - 20px); }
-  .legend-strip .kicker, .legend-strip .unit { display: none; }
-  .legend-strip .bins { gap: 7px; font-size: 10.5px; flex-wrap: wrap; justify-content: center; }
-  .legend-ramp { width: 150px; }
+  .legend.legend-card { width: min(316px, calc(100% - 20px)); padding: 8px 10px 6px; gap: 6px; }
+  /* phones: the switch floats on the map just above the legend (under the sheet when it's expanded) */
+  .metric-toggle { position: fixed; top: auto; bottom: calc(var(--peek) + 124px); transform: translateX(-50%); z-index: 1050;
+    background: rgba(255,255,255,.96); box-shadow: 0 6px 20px -8px rgba(11,18,32,.45); border-color: transparent; }
+  .metric-toggle .l { display: none; }
+  .metric-toggle .s { display: inline; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(4) { border-left: 1px solid var(--rule); padding-left: 20px; }
   .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -407,7 +422,7 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
 .mainpane { position: relative; height: calc(100% - 60px); overflow: hidden; }
 .mapwrap { position: absolute; inset: 0; }
 #map { height: 100%; min-height: 0; }
-.legend.legend-strip { bottom: calc(var(--peek) + 14px); }
+.legend.legend-card { bottom: calc(var(--peek) + 14px); }
 .mapwrap .leaflet-bottom { bottom: var(--peek); }          /* keep scale bar + credits above the minimised sheet */
 
 .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: calc(100% - var(--peek)); z-index: 1100; /* above Leaflet controls (1000) */
@@ -472,11 +487,26 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
   .sheet .sec { margin-top: 44px; }
 
   /* map furniture stays clear of the panel */
-  .legend.legend-strip { bottom: 22px; transition: left .3s var(--ease); }
-  body.panel-open .legend.legend-strip { left: calc((100% - var(--side-w)) / 2 + 24px); max-width: calc(100% - var(--side-w) - 110px);
-    flex-wrap: wrap; justify-content: center; white-space: normal; row-gap: 6px; }
-  body.panel-open .legend-strip .kicker, body.panel-open .legend-strip .unit { display: none; }
-  body.panel-open .legend-strip .bins { flex-wrap: wrap; justify-content: center; }
+  /* legend bottom-right of the visible map; zoom + credits stay bottom-left */
+  .legend.legend-card { left: auto; right: 14px; transform: none; bottom: 22px; transition: right .3s var(--ease); }
+  body.panel-open .legend.legend-card { right: calc(var(--side-w) + 14px); }
+  /* narrow desktops: drop the long labels so brand, switch and status never touch */
+  @media (max-width: 1080px) { .metric-toggle .l { display: none; } .metric-toggle .s { display: inline; } }
   .mapwrap .leaflet-bottom { bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ------------------------------------------------------------------ condensed panel */
+/* expanded: the handle is just a label + chevron; the headline lives once, in the body */
+.sheet[data-state="full"] .peek-h, .sheet[data-state="full"] .peek-s { display: none; }
+.sheet[data-state="full"] .sheet-handle { height: 48px; min-height: 48px; padding-top: 4px; padding-bottom: 4px; }
+.keyfigs { display: flex; gap: 28px; margin-top: 14px; }
+.keyfigs span { display: block; font: 600 10.5px/1.2 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.keyfigs b { display: block; font: 700 22px/1.2 var(--display); letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.foot { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.foot a { color: var(--ink-2); }
+@media (max-width: 900px) {
+  .topbar { z-index: 1050; }   /* lets the phone map switch (fixed, inside the header) float above the map */
+  .legend.legend-card { bottom: calc(var(--peek) + 38px); }   /* clear of the two-line map credits */
+  .metric-toggle { bottom: calc(var(--peek) + 148px); }
+}
