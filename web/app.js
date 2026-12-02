@@ -198,10 +198,10 @@ function colorMap() {
   for (const [id, m] of Object.entries(state.markers)) {
     const row = rowFor(id), v = row && row.by && row.by[state.dur];
     const fill = v ? riColor(v.rank ?? -1) : NODATA;
-    const isP = id === primary, isC = sel.includes(id);
-    m.setStyle({ radius: isP ? 10 : isC ? 8 : 6, color: isC ? C.ink : "#ffffff", weight: isP ? 3.5 : isC ? 2.5 : 1.5, fillColor: fill, fillOpacity: 1 });
+    const isP = id === primary;                                // only the gauge shown in the panel is highlighted
+    m.setStyle({ radius: isP ? 10 : 6, color: isP ? C.ink : "#ffffff", weight: isP ? 3.5 : 1.5, fillColor: fill, fillOpacity: 1 });
     m.setTooltipContent(tipHTML(id));
-    if (isC) m.bringToFront();
+    if (isP) m.bringToFront();
   }
 }
 function tipHTML(id) {
@@ -411,16 +411,14 @@ async function loadSiteStorms(wantStorm, token = state.reqId) {
 }
 function drawLinks() {
   linkLayer.clearLayers();
-  if (!state.site) return;
-  state.sel.forEach((id, i) => {
-    const g = state.gmap[id];
-    L.polyline([[state.site.lat, state.site.lon], [g.lat, g.lon]],
-      { color: i === 0 ? C.accent : "#ffffff", weight: i === 0 ? 3 : 1.5, dashArray: i === 0 ? null : "3 6", opacity: 0.95, interactive: false }).addTo(linkLayer);
-  });
+  if (!state.site || !state.sel.length) return;
+  // one line: site → the gauge shown in the panel (the nearest, unless another was opened). Nearby gauges live in the panel's table.
+  const g = state.gmap[state.sel[0]];
+  L.polyline([[state.site.lat, state.site.lon], [g.lat, g.lon]], { color: C.accent, weight: 3, opacity: 0.95, interactive: false }).addTo(linkLayer);
 }
 function fitToSelection(zoom) {
   if (!state.site) return;
-  const pts = [[state.site.lat, state.site.lon], ...state.sel.map((id) => [state.gmap[id].lat, state.gmap[id].lon])];
+  const pts = [[state.site.lat, state.site.lon], ...state.sel.slice(0, 1).map((id) => [state.gmap[id].lat, state.gmap[id].lon])];
   // fit inside the part of the map not covered by the search card and the results panel/sheet
   const full = $("sheet").dataset.state === "full";
   const sideW = Math.min(660, window.innerWidth * 0.52);
