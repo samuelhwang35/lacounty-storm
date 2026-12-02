@@ -161,8 +161,11 @@ const disp = (d) => d.display || d.duration;
 const map = L.map("map", { zoomControl: false }).setView([34.15, -118.3], 9);
 const isDesktop = () => window.matchMedia("(min-width: 901px)").matches;
 const zoomCtl = L.control.zoom({ position: "topright" }).addTo(map);
+// Sentinel-2 mosaic: seamless coast-to-ocean for the regional view, and the fill under USGS (which has no ocean tiles and a few holes)
+L.tileLayer("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+  { maxZoom: 20, maxNativeZoom: 14, attribution: 'Sentinel-2 cloudless by <a href="https://s2maps.eu" target="_blank" rel="noopener">EOX</a> (Copernicus Sentinel data 2016)' }).addTo(map);
 L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
-  { maxZoom: 20, maxNativeZoom: 16, attribution: "Imagery: USGS The National Map" }).addTo(map);
+  { minZoom: 12, maxZoom: 20, maxNativeZoom: 16, attribution: "Imagery: USGS The National Map" }).addTo(map);
 const scaleCtl = L.control.scale({ imperial: true, metric: false, position: "bottomleft" }).addTo(map);
 // desktop: the results panel occupies the right side, so zoom + credits live bottom-left; phones keep top-right
 function placeControls() {
@@ -360,7 +363,7 @@ function renderLanding() {
   </div>`;
   $("results").querySelectorAll(".nm").forEach((el) => (el.onclick = () => {
     const g = state.gmap[el.dataset.g];
-    runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}`, storm: st.id });
+    runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}`, storm: st.id, gauge: g.id });
   }));
 }
 
@@ -438,7 +441,9 @@ function siteWarnings(lat, lon, nearestMi) {
 }
 async function runSite(lat, lon, opts = {}) {
   state.view = "site";
-  state.site = { lat, lon };
+  // gauge: the site was picked by opening a gauge (no address); a shared link landing exactly on a gauge counts too
+  const atGauge = opts.gauge || (state.gauges.find((g) => Math.abs(g.lat - lat) < 1e-4 && Math.abs(g.lon - lon) < 1e-4) || {}).id || null;
+  state.site = { lat, lon, gauge: atGauge };
   state.siteElev = null;
   const token = ++state.reqId;
   if (!siteMarker) siteMarker = L.marker([lat, lon], { icon: siteIcon, interactive: false, title: "Project site", zIndexOffset: 1000 }).addTo(map);
@@ -483,10 +488,11 @@ function fitToSelection(zoom) {
     : { paddingTopLeft: [30, 120], paddingBottomRight: [30, $("sheetHandle").offsetHeight + 80] };
   map.fitBounds(L.latLngBounds(pts).pad(0.2), { maxZoom: zoom || 14, animate: false, ...pad });
 }
-// detailed view of one gauge: with a project site, make it the gauge shown (site + nearby comparison kept);
-// without one, analyze the storm at the gauge itself. Either way the results panel opens.
+// detailed view of one gauge. With an address/coordinate site, make it the gauge shown (site kept, line moves to it).
+// With no site, or a site that came from opening another gauge, start over at this gauge (the old selection is cleared).
 async function showGauge(id) {
-  if (!state.site) { const g = state.gmap[id]; return runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}` }); }
+  const g = state.gmap[id];
+  if (!state.site || state.site.gauge) return runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}`, gauge: id });
   setSheet("full");
   if (state.sel[0] === id && state.result) return;
   const rest = state.sel.filter((x) => x !== id);
