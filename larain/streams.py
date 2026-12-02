@@ -222,6 +222,19 @@ def load(src: str, sid: str, start: pd.Timestamp, end: pd.Timestamp) -> pd.DataF
     return df.loc[(df.index >= start) & (df.index <= end), ["stage_ft", "flow_cfs"]].astype(float)
 
 
+def has_flow(g: dict) -> bool:
+    """True if any archived row for this gauge (DPW or NWS) carries a flow value."""
+    for src in ("dpw", "nwps"):
+        sid = g.get(src)
+        d = STREAMS / src / sid if sid else None
+        if not d or not d.exists():
+            continue
+        for p in d.glob("*.csv"):
+            if pd.read_csv(p, usecols=["flow_cfs"])["flow_cfs"].notna().any():
+                return True
+    return False
+
+
 def last_time(src: str, sid: str) -> pd.Timestamp | None:
     d = STREAMS / src / sid
     files = sorted(d.glob("*.csv")) if d.exists() else []

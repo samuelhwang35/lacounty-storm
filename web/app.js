@@ -304,7 +304,7 @@ const FLOOD_KEYS = ["action", "minor", "moderate", "major"];
 const FLOOD_NAME = { action: "action stage", minor: "minor flood stage", moderate: "moderate flood stage", major: "major flood stage" };
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const cfs = (v) => `${Math.round(v).toLocaleString("en-US")} cfs`;
-const streamIcon = (sel) => L.divIcon({ className: "stream-ico" + (sel ? " sel" : ""), iconSize: sel ? [24, 24] : [17, 17], iconAnchor: sel ? [12, 15] : [8.5, 11],
+const streamIcon = (sel) => L.divIcon({ className: "stream-ico" + (sel ? " sel" : ""), iconSize: sel ? [26, 26] : [20, 20], iconAnchor: sel ? [13, 16] : [10, 13],
   html: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18.2 17H1.8z"/></svg>' });
 const peakOf = (id) => (state.streamPeaks ? state.streamPeaks[id] : null);
 // flood stages are only compared with NWS stage (same sensor and datum)
@@ -319,14 +319,14 @@ function floodLine(p, g) {
 function streamTip(id) {
   const g = state.smap[id], p = peakOf(id);
   if (!p) return `<b>${esc(g.name)}</b><br>Stream gauge · no data for this storm`;
-  const bits = [p.peak_stage != null ? `${fmt(p.peak_stage)} ft` : null, p.peak_flow != null ? cfs(p.peak_flow) : null].filter(Boolean).join(" · ");
+  const bits = [p.peak_flow != null ? cfs(p.peak_flow) : null, p.peak_stage != null ? `${fmt(p.peak_stage)} ft` : null].filter(Boolean).join(" · ");
   return `<b>${esc(g.name)}</b><br>Peak ${bits}`;
 }
 function streamPopup(id) {
   const g = state.smap[id], p = peakOf(id), fl = floodLine(p, g);
   const ids = [g.nwps && `NWS ${g.nwps}`, g.dpw && `DPW ${g.dpw}`, g.usgs && `USGS ${g.usgs}`].filter(Boolean).join(" · ");
   const body = !p ? `<div class="m">No record for this storm.</div>`
-    : `<div class="g">${p.peak_stage != null ? `<span>Peak stage</span><b>${fmt(p.peak_stage)} ft <small>${esc(tlabel(p.t_stage))}</small></b>` : ""}${p.peak_flow != null ? `<span>Peak flow</span><b>${cfs(p.peak_flow)} <small>${esc(tlabel(p.t_flow))}</small></b>` : ""}</div>` +
+    : `<div class="g">${p.peak_flow != null ? `<span>Peak flow</span><b>${cfs(p.peak_flow)} <small>${esc(tlabel(p.t_flow))}</small></b>` : ""}${p.peak_stage != null ? `<span>Peak stage</span><b>${fmt(p.peak_stage)} ft <small>${esc(tlabel(p.t_stage))}</small></b>` : ""}</div>` +
       (fl ? `<div class="m">${esc(fl)}</div>` : "") +
       (p.flags && p.flags.length ? `<div class="m warn">${p.flags.length === 1 ? esc(p.flags[0].msg) : `${p.flags.length} data-quality notes`}</div>` : "");
   return `<div class="gpop"><div class="t">${esc(g.name)}</div><div class="m">Stream gauge · ${esc(ids)}</div>${body}
@@ -383,24 +383,25 @@ function renderStream(g, d, rain) {
     return;
   }
   const hasStage = d.peak_stage != null, hasFlow = d.peak_flow != null;
-  const head = hasStage ? `Peak <em>${fmt(d.peak_stage)} ft</em>` : `Peak <em>${cfs(d.peak_flow)}</em>`;
+  // flow leads; stage (and how it compares with NWS flood stages) follows
+  const head = hasFlow ? `Peak <em>${cfs(d.peak_flow)}</em>` : `Peak <em>${fmt(d.peak_stage)} ft</em>`;
   const fl = floodLine(d, g);
-  const noStages = hasStage && d.stage_src === "NWS" && !Object.keys(g.flood || {}).length;
-  const fact = [fl || (noStages ? "No NWS flood stages defined" : ""), tlabel(hasStage ? d.t_stage : d.t_flow), g.name].filter(Boolean).join(" · ");
+  const fact = [tlabel(hasFlow ? d.t_flow : d.t_stage), g.name].join(" · ");
   const stages = d.stage_src === "NWS" ? FLOOD_KEYS.filter((k) => g.flood && g.flood[k] != null) : [];
-  const figs = [...(hasStage && hasFlow ? [["Peak flow", cfs(d.peak_flow)]] : []), ...stages.slice(0, 2).map((k) => [cap1(FLOOD_NAME[k]), `${fmt(g.flood[k], 1)} ft`])];
-  setPeek(`<span class="peek-k">Stream gauge</span><span class="peek-h">${head}</span><span class="peek-s">${esc(g.name)} · ${esc(dateRange(s.start, s.end))}</span>`);
+  const figs = [...(hasFlow && hasStage ? [["Peak stage", `${fmt(d.peak_stage)} ft`]] : []), ...stages.slice(0, 2).map((k) => [cap1(FLOOD_NAME[k]), `${fmt(g.flood[k], 1)} ft`])];
+  setPeek(`<span class="peek-k">Stream gauge · flow</span><span class="peek-h">${head}</span><span class="peek-s">${esc(g.name)} · ${esc(dateRange(s.start, s.end))}</span>`);
   const hy = rain && rain.hyetograph && rain.hyetograph.length ? rain.hyetograph : null;
   let html = bar + `<div class="hero fade-in"><div><h1 id="hHead">${head}</h1><p class="aep-line">${esc(fact)}</p>
-      ${figs.length ? `<div class="keyfigs">${figs.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>` : ""}</div></div>`;
+      ${figs.length ? `<div class="keyfigs">${figs.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>` : ""}
+      ${fl ? `<p class="stage-note">${esc(fl)}</p>` : ""}</div></div>`;
   html += `<section class="sec">${secHead("", "Over the storm")}<div class="charts">
-      ${hasStage ? `<div class="fig"><h4>Stage (ft)</h4><div class="canvaswrap"><canvas id="cStage"></canvas></div></div>` : ""}
       ${hasFlow ? `<div class="fig"><h4>Flow (cfs)</h4><div class="canvaswrap"><canvas id="cFlow"></canvas></div></div>` : ""}
+      ${hasStage ? `<div class="fig"><h4>Stage (ft)</h4><div class="canvaswrap"><canvas id="cStage"></canvas></div></div>` : ""}
       ${hy ? `<div class="fig"><h4>Rainfall at ${esc(shortName(rain.name))} (in per 15 min)</h4><div class="canvaswrap short"><canvas id="cRain"></canvas></div></div>` : ""}
     </div></section>`;
   if (d.flags && d.flags.length) html += `<section class="sec">${secHead("", "Data quality")}<div class="notes-box">${d.flags.map((f) => note(f.level, f.msg)).join("")}</div></section>`;
-  const src = [hasStage && `Stage: ${d.stage_src === "NWS" ? `NWS${g.agency ? ` (${g.agency} sensor)` : ""}` : "LA County DPW"}`,
-    hasFlow && `Flow: ${d.flow_src === "DPW" ? "LA County DPW (provisional)" : "NWS"}`].filter(Boolean).join(" · ");
+  const src = [hasFlow && `Flow: ${d.flow_src === "DPW" ? "LA County DPW (provisional)" : "NWS"}`,
+    hasStage && `Stage: ${d.stage_src === "NWS" ? `NWS${g.agency ? ` (${g.agency} sensor)` : ""}` : "LA County DPW"}`].filter(Boolean).join(" · ");
   html += `<footer class="foot">${esc(src)} · 6 h before to 24 h after the storm · <a href="${REPO}" target="_blank" rel="noopener">Source &amp; method</a></footer>`;
   $("results").innerHTML = html;
   $("sheetBody").scrollTop = 0;

@@ -99,7 +99,7 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
     _dump(api / "gauges.json", glist)
 
     # ---- stream gauges: metadata + each one's nearest rain gauge (for the rain panel under its hydrograph)
-    sgauges = streams.gauges()
+    sgauges = [sg for sg in streams.gauges() if streams.has_flow(sg)]   # flow matters most; stage-only gauges aren't shown
     for sg in sgauges:
         near = min(glist, key=lambda r: (r["lat"] - sg["lat"]) ** 2 + ((r["lon"] - sg["lon"]) * 0.83) ** 2, default=None)
         sg["rain_gauge"] = near["id"] if near else None
