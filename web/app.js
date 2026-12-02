@@ -70,8 +70,74 @@ function dateRange(a, b) {
   const A_ = new Date(a).toLocaleDateString("en-US", o), B_ = new Date(b).toLocaleDateString("en-US", { ...o, year: "numeric" });
   return dparts(a).key === dparts(b).key ? B_ : `${A_} – ${B_}`;
 }
-function niceT(t) { return t < 10 ? (Math.round(t * 10) / 10).toString() : Math.round(t).toString(); }
-function badgeClass(rank) { return rank >= 50 ? "b3" : rank >= 10 ? "b2" : rank >= 1 ? "b1" : ""; }
+function niceT(t) { return t < 10 ? (Math.round(t * 10) / 10).toString() : t < 100 ? Math.round(t).toString() : (Math.round(t / 10) * 10).toLocaleString("en-US"); }
+
+// ------------------------------------------------------------------ recurrence: one number + annual exceedance probability
+// "rank" = interpolated NOAA return period in years (fraction of the 1-yr depth when below 1-yr; -1 = no data).
+const rankOf = (ri) => (!ri ? -1 : ri.value != null ? ri.value : ri.pct_1yr != null ? (ri.pct_1yr / 100) * 0.999 : -1);
+function riText(r) { return r == null || r < 0 ? "–" : r < 1 ? "< 1-yr" : r >= 1000 ? "> 1,000-yr" : `≈ ${niceT(r)}-yr`; }
+// NOAA partial-duration return period T → annual exceedance probability: AEP = 1 − e^(−1/T)  (≈ 1/T for T ≥ 10)
+const aepPct = (r) => 100 * (1 - Math.exp(-1 / r));
+function aepText(r) {
+  if (r == null || r < 0) return "";
+  if (r < 1) return "> 63% AEP";
+  if (r >= 1000) return "< 0.1% AEP";
+  const p = aepPct(r);
+  return `${p >= 10 ? Math.round(p) : Math.max(0.1, Math.round(p * 10) / 10)}% AEP`;
+}
+function headlineFor(r, dur) {
+  if (r < 0) return "No data";
+  if (r < 1) return `Below a <em>1-year</em> ${dur}storm`;
+  if (r >= 1000) return `Beyond NOAA's <em>1,000-year</em> ${dur}depth`;
+  return `≈ <em>${niceT(r)}-year</em> ${dur}storm`;
+}
+function aepLine(r) {
+  if (r < 0) return "";
+  if (r < 1) return "More than a 63% chance of being equalled or exceeded in any year";
+  if (r >= 1000) return "Less than a 0.1% chance in any year: the edge of NOAA's table";
+  return `${aepText(r).replace(" AEP", "")} annual exceedance probability: the chance of a storm at least this large in any given year`;
+}
+
+// continuous color scale on log(return period), 1 → 1,000 yr, interpolated in OKLab; one blue hue, light → dark
+const RI_STOPS = [[1, "#dce8f6"], [2, "#a9cbf3"], [10, "#4f92e2"], [25, "#256abf"], [100, "#17488a"], [1000, "#0b1220"]];
+const BELOW_1 = "#f4f7fb", NODATA = "#c9ced5";
+const _hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const _lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const _gam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+function toLab(h) {
+  const [r, g, b] = _hex(h).map(_lin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
+    s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+}
+function fromLab([L, a, b]) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return "#" + [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s]
+    .map((c) => Math.round(255 * Math.min(1, Math.max(0, _gam(c)))).toString(16).padStart(2, "0")).join("");
+}
+const LAB_STOPS = RI_STOPS.map(([t, h]) => [Math.log10(t), toLab(h)]);
+function riColor(r) {
+  if (r == null || r < 0) return NODATA;
+  if (r < 1) return BELOW_1;                                   // rain, but less than the 1-yr depth
+  const x = Math.min(3, Math.log10(r));
+  for (let i = 1; i < LAB_STOPS.length; i++) if (x <= LAB_STOPS[i][0]) {
+    const [x0, a] = LAB_STOPS[i - 1], [x1, b] = LAB_STOPS[i], f = (x - x0) / (x1 - x0);
+    return fromLab(a.map((v, k) => v + f * (b[k] - v)));
+  }
+  return RI_STOPS[RI_STOPS.length - 1][1];
+}
+const riPos = (r) => Math.max(0, Math.min(1, Math.log10(Math.max(r, 1)) / 3));   // 0..1 along the 1 → 1,000-yr scale
+const RI_GRADIENT = `linear-gradient(90deg, ${Array.from({ length: 13 }, (_, i) => `${riColor(10 ** (i / 4))} ${((100 * i) / 12).toFixed(1)}%`).join(", ")})`;
+const RI_TICKS = [[1, "1"], [2, "2"], [10, "10"], [25, "25"], [100, "100"], [1000, "1k"]];
+function rampHTML(r, cls = "") {   // the shared scale: map legend (no marker) and the meter under each value (marker)
+  const mark = r != null && r >= 0 ? `<i class="mk" style="left:${(100 * riPos(r)).toFixed(1)}%;background:${riColor(r)}"></i>` : "";
+  return `<div class="ramp ${cls}"><div class="rbar" style="background:${RI_GRADIENT}">${mark}</div>
+    <div class="tks">${RI_TICKS.map(([t, l]) => `<span style="left:${(100 * riPos(t)).toFixed(1)}%">${l}</span>`).join("")}</div></div>`;
+}
+function riBadge(r) {
+  const bg = riColor(r), light = toLab(bg)[0] > 0.6;
+  return `<span class="badge" style="background:${bg};border-color:${light ? "var(--rule)" : bg};color:${light ? "var(--ink)" : "#fff"}">${esc(riText(r))}</span>`;
+}
 function haversineMi(a, b, c, d) {
   const R = 3958.8, r = Math.PI / 180, dp = (c - a) * r, dl = (d - b) * r;
   const h = Math.sin(dp / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dl / 2) ** 2;
@@ -123,18 +189,12 @@ const linkLayer = L.layerGroup().addTo(map);
 const siteIcon = L.divIcon({ className: "", html: '<div class="site-pin"></div>', iconSize: [20, 20], iconAnchor: [10, 10] });
 
 // ------------------------------------------------------------------ countywide coloring (always on)
-const RI_BINS = [
-  { max: 1, label: "< 1-yr", color: "#e3ebf5" }, { max: 2, label: "1–2-yr", color: "#a9cbf3" }, { max: 10, label: "2–10-yr", color: "#4f92e2" },
-  { max: 25, label: "10–25-yr", color: "#256abf" }, { max: 100, label: "25–100-yr", color: "#17488a" }, { max: Infinity, label: "≥ 100-yr", color: "#0b1220" },
-];
-const NODATA = "#c9ced5";
-const binFor = (r) => RI_BINS.find((b) => r < b.max) || RI_BINS[RI_BINS.length - 1];
 function rowFor(id) { return state.summary ? state.summary._rows.get(id) : null; }
 function colorMap() {
   const sel = state.sel, primary = sel[0];
   for (const [id, m] of Object.entries(state.markers)) {
     const row = rowFor(id), v = row && row.by && row.by[state.dur];
-    const fill = v ? binFor(v.rank ?? -1).color : NODATA;
+    const fill = v ? riColor(v.rank ?? -1) : NODATA;
     const isP = id === primary, isC = sel.includes(id);
     m.setStyle({ radius: isP ? 10 : isC ? 8 : 6, color: isC ? C.ink : "#ffffff", weight: isP ? 3.5 : isC ? 2.5 : 1.5, fillColor: fill, fillOpacity: 1 });
     m.setTooltipContent(tipHTML(id));
@@ -143,13 +203,13 @@ function colorMap() {
 }
 function tipHTML(id) {
   const g = state.gmap[id], row = rowFor(id), v = row && row.by && row.by[state.dur];
-  return `<b>${esc(shortName(g.name))}</b><br>${v ? `${state.dur}: <b>${esc(v.short)}</b> · ${fmt(v.depth)} in<br>Storm total ${fmt(row.total_in)} in` : "No data for this storm"}`;
+  return `<b>${esc(shortName(g.name))}</b><br>${v ? `${state.dur}: <b>${esc(riText(v.rank))}</b> <span class="tip-aep">${esc(aepText(v.rank))}</span> · ${fmt(v.depth)} in<br>Storm total ${fmt(row.total_in)} in` : "No data for this storm"}`;
 }
 function renderLegend() {
   $("durSeg").innerHTML = DURS.map((d) => `<button type="button" role="radio" aria-checked="${d === state.dur}" data-d="${d}">${d.replace("-hr", "h")}</button>`).join("");
   $("durSeg").querySelectorAll("button").forEach((b) => (b.onclick = () => setDuration(b.dataset.d)));
-  $("legendBins").innerHTML = RI_BINS.map((b) => `<span class="r"><span class="sw" style="background:${b.color}"></span>${b.label.replace("-yr", "")}</span>`).join("") +
-    `<span class="r"><span class="sw" style="background:${NODATA}"></span>none</span><span class="unit">yr</span>`;
+  $("legendBins").innerHTML = `<span class="r"><span class="sw" style="background:${BELOW_1}"></span>&lt;1</span>${rampHTML(null, "legend-ramp")}` +
+    `<span class="unit">yr</span><span class="r"><span class="sw" style="background:${NODATA}"></span>none</span>`;
 }
 function setDuration(d) {
   state.dur = d;
@@ -158,21 +218,17 @@ function setDuration(d) {
   if (state.view === "landing") renderLanding();
 }
 
-// gauge popups: numbers for the current storm + "Cite this gauge" (never moves the site)
+// gauge popups: numbers for the current storm + "Open detailed view" (that gauge's analysis in the results panel; never moves the site)
 function popupHTML(id) {
   const g = state.gmap[id], row = rowFor(id), v = row && row.by && row.by[state.dur];
-  const cited = state.sel[0] === id;
   return `<div class="gpop"><div class="t">${esc(shortName(g.name))}</div>
     <div class="m">ID ${esc(g.id)}${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}${state.site ? ` · ${fmt(haversineMi(state.site.lat, state.site.lon, g.lat, g.lon), 1)} mi from site` : ""}</div>
-    ${row ? `<div class="g"><span>Storm total</span><b>${fmt(row.total_in)} in</b><span>${state.dur}</span><b>${esc(v ? v.short : "–")}</b><span>Worst</span><b>${esc(row.worst_label)} · ${esc(row.worst_duration)}</b></div>` : `<div class="m">No record for this storm.</div>`}
-    ${state.site ? (cited ? `<span class="cited">Cited gauge</span>` : `<button class="btn btn-sm" type="button" data-cite="${esc(id)}">Cite this gauge</button>`) : `<button class="btn btn-sm" type="button" data-here="${esc(id)}">Analyze at this gauge</button>`}</div>`;
+    ${row ? `<div class="g"><span>Storm total</span><b>${fmt(row.total_in)} in</b><span>${state.dur}</span><b>${esc(v ? riText(v.rank) : "–")}${v ? ` <small>${esc(aepText(v.rank))}</small>` : ""}</b><span>Rarest</span><b>${esc(riText(row.worst_rank))} · ${esc(row.worst_duration)}</b></div>` : `<div class="m">No record for this storm.</div>`}
+    <button class="btn btn-sm" type="button" data-view="${esc(id)}">Open detailed view</button></div>`;
 }
 map.on("popupopen", (e) => {
   const el = e.popup.getElement();
-  el.querySelector("[data-cite]")?.addEventListener("click", (ev) => { map.closePopup(); cite(ev.currentTarget.dataset.cite); });
-  el.querySelector("[data-here]")?.addEventListener("click", (ev) => {
-    const g = state.gmap[ev.currentTarget.dataset.here]; map.closePopup(); runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}` });
-  });
+  el.querySelector("[data-view]")?.addEventListener("click", (ev) => { map.closePopup(); showGauge(ev.currentTarget.dataset.view); });
 });
 
 // ------------------------------------------------------------------ boot
@@ -227,18 +283,19 @@ function renderLanding() {
   const top = rows[0], tv = top && top.by[state.dur];
   const wet = s.gauges.filter((r) => r.total_in >= CFG.minDepth).length;
   const raining = state.gauges.filter((g) => (g.totals.h1 || 0) > 0).length;
-  const headline = !tv ? "Latest storm" : tv.label.startsWith(">") ? `Beyond NOAA's <em>1,000-year</em> ${state.dur} depth`
-    : tv.label === "< 1-yr" ? `Below <em>1-year</em> ${state.dur} rain` : `Up to <em>≈ ${niceT(tv.rank)}-year</em> ${state.dur} rain`;
+  const tr = tv ? tv.rank : -1;
+  const headline = !tv ? "Latest storm" : tr >= 1000 ? `Beyond NOAA's <em>1,000-year</em> ${state.dur} depth`
+    : tr < 1 ? `Below <em>1-year</em> ${state.dur} rain` : `Up to <em>≈ ${niceT(tr)}-year</em> ${state.dur} rain`;
   const max = Math.max(0.01, ...rows.slice(0, 8).map((r) => r.by[state.dur].depth));
   setPeek(`<span class="peek-k">Latest storm${s.ongoing ? " · live" : ""}</span><span class="peek-h">${headline}</span><span class="peek-s">${esc(dateRange(s.start, s.end))}${top ? ` · most severe at ${esc(shortName(top.name))}` : ""}</span>`);
   $("results").innerHTML = `<div class="landing fade-in">
     <div class="hero"><div>
       <div class="kicker">Latest storm · ${esc(dateRange(s.start, s.end))}${s.ongoing ? " · in progress" : ""}</div>
-      <h1>${headline}</h1>
-      <p class="deck">${top ? `Most severe at <b>${esc(shortName(top.name))}</b>: ${fmt(tv.depth)} in over ${state.dur} (${esc(tv.short)}), ${fmt(top.total_in)} in storm total. ` : ""}${wet} of ${state.gauges.length} gauges recorded rain this storm; ${raining} in the hour before ${esc(tlabel(state.status.data_as_of_utc))}. <b>Enter a project address above</b> to see what this storm did at the site.</p>
+      <h1>${headline}</h1>${tv ? `<p class="aep-line">${esc(aepLine(tr))}</p>` : ""}
+      <p class="deck">${top ? `Most severe at <b>${esc(shortName(top.name))}</b>: ${fmt(tv.depth)} in over ${state.dur} (${esc(riText(tr))}, ${esc(aepText(tr))}),${fmt(top.total_in)} in storm total. ` : ""}${wet} of ${state.gauges.length} gauges recorded rain this storm; ${raining} in the hour before ${esc(tlabel(state.status.data_as_of_utc))}. <b>Enter a project address above</b> to see what this storm did at the site.</p>
     </div></div>
     <section class="sec">${secHead("", `Most severe gauges · ${state.dur}`, "Click a gauge to analyze the storm there. Switch the duration on the map legend.")}
-      <div class="wet">${rows.slice(0, 8).map((r) => `<span class="nm" data-g="${esc(r.id)}">${esc(shortName(r.name))}</span><span class="b"><span style="width:${(100 * r.by[state.dur].depth) / max}%"></span></span><span class="badge ${badgeClass(r.by[state.dur].rank)}">${esc(r.by[state.dur].short)}</span>`).join("")}</div>
+      <div class="wet">${rows.slice(0, 8).map((r) => `<span class="nm" data-g="${esc(r.id)}">${esc(shortName(r.name))}</span><span class="b"><span style="width:${(100 * r.by[state.dur].depth) / max}%"></span></span>${riBadge(r.by[state.dur].rank)}`).join("")}</div>
     </section>
     <footer class="colophon"><div><b>Source</b><br>LA County Public Works gauge telemetry, archived in <a href="${REPO}" target="_blank" rel="noopener">the open repository</a> · NOAA Atlas 14</div><div><b>Limitations</b><br>${esc(state.status.disclaimer)}</div></footer>
   </div>`;
@@ -369,8 +426,12 @@ function fitToSelection(zoom) {
     : { paddingTopLeft: [30, 120], paddingBottomRight: [30, $("sheetHandle").offsetHeight + 80] };
   map.fitBounds(L.latLngBounds(pts).pad(0.2), { maxZoom: zoom || 14, animate: false, ...pad });
 }
-async function cite(id) {
-  if (!state.site) return;
+// detailed view of one gauge: with a project site, make it the gauge shown (site + nearby comparison kept);
+// without one, analyze the storm at the gauge itself. Either way the results panel opens.
+async function showGauge(id) {
+  if (!state.site) { const g = state.gmap[id]; return runSite(g.lat, g.lon, { label: `At ${shortName(g.name)}` }); }
+  setSheet("full");
+  if (state.sel[0] === id && state.result) return;
   const rest = state.sel.filter((x) => x !== id);
   state.sel = [id, ...rest].slice(0, Math.max(CFG.nGauges, state.sel.includes(id) ? state.sel.length : CFG.nGauges));
   drawLinks();
@@ -440,7 +501,7 @@ function extremeCheck(p, others) {
   const verdict = !peers.length ? "No comparison gauges are available, so it cannot be corroborated here."
     : strong ? `${strong} of ${peers.length} nearby gauge(s) also exceeded the 25-yr depth at this duration, so the reading is corroborated.`
     : `None of the ${peers.length} nearby gauge(s) exceeded the 25-yr depth at this duration, so it is NOT corroborated: treat with caution and check the raw record.`;
-  p.flags.unshift({ level: "warn", msg: `Extreme value: the ${disp(worst)} depth (${fmt(worst.depth_in)} in) is beyond NOAA's 100-year estimate (${worst.ri.label}). ${verdict} NOAA's estimates are least certain at these return periods; verify against the raw gauge record (Download data) before citing.` });
+  p.flags.unshift({ level: "warn", msg: `Extreme value: the ${disp(worst)} depth (${fmt(worst.depth_in)} in) is beyond NOAA's 100-year estimate (${riText(rankOf(worst.ri))}). ${verdict} NOAA's estimates are least certain at these return periods; verify against the raw gauge record (Download data) before citing.` });
 }
 
 // ------------------------------------------------------------------ permalinks, download, refresh
@@ -502,41 +563,31 @@ function rangeText(d, key, unit = " in", digits = 2) {
   if (d.has_range && b != null && Math.abs(a - b) > 1e-6) return `${fmt(Math.min(a, b), digits)}–${fmt(Math.max(a, b), digits)}${unit}`;
   return `${fmt(a, digits)}${unit}`;
 }
-function riRange(d) {
-  if (!d) return "–";
-  if (d.has_range && d.ri_excl && d.ri_excl.label !== d.ri.label) return `${d.ri_excl.label} to ${d.ri.label}`;
-  return d.ri.label;
+// one value + its AEP (the best estimate: delayed data spread over its gap); the range is kept only in the Details tables
+function riCell(d) { if (!d || !d.ri) return "–"; const r = rankOf(d.ri); return `${esc(riText(r))} <span class="aep">${esc(aepText(r))}</span>`; }
+function riRangeDetail(d) {
+  if (!d || !d.ri) return "–";
+  const a = rankOf(d.ri), b = d.has_range && d.ri_excl ? rankOf(d.ri_excl) : a;
+  return riText(Math.min(a, b)) === riText(Math.max(a, b)) ? riText(a) : `${riText(Math.min(a, b))} to ${riText(Math.max(a, b))}`;
 }
-function rank(ri) { return ri.value != null ? ri.value : ri.pct_1yr != null ? (ri.pct_1yr / 100) * 0.999 : 0; }
 function riMeter(d) {
   if (!d || !d.ri) return "";
-  const W = 200, lo = Math.log(0.5), hi = Math.log(200);
-  const x = (t) => Math.max(0, Math.min(W, (W * (Math.log(Math.max(t, 0.5)) - lo)) / (hi - lo)));
-  const vx = x(rank(d.ri));
-  let band = "";
-  if (d.has_range && d.ri_excl) { const a = x(rank(d.ri_excl)); band = `<rect x="${Math.min(a, vx)}" y="5" width="${Math.abs(vx - a)}" height="6" rx="3" fill="${C.accent}" opacity=".22"/>`; }
-  return `<svg class="meter" viewBox="0 0 ${W} 26" preserveAspectRatio="none" role="img" aria-label="Recurrence interval scale: ${esc(d.ri.label)}">
-    <line x1="0" y1="8" x2="${W}" y2="8" stroke="${C.rule}" stroke-width="2"/><line x1="0" y1="8" x2="${vx}" y2="8" stroke="${C.accent}" stroke-width="2.5"/>${band}
-    ${[1, 2, 5, 10, 25, 100].map((t) => `<line x1="${x(t)}" y1="5" x2="${x(t)}" y2="11" stroke="#c4cad2" stroke-width="1"/><text x="${x(t)}" y="23" font-size="8.5" text-anchor="middle" fill="${C.muted}" font-family="Inter, sans-serif">${t}</text>`).join("")}
-    <circle cx="${vx}" cy="8" r="4.5" fill="${C.accent}" stroke="#fff" stroke-width="2"/></svg>`;
+  const r = rankOf(d.ri);
+  return `<div class="meter" role="img" aria-label="Return period ${esc(riText(r))} on a 1 to 1,000-year scale">${rampHTML(r)}</div>`;
 }
-function headlineText(w, wd) {
-  const ri = w.ri, rx = w.ri_excl;
-  if (ri.label === "< 1-yr") return `Below a <em>1-year</em> storm`;
-  if (ri.label.startsWith(">")) return `Beyond NOAA's <em>1,000-year</em> depth`;
-  if (wd && wd.has_range && rx && rx.label !== ri.label) return `≈ <em>${rx.value != null ? niceT(rx.value) : "<1"}–${niceT(ri.value)}</em>-year storm`;
-  return `≈ <em>${niceT(ri.value)}</em>-year storm`;
-}
+function headlineText(w) { return headlineFor(rankOf(w.ri), ""); }
 function deck(d, p, wd) {
   const w = p.worst, g = shortName(p.name), d1 = p.durations.find((x) => disp(x) === "1-hr");
   const lead = `Storm total <b>${fmt(p.event_total_in)} in</b> at ${esc(g)}, ${fmt(p.distance_mi, 1)} mi from the site; peak 1-hour intensity <b>${fmt(d1 && d1.intensity_inhr)} in/hr</b>. `;
-  if (w.ri.label === "< 1-yr")
+  const r = rankOf(w.ri);
+  if (r < 1)
     return lead + `No duration reached the NOAA 1-year depth; the closest was the <b>${esc(disp(w))}</b> total, ${esc(w.ri.pct_1yr)}% of the 1-year depth.`;
   const row = p.pfds && p.pfds.depth_in[w.duration];
-  const rarity = w.ri.label.startsWith(">") && row
+  const rarity = r >= 1000 && row
     ? `above the NOAA Atlas 14 1,000-year depth for that duration (${fmt(row[row.length - 1])} in). That is the edge of NOAA's table, where its estimates are least certain, so read it as "extreme", not as a precise return period`
-    : `a ${esc(riRange(wd))} event relative to NOAA Atlas 14`;
-  return lead + `The rarest part was the <b>${esc(disp(w))}</b> total starting ${esc(tlabel(wd.window_start))}: <b>${rangeText(wd, "depth_in")}</b>, ${rarity}.`;
+    : `about a ${esc(niceT(r))}-year event (${esc(aepText(r))}) relative to NOAA Atlas 14`;
+  const delayed = wd.has_range ? ` Part of that window's rain arrived as delayed data, so its exact timing is uncertain (range in Details).` : "";
+  return lead + `The rarest part was the <b>${esc(disp(w))}</b> total starting ${esc(tlabel(wd.window_start))}: <b>${fmt(wd.depth_in)} in</b>, ${rarity}.${delayed}`;
 }
 function sparkline(hy) {
   if (!hy || !hy.length) return "";
@@ -556,7 +607,7 @@ function stormMenuHTML(d) {
       return `<div class="row e-row${ev.storm === d.storm ? " sel" : ""}" role="option" data-s="${esc(ev.storm)}" tabindex="0">
         <div class="e-date"><div class="d">${p.day}</div><div class="m">${p.mon}</div></div>
         <div class="e-main"><div class="depth">${fmt(ev.depth_in)} in<small>${fmt(ev.duration_h, 1)} h${i === 0 ? '<span class="now-tag">latest</span>' : ""}</small></div></div>
-        ${ev.worst ? `<span class="badge ${badgeClass(ev.worst.rank)}">${esc(ev.worst.short)}</span>` : "<span></span>"}</div>`;
+        ${ev.worst ? riBadge(ev.worst.rank) : "<span></span>"}</div>`;
     }).join("") || '<p class="hint" style="padding:8px">No other storms at this gauge.</p>'}</div></div>`;
 }
 function bindBar() {
@@ -606,15 +657,16 @@ function renderResults(d, prev) {
     return;
   }
   const w = p.worst, wd = p.durations.find((x) => x.duration === w.duration);
-  setPeek(`<span class="peek-k">${d.event.ongoing ? "Storm in progress" : "Latest storm"}</span><span class="peek-h">${headlineText(w, wd)}</span><span class="peek-s">${esc(shortName(p.name))} · ${esc(dateRange(d.event.start, d.event.end))} · ${fmt(p.event_total_in)} in total</span>`);
+  const wr = rankOf(w.ri);
+  setPeek(`<span class="peek-k">${d.event.ongoing ? "Storm in progress" : "Latest storm"}</span><span class="peek-h">${headlineText(w)}${wr >= 1 && wr < 1000 ? ` <span class="peek-aep">${esc(aepText(wr))}</span>` : ""}</span><span class="peek-s">${esc(shortName(p.name))} · ${esc(dateRange(d.event.start, d.event.end))} · ${fmt(p.event_total_in)} in total</span>`);
   html += `<div class="hero fade-in">
       <div><div class="kicker">${esc(dateRange(d.event.start, d.event.end))} · ${esc(shortName(p.name))} · ${fmt(p.distance_mi, 1)} mi from site</div>
-        <h1 id="hHead">${headlineText(w, wd)}</h1><p class="deck">${deck(d, p, wd)}</p></div>
+        <h1 id="hHead">${headlineText(w)}</h1><p class="aep-line">${esc(aepLine(wr))}</p><p class="deck">${deck(d, p, wd)}</p></div>
       <div>${sparkline(p.hyetograph)}</div></div>
     <div class="stats fade-in">${p.durations.map((x) => `<div class="stat" data-k="${esc(x.duration)}"><div class="kicker">Max ${esc(disp(x))}</div>
-      <div class="v">${rangeText(x, "depth_in", "")}<small>in</small></div><div class="ri">${esc(riRange(x))}</div>
-      <div class="s">${x.depth_in > 0 ? `from ${esc(tlabel(x.window_start))}` : "no rain"}</div>${riMeter(x)}</div>`).join("")}</div>
-    <p class="lede">Recurrence intervals vs NOAA Atlas 14 partial-duration estimates at the gauge; only this storm's rain counts. Scale under each value: 1 → 100 years (log).</p>`;
+      <div class="v">${fmt(x.depth_in)}<small>in</small></div><div class="ri">${esc(riText(rankOf(x.ri)))}</div><div class="aep">${esc(aepText(rankOf(x.ri)))}</div>
+      <div class="s">${x.depth_in > 0 ? `from ${esc(tlabel(x.window_start))}${x.has_range ? " · includes delayed data" : ""}` : "no rain"}</div>${riMeter(x)}</div>`).join("")}</div>
+    <p class="lede">Return periods vs NOAA Atlas 14 partial-duration estimates at the gauge; only this storm's rain counts. AEP is the annual exceedance probability, the chance of at least this much rain over that duration in any given year. The scale under each value runs 1 → 1,000 years with the same colors as the map.</p>`;
   html += `<section class="sec">${secHead("01", "Rainfall over time", `${esc(shortName(p.name))}, Pacific time. Bars are 15-minute totals.`)}
     <div class="charts">
       <div class="fig"><h4>15-minute rainfall</h4><div class="cap">Depth per 15 minutes (in)</div><div class="canvaswrap"><canvas id="cHyeto"></canvas></div>
@@ -627,7 +679,7 @@ function renderResults(d, prev) {
   const lvl = { error: 0, warn: 1, info: 2 };
   const notes = [...[...p.flags].sort((a, b) => lvl[a.level] - lvl[b.level]).map((f) => note(f.level, f.msg)),
     ...d.site_warnings.map((m) => note("warn", m)), ...d.outages.map((m) => note("info", m)), ...(p.notes || []).map((n) => note("info", n))];
-  html += `<section class="sec">${secHead("04", "Data quality", "Automated checks on the cited gauge's record for this storm.")}<div class="notes-box">${notes.length ? notes.join("") : note("info", "No issues detected.")}</div></section>`;
+  html += `<section class="sec">${secHead("04", "Data quality", "Automated checks on this gauge's record for this storm.")}<div class="notes-box">${notes.length ? notes.join("") : note("info", "No issues detected.")}</div></section>`;
   html += `<section class="sec">${secHead("05", "Details", "Per-gauge duration tables and the NOAA frequency tables used.")}`;
   d.gauges.forEach((g, i) => (html += gaugeDetail(g, i === 0)));
   html += `</section><footer class="colophon">
@@ -648,20 +700,20 @@ function renderResults(d, prev) {
 }
 function comparisonTable(d) {
   const gs = d.gauges;
-  let t = `<section class="sec">${secHead("03", "Nearby gauges", "The same storm at each nearby gauge: maximum depth (in) and recurrence interval. Pick which gauge to cite; the spread shows how representative it is.")}<div class="tablewrap"><table><thead><tr><th>Duration</th>`;
-  gs.forEach((g, i) => (t += `<th class="cite-th ${i === 0 ? "primary" : ""}"><label><input type="radio" name="cite" value="${esc(g.id)}" ${i === 0 ? "checked" : ""}>${i === 0 ? "Cited · " : ""}${esc(shortName(g.short || g.name))}</label><span class="sub">${fmt(g.distance_mi, 1)} mi${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}</span></th>`));
+  let t = `<section class="sec">${secHead("03", "Nearby gauges", "The same storm at each nearby gauge: maximum depth (in), return period and AEP. The spread shows how representative the gauge is; click a gauge name to show it above.")}<div class="tablewrap"><table><thead><tr><th>Duration</th>`;
+  gs.forEach((g, i) => (t += `<th class="gauge-th ${i === 0 ? "primary" : ""}">${i === 0 ? `<span class="shown">Shown above</span>${esc(shortName(g.short || g.name))}` : `<button type="button" class="gauge-link" data-view="${esc(g.id)}">${esc(shortName(g.short || g.name))}</button>`}<span class="sub">${fmt(g.distance_mi, 1)} mi${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}</span></th>`));
   t += `</tr></thead><tbody>`;
   const ref = gs.find((g) => g.durations && g.durations.length);
   if (ref) ref.durations.forEach((_, k) => {
     t += `<tr><td class="strong">${esc(disp(ref.durations[k]))}</td>`;
     gs.forEach((g, i) => {
       const x = g.durations && g.durations[k];
-      t += x ? `<td class="${x.touches_lump ? "flagged" : ""}${i === 0 ? " strong" : ""}">${rangeText(x, "depth_in", "")}<span class="sub">${esc(riRange(x))}</span></td>` : `<td>–</td>`;
+      t += x ? `<td class="${x.touches_lump ? "flagged" : ""}${i === 0 ? " strong" : ""}"${x.touches_lump ? ' title="Includes delayed data; see Details for the range"' : ""}>${fmt(x.depth_in)}<span class="sub">${riCell(x)}</span></td>` : `<td>–</td>`;
     });
     t += `</tr>`;
   });
   t += `<tr><td class="strong">Storm total</td>${gs.map((g, i) => `<td class="${i === 0 ? "strong" : ""}">${g.durations ? fmt(g.event_total_in) : "–"}</td>`).join("")}</tr></tbody></table></div></section>`;
-  setTimeout(() => document.querySelectorAll('input[name="cite"]').forEach((r) => r.addEventListener("change", (e) => cite(e.target.value))), 0);
+  setTimeout(() => document.querySelectorAll(".gauge-link[data-view]").forEach((b) => (b.onclick = () => showGauge(b.dataset.view))), 0);
   return t;
 }
 function gaugeDetail(g, open) {
@@ -670,10 +722,10 @@ function gaugeDetail(g, open) {
   if (g.error) return s + note("error", g.error) + `</div></details>`;
   if (!open && (g.flags || []).length) s += `<div class="notes-box">${g.flags.map((f) => note(f.level, f.msg)).join("")}</div>`;
   if (g.durations && g.durations.length) {
-    s += `<div class="tablewrap"><table><thead><tr><th>Duration</th><th>Max depth (in)</th><th>Intensity (in/hr)</th><th>Recurrence interval</th><th>Window (Pacific)</th><th>Notes</th></tr></thead><tbody>`;
+    s += `<div class="tablewrap"><table><thead><tr><th>Duration</th><th>Max depth (in)</th><th>Intensity (in/hr)</th><th>Return period</th><th>AEP</th><th>Window (Pacific)</th><th>Notes</th></tr></thead><tbody>`;
     g.durations.forEach((x) => {
       const n = [x.touches_lump && "delayed data (range)", x.touches_gap && "missing telemetry", x.incomplete && "record incomplete"].filter(Boolean).join(", ");
-      s += `<tr><td class="strong">${esc(disp(x))}</td><td class="${x.touches_lump ? "flagged" : ""}">${rangeText(x, "depth_in", "", 3)}</td><td>${fmt(x.intensity_inhr)}</td><td>${esc(riRange(x))}</td><td>${x.depth_in > 0 ? `${esc(tlabel(x.window_start))} – ${esc(tlabel(x.window_end))}` : "–"}</td><td>${esc(n)}</td></tr>`;
+      s += `<tr><td class="strong">${esc(disp(x))}</td><td class="${x.touches_lump ? "flagged" : ""}">${rangeText(x, "depth_in", "", 3)}</td><td>${fmt(x.intensity_inhr)}</td><td>${esc(riRangeDetail(x))}</td><td>${esc(aepText(rankOf(x.ri)))}</td><td>${x.depth_in > 0 ? `${esc(tlabel(x.window_start))} – ${esc(tlabel(x.window_end))}` : "–"}</td><td>${esc(n)}</td></tr>`;
     });
     s += `</tbody></table></div>`;
   }
@@ -736,14 +788,14 @@ function drawCharts(g) {
     pointRadius: 0, pointHitRadius: 6, tension: 0.25,
     data: keys.filter(([k]) => p.depth_in[k]).map(([k, h]) => ({ x: h, y: p.depth_in[k][p.aris.indexOf(T)] })) }));
   ds.push({ type: "line", label: "This storm", showLine: true, borderColor: "rgba(11,18,32,.25)", borderDash: [3, 4], borderWidth: 1,
-    data: g.durations.map((x) => ({ x: x.minutes / 60, y: Math.max(x.depth_in, 0.005), lump: x.touches_lump, ri: riRange(x) })),
+    data: g.durations.map((x) => ({ x: x.minutes / 60, y: Math.max(x.depth_in, 0.005), lump: x.touches_lump, ri: `${riText(rankOf(x.ri))} (${aepText(rankOf(x.ri))})` })),
     pointRadius: 6, pointHoverRadius: 8, pointBackgroundColor: C.ink, pointBorderColor: "#ffffff", pointBorderWidth: 2.5 });
   const o3 = baseOpts();
   o3.layout = { padding: { right: 46, top: 8 } };
   o3.interaction = { mode: "nearest", intersect: false };
   const fh = (h) => `${h}-hr`;
   o3.plugins.tooltip.callbacks = { title: () => "", label: (c) => c.dataset.label === "This storm"
-    ? `This storm · ${fh(c.raw.x)}: ${c.raw.y.toFixed(2)} in → ${c.raw.ri}${c.raw.lump ? " (range)" : ""}` : `NOAA ${c.dataset.label} · ${fh(c.raw.x)}: ${c.raw.y.toFixed(2)} in` };
+    ? `This storm · ${fh(c.raw.x)}: ${c.raw.y.toFixed(2)} in → ${c.raw.ri}${c.raw.lump ? " · includes delayed data" : ""}` : `NOAA ${c.dataset.label} · ${fh(c.raw.x)}: ${c.raw.y.toFixed(2)} in` };
   o3.scales.x = { type: "logarithmic", min: 0.8, max: 60, grid: { color: C.rule }, border: { color: C.ink }, title: { display: true, text: "Duration", color: C.muted },
     afterBuildTicks: (ax) => { ax.ticks = [1, 6, 12, 24, 48].map((v) => ({ value: v })); }, ticks: { autoSkip: false, maxRotation: 0, callback: (v) => fh(v) } };
   o3.scales.y = { type: "logarithmic", grid: { color: C.rule }, border: { display: false }, title: { display: true, text: "Depth (in)", color: C.muted },

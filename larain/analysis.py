@@ -119,7 +119,14 @@ def _rolling(arr: np.ndarray, w: int) -> np.ndarray:
 def _nice(t: float) -> str:
     if t < 10:
         return f"{t:.1f}"
-    return f"{t:.0f}"
+    if t < 100:
+        return f"{t:.0f}"
+    return f"{round(t, -1):,.0f}"
+
+
+def aep_pct(t: float) -> float:
+    """Annual exceedance probability (%) for a NOAA partial-duration return period T: 1 - e^(-1/T)."""
+    return 100.0 * (1.0 - math.exp(-1.0 / t))
 
 
 def recurrence(depth: float, row: list[float]) -> dict:
@@ -145,7 +152,7 @@ def recurrence(depth: float, row: list[float]) -> dict:
             t0, t1 = aris[i], aris[i + 1]
             f = (math.log(depth) - math.log(d0)) / (math.log(d1) - math.log(d0))
             t = math.exp(math.log(t0) + f * (math.log(t1) - math.log(t0)))
-            out.update(value=round(t, 2), lo=t0, hi=t1, label=f"{t0}–{t1}-yr (≈ {_nice(t)}-yr)")
+            out.update(value=round(t, 2), lo=t0, hi=t1, aep_pct=round(aep_pct(t), 2), label=f"≈ {_nice(t)}-yr")
             return out
     out["label"] = "n/a"
     return out

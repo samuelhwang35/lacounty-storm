@@ -1,6 +1,6 @@
 # LA County Storm Events
 
-**What storm hit your site?** Search an address in Los Angeles County, pick a storm, and see how rare it was. The tool reports peak 15-minute to 24-hour rainfall at the nearest LA County Public Works rain gauges, compared with NOAA Atlas 14 recurrence intervals, with data-quality checks and a shareable link.
+**What storm hit your site?** Search an address in Los Angeles County, pick a storm, and see how rare it was. The tool reports peak 1-, 6-, 12-, 24- and 48-hour rainfall at the nearest LA County Public Works rain gauges, compared with NOAA Atlas 14 recurrence intervals, with data-quality checks and a shareable link.
 
 **Live site:** https://samuelhwang35.github.io/lacounty-storm/
 
@@ -9,7 +9,7 @@ It's free, has no servers and no accounts, and is fully open: the code and the r
 ## How it works
 
 ```
-GitHub Actions (every 30 min)                     GitHub Pages
+GitHub Actions (every 10 min)                     GitHub Pages
 ┌───────────────────────────────┐                 ┌─────────────────────────┐
 │ 1. collect  DPW gauge data    │  data/ (git)    │ static site (web/)      │
 │ 2. commit   new records       │ ──────────────▶ │ + pre-built JSON (api/) │
@@ -51,9 +51,10 @@ Runs started this way behave like scheduled ones: they publish only when there's
 ## Method
 
 - **Depth:** tip counts × bucket size. The bucket size (0.01 in or 1 mm) is inferred for each gauge from DPW's tip counter. DPW reports 1-mm tips rounded to 0.04 in; the tool corrects this.
-- **Peak depths:** 15-min, 1-hr, 3-hr, 6-hr and 24-hr peaks use **sliding windows** on a 1-minute grid, not clock hours.
-- **Recurrence intervals:** log-log interpolation of **NOAA Atlas 14 partial-duration** depths at the gauge. Shown as a bin plus an estimate, e.g. `10–25-yr (≈ 14-yr)`, or `< 1-yr` / `> 1000-yr`.
-- **Delayed data:** when several tips arrive in one report after a telemetry gap, they're spread over the gap and also excluded, and the result is shown as a **range**. DPW timestamps carry no time zone, so daylight-saving changes are handled explicitly.
+- **Peak depths:** 1-, 6-, 12-, 24- and 48-hr peaks use **sliding windows** on a 1-minute grid, not clock hours. Only the selected storm's rain counts.
+- **Recurrence intervals:** log-log interpolation of **NOAA Atlas 14 partial-duration** depths at the gauge, shown as one estimate (e.g. `≈ 14-yr`, or `< 1-yr` / `> 1,000-yr`) with its **annual exceedance probability** (AEP). For a partial-duration return period *T*, AEP = 1 − e^(−1/*T*), which is ≈ 1/*T* for *T* ≥ 10 (100-yr ≈ 1%).
+- **Map colors:** a continuous scale on log(return period) from 1 to 1,000 years, the same scale shown under each value in the results.
+- **Delayed data:** when several tips arrive in one report after a telemetry gap, they're spread over the gap (the value shown) and also excluded; the resulting range is listed in the per-gauge Details table. DPW timestamps carry no time zone, so daylight-saving changes are handled explicitly.
 - **Quality flags:**
   - missing telemetry, and outages shared by many gauges
   - implausible bursts
@@ -82,7 +83,7 @@ There's also a full local FastAPI version (`python -m larain`, see `requirements
 - Point gauge data. Rainfall at a site can differ from the nearest gauge, especially in the foothills and mountains.
 - DPW telemetry is provisional and provided as-is; check important results against official sources.
 - NOAA Atlas 14 assumes a stationary climate. Results are "relative to NOAA Atlas 14", not a statement about future risk.
-- Durations stop at 24 hours, so multi-day storms may be rarest over longer durations.
+- Durations stop at 48 hours, so longer storms may be rarest over longer durations.
 - The archive starts in October 2026 (the 2026–27 water year).
 - **Not a warning system.** For live conditions, follow the National Weather Service.
 
@@ -91,5 +92,5 @@ There's also a full local FastAPI version (`python -m larain`, see `requirements
 - **Code:** MIT (see `LICENSE`).
 - **Rain-gauge data:** LA County Department of Public Works real-time telemetry. Provided "as is" by DPW, subject to transmission errors. Not affiliated with or endorsed by LA County.
 - **Precipitation frequency:** NOAA Atlas 14 Volume 6 (public domain).
-- **Imagery:** USGS The National Map (public domain) and LA County LARIAC.
+- **Imagery:** USGS The National Map (public domain).
 - **Map labels:** © OpenStreetMap contributors (ODbL), via OpenFreeMap. Address search uses OpenStreetMap Nominatim.

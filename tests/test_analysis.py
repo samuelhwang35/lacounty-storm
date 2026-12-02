@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 
 import pandas as pd
@@ -173,7 +174,8 @@ def test_recurrence_interpolation():
     assert r["lo"] == 10 and r["value"] == pytest.approx(10)
     r = A.recurrence(1.40, ROW)
     assert r["lo"] == 10 and r["hi"] == 25 and 10 < r["value"] < 25
-    assert "10–25-yr" in r["label"]
+    assert r["label"].startswith("≈ ") and "–" not in r["label"]
+    assert r["aep_pct"] == pytest.approx(100 * (1 - math.exp(-1 / r["value"])), abs=0.01)
     assert A.recurrence(3.5, ROW)["label"] == "> 1000-yr"
 
 
