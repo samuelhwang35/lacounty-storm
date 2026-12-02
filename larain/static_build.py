@@ -110,8 +110,11 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
     gauge_storms = {g["id"]: [] for g in gauges}
     storm_index = []
     meta = {g["id"]: g for g in glist}
-    for s in storms:
+    storms = sorted(storms, key=lambda x: x["start"])
+    for si, s in enumerate(storms):
         sid, a, b = s["id"], s["start"], s["end"]
+        prev_end = storms[si - 1]["end"] if si > 0 else None
+        next_start = storms[si + 1]["start"] if si + 1 < len(storms) else None
         ongoing = (now - b) < pd.Timedelta(hours=LIVE_H)          # the site re-checks this against the viewer's clock
         summary_rows = []
         for g in gauges:
@@ -155,7 +158,7 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
         if sgauges:
             totals = {x["id"]: x["total_in"] for x in summary_rows}
             near = {sg["id"]: (sg["rain_gauge"], totals.get(sg["rain_gauge"])) for sg in sgauges}
-            peaks, sser = streams.storm_peaks(sgauges, a, b, near, now)
+            peaks, sser = streams.storm_peaks(sgauges, a, b, near, now, prev_end, next_start)
             _dump(api / "storm" / sid / "streams.json", peaks)
             smap = {sg["id"]: sg for sg in sgauges}
             for gid, ser in sser.items():
