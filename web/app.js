@@ -128,7 +128,7 @@ function riColor(r) {
 }
 // depth mode: the same ramp on a fixed, linear scale per duration, so a color means the same depth in every storm
 const DEPTH_MAX = { "1-hr": 2, "6-hr": 4, "12-hr": 8, "24-hr": 12, "48-hr": 16, Total: 20 };
-const depthMax = () => DEPTH_MAX[state.dur] || 12;
+const depthMax = (dur = state.dur) => DEPTH_MAX[dur] || 12;
 function depthColor(d) { return d == null ? NODATA : colorAt(d / depthMax()); }
 const riPos = (r) => Math.max(0, Math.min(1, Math.log10(Math.max(r, 1)) / 3));   // 0..1 along the 1 → 1,000-yr scale
 const RI_GRADIENT = `linear-gradient(90deg, ${Array.from({ length: 13 }, (_, i) => `${riColor(10 ** (i / 4))} ${((100 * i) / 12).toFixed(1)}%`).join(", ")})`;
@@ -268,13 +268,19 @@ function setMetric(m) {
   if (m === "ri" && state.dur === "Total") state.dur = "24-hr";   // storm total has no NOAA return period
   renderLegend();
   colorMap();
-  if (state.view === "landing") renderLanding();
+  rerenderPanel();
+  placeToggle();
 }
 function setDuration(d) {
   state.dur = d;
   renderLegend();
   colorMap();
+  rerenderPanel();
+}
+// the panel follows the map's mode (recurrence / depth) and duration
+function rerenderPanel() {
   if (state.view === "landing") renderLanding();
+  else if (state.view === "site" && state.result) renderResults(state.result, state.result);
 }
 
 // gauge popups: numbers for the current storm + "Open detailed view" (that gauge's analysis in the results panel; never moves the site)
@@ -305,6 +311,7 @@ async function boot() {
       state.markers[g.id] = m;
     }
     renderLegend();
+    placeToggle();
     renderStatus();
     if (!(await applyPermalink())) await showLanding();
     setInterval(poll, POLL_MS);
@@ -639,6 +646,12 @@ function riMeter(d) {
   return `<div class="meter" role="img" aria-label="Return period ${esc(riText(r))} on a 1 to 1,000-year scale">${rampHTML(r)}</div>`;
 }
 function headlineText(w) { return headlineFor(rankOf(w.ri), ""); }
+const durWords = (d) => (d === "1-hr" ? "1 hour" : d.replace("-hr", " hours"));
+function depthMeter(x) {
+  const f = Math.min(1, x.depth_in / depthMax(disp(x)));
+  return `<div class="meter" role="img" aria-label="${fmt(x.depth_in)} inches">${scaleHTML([], "", f, colorAt(f))}</div>`;
+}
+function riBig(r) { return r < 0 ? "–" : r < 1 ? "&lt;1<small>yr</small>" : r >= 1000 ? "&gt;1,000<small>yr</small>" : `≈ ${niceT(r)}<small>yr</small>`; }
 // one quiet source line for the bottom of the panel (the full disclaimer is in the README and the downloaded data)
 function footLine(asOf) {
   return `<footer class="foot">LA County DPW gauge telemetry (provisional) · NOAA Atlas 14 Vol. 6, partial-duration${asOf ? ` · data as of ${esc(tlabel(asOf))}` : ""} · <a href="${REPO}" target="_blank" rel="noopener">Source &amp; method</a></footer>`;
@@ -703,18 +716,32 @@ function renderResults(d, prev) {
     return;
   }
   const w = p.worst, wd = p.durations.find((x) => x.duration === w.duration);
-  const wr = rankOf(w.ri);
-  setPeek(`<span class="peek-k">${d.event.ongoing ? "Storm in progress" : "Latest storm"}</span><span class="peek-h">${headlineText(w)}${wr >= 1 && wr < 1000 ? ` <span class="peek-aep">${esc(aepText(wr))}</span>` : ""}</span><span class="peek-s">${esc(shortName(p.name))} · ${esc(dateRange(d.event.start, d.event.end))} · ${fmt(p.event_total_in)} in total</span>`);
+  const wr = rankOf(w.ri), dm = depthMode();
   const d1 = p.durations.find((x) => disp(x) === "1-hr");
-  // one fact line: AEP · which duration, at which gauge, how far · when (each said once)
-  const fact = [wr >= 1 ? aepText(wr) : "No duration reached NOAA's 1-year depth", `${disp(w)} rain at ${shortName(p.name)}, ${fmt(p.distance_mi, 1)} mi from site`,
-    dateRange(d.event.start, d.event.end)].join(" · ");
+  const where = `${shortName(p.name)}, ${fmt(p.distance_mi, 1)} mi from site`, when = dateRange(d.event.start, d.event.end);
+  const riAep = (r) => `${riText(r)}${r >= 1 && r < 1000 ? ` (${aepText(r)})` : ""}`;
+  let head, fact, figs;
+  if (!dm) {          // recurrence: the rarest duration leads
+    head = headlineText(w);
+    fact = [wr >= 1 ? aepText(wr) : "No duration reached NOAA's 1-year depth", `${disp(w)} rain at ${where}`, when];
+    figs = [["Storm total", `${fmt(p.event_total_in)} in`], ["Peak 1-hr intensity", `${fmt(d1 && d1.intensity_inhr)} in/hr`]];
+  } else {            // depth: the map's duration (or the storm total) leads
+    const sel = state.dur === "Total" ? null : p.durations.find((x) => disp(x) === state.dur);
+    head = sel ? `<em>${fmt(sel.depth_in)} in</em> in ${durWords(state.dur)}` : `<em>${fmt(p.event_total_in)} in</em> storm total`;
+    fact = [sel ? riAep(rankOf(sel.ri)) : `Rarest: ${disp(w)}, ${riAep(wr)}`, where, when];
+    figs = [...(sel ? [["Storm total", `${fmt(p.event_total_in)} in`]] : []), ["Peak 1-hr intensity", `${fmt(d1 && d1.intensity_inhr)} in/hr`]];
+  }
+  setPeek(`<span class="peek-k">${d.event.ongoing ? "Storm in progress" : "Latest storm"}</span><span class="peek-h">${head}${!dm && wr >= 1 && wr < 1000 ? ` <span class="peek-aep">${esc(aepText(wr))}</span>` : ""}</span><span class="peek-s">${esc(shortName(p.name))} · ${esc(when)}</span>`);
   html += `<div class="hero fade-in"><div>
-      <h1 id="hHead">${headlineText(w)}</h1><p class="aep-line">${esc(fact)}</p>
-      <div class="keyfigs"><div><span>Storm total</span><b>${fmt(p.event_total_in)} in</b></div><div><span>Peak 1-hr intensity</span><b>${fmt(d1 && d1.intensity_inhr)} in/hr</b></div></div>
+      <h1 id="hHead">${head}</h1><p class="aep-line">${esc(fact.join(" · "))}</p>
+      <div class="keyfigs">${figs.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
     </div></div>
-    <div class="stats fade-in">${p.durations.map((x) => `<div class="stat" data-k="${esc(x.duration)}"><div class="kicker">Max ${esc(disp(x))}</div>
-      <div class="v">${fmt(x.depth_in)}<small>in</small></div><div class="ri">${esc(riText(rankOf(x.ri)))}</div><div class="aep">${esc(aepText(rankOf(x.ri)))}</div>${riMeter(x)}</div>`).join("")}</div>`;
+    <div class="stats fade-in">${p.durations.map((x) => {
+      const r = rankOf(x.ri);
+      return `<div class="stat" data-k="${esc(x.duration)}"><div class="kicker">Max ${esc(disp(x))}</div>` + (dm
+        ? `<div class="v">${fmt(x.depth_in)}<small>in</small></div><div class="ri">${esc(riText(r))}</div><div class="aep">${esc(aepText(r))}</div>${depthMeter(x)}`
+        : `<div class="v">${riBig(r)}</div><div class="ri">${esc(aepText(r)) || "&nbsp;"}</div><div class="aep">${fmt(x.depth_in)} in</div>${riMeter(x)}`) + `</div>`;
+    }).join("")}</div>`;
   html += `<section class="sec">${secHead("", "Rainfall over time")}
     <div class="charts">
       <div class="fig"><h4>15-minute rainfall (in)</h4><div class="canvaswrap"><canvas id="cHyeto"></canvas></div>
@@ -747,7 +774,8 @@ function renderResults(d, prev) {
 }
 function comparisonTable(d) {
   const gs = d.gauges;
-  let t = `<section class="sec">${secHead("", "Nearby gauges · max depth (in)")}<div class="tablewrap"><table><thead><tr><th>Duration</th>`;
+  const dm = depthMode();
+  let t = `<section class="sec">${secHead("", dm ? "Nearby gauges · max depth (in)" : "Nearby gauges · recurrence interval")}<div class="tablewrap"><table><thead><tr><th>Duration</th>`;
   gs.forEach((g, i) => (t += `<th class="gauge-th ${i === 0 ? "primary" : ""}">${i === 0 ? `<span class="shown">Shown above</span>${esc(shortName(g.short || g.name))}` : `<button type="button" class="gauge-link" data-view="${esc(g.id)}">${esc(shortName(g.short || g.name))}</button>`}<span class="sub">${fmt(g.distance_mi, 1)} mi${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}</span></th>`));
   t += `</tr></thead><tbody>`;
   const ref = gs.find((g) => g.durations && g.durations.length);
@@ -755,7 +783,7 @@ function comparisonTable(d) {
     t += `<tr><td class="strong">${esc(disp(ref.durations[k]))}</td>`;
     gs.forEach((g, i) => {
       const x = g.durations && g.durations[k];
-      t += x ? `<td class="${x.touches_lump ? "flagged" : ""}${i === 0 ? " strong" : ""}"${x.touches_lump ? ' title="Includes delayed data; see Details for the range"' : ""}>${fmt(x.depth_in)}<span class="sub">${riCell(x)}</span></td>` : `<td>–</td>`;
+      t += x ? `<td class="${x.touches_lump ? "flagged" : ""}${i === 0 ? " strong" : ""}"${x.touches_lump ? ' title="Includes delayed data; see Details for the range"' : ""}>${dm ? `${fmt(x.depth_in)}<span class="sub">${riCell(x)}</span>` : `${esc(riText(rankOf(x.ri)))}<span class="sub">${fmt(x.depth_in)} in · ${esc(aepText(rankOf(x.ri)))}</span>`}</td>` : `<td>–</td>`;
     });
     t += `</tr>`;
   });
@@ -852,7 +880,27 @@ function drawCharts(g) {
 }
 
 // ------------------------------------------------------------------ bottom sheet: minimised headline strip <-> full screen
-function setPeek(html) { $("peek").innerHTML = html; }
+function setPeek(html) { $("peek").innerHTML = html; placeToggle(); }
+// float the Recurrence / Depth pill at the top center of the visible map; if the search and results cards leave
+// too little room, use short labels, then tuck it just below them. Phones position it in CSS (above the legend).
+function placeToggle() {
+  const el = $("metricSeg");
+  if (!el) return;
+  if (!isDesktop()) { el.style.left = el.style.top = ""; el.classList.remove("short"); return; }
+  const pane = $("mainpane").getBoundingClientRect(), sh = $("sheet"), sr = sh.getBoundingClientRect();
+  const full = sh.dataset.state === "full", sc = document.querySelector(".searchcard").getBoundingClientRect();
+  const mapW = full ? sr.left - pane.left : pane.width;
+  const lo = sc.right - pane.left + 12, hi = (full ? mapW : sr.left - pane.left) - 12;
+  for (const short of [false, true]) {
+    el.classList.toggle("short", short);
+    const w = el.offsetWidth, mid = (mapW - w) / 2;
+    if (mid >= lo && mid + w <= hi) { el.style.left = `${mid}px`; el.style.top = "14px"; return; }
+    if (hi - lo >= w) { el.style.left = `${lo + (hi - lo - w) / 2}px`; el.style.top = "14px"; return; }
+  }
+  const below = Math.max(sc.bottom, full ? 0 : sr.bottom) - pane.top + 10;
+  el.style.left = `${Math.max(14, (mapW - el.offsetWidth) / 2)}px`;
+  el.style.top = `${below}px`;
+}
 function setSheet(s) {
   const sheet = $("sheet");
   sheet.dataset.state = s;
@@ -860,6 +908,8 @@ function setSheet(s) {
   $("sheetHandle").setAttribute("aria-expanded", String(s === "full"));
   $("sheetBody").inert = s !== "full";
   document.body.classList.toggle("panel-open", s === "full");
+  placeToggle();
+  setTimeout(placeToggle, 340);   // again once the panel's width transition has finished
 }
 const toggleSheet = () => setSheet($("sheet").dataset.state === "full" ? "peek" : "full");
 (function initSheet() {
@@ -899,7 +949,7 @@ const toggleSheet = () => setSheet($("sheet").dataset.state === "full" ? "peek" 
     if (e.key === "Escape" && sheet.dataset.state === "full" && !document.querySelector(".menu:not(.hidden)")) setSheet("peek");
   });
   setSheet("peek");
-  window.addEventListener("resize", () => { placeControls(); map.invalidateSize({ pan: false }); });
+  window.addEventListener("resize", () => { placeControls(); placeToggle(); map.invalidateSize({ pan: false }); });
 })();
 
 

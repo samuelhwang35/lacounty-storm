@@ -43,16 +43,18 @@ svg { flex: none; }
 .brand:hover { text-decoration: none; }
 .wordmark { font: 650 18px/1 var(--display); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
 
-/* map coloring switch: a pill in the top bar, centered (very visible; never collides with the map's cards) */
-.topbar { position: relative; }
-.metric-toggle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; display: inline-flex; gap: 2px; padding: 3px;
-  background: var(--wash); border: 1px solid var(--rule-strong); border-radius: 999px; }
+/* map coloring switch: a pill floating on the map (desktop: placed by placeToggle() clear of the cards) */
+.metric-toggle { position: absolute; left: 50%; top: 14px; z-index: 470; display: inline-flex; gap: 2px; padding: 4px;
+  background: rgba(255,255,255,.97); border-radius: 999px; box-shadow: 0 8px 24px -10px rgba(11,18,32,.5), 0 0 0 1px rgba(11,18,32,.06);
+  transition: left .3s var(--ease), top .3s var(--ease); }
 .metric-toggle button { border: 0; background: none; cursor: pointer; padding: 7px 16px; border-radius: 999px; white-space: nowrap;
   font: 600 13px/1 var(--display); letter-spacing: -.005em; color: var(--ink-2); transition: background .2s var(--ease), color .2s var(--ease); }
 .metric-toggle button:hover { color: var(--ink); }
 .metric-toggle button[aria-checked="true"] { background: var(--accent); color: #fff; box-shadow: 0 1px 3px rgba(11,18,32,.25); }
 .metric-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .metric-toggle .s { display: none; }
+.metric-toggle.short .l { display: none; }
+.metric-toggle.short .s { display: inline; }
 .topbar-right { display: flex; align-items: center; gap: 14px; }
 .status-pill { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--ink-2);
   font: 12.5px var(--text); cursor: default; padding: 6px 4px; }
@@ -401,8 +403,7 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
   .searchcard { top: 10px; left: 10px; width: calc(100% - 70px); padding: 8px; }
   .legend.legend-card { width: min(316px, calc(100% - 20px)); padding: 8px 10px 6px; gap: 6px; }
   /* phones: the switch floats on the map just above the legend (under the sheet when it's expanded) */
-  .metric-toggle { position: fixed; top: auto; bottom: calc(var(--peek) + 124px); transform: translateX(-50%); z-index: 1050;
-    background: rgba(255,255,255,.96); box-shadow: 0 6px 20px -8px rgba(11,18,32,.45); border-color: transparent; }
+  .metric-toggle { top: auto; bottom: calc(var(--peek) + 124px); transform: translateX(-50%); }
   .metric-toggle .l { display: none; }
   .metric-toggle .s { display: inline; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -490,8 +491,7 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
   /* legend bottom-right of the visible map; zoom + credits stay bottom-left */
   .legend.legend-card { left: auto; right: 14px; transform: none; bottom: 22px; transition: right .3s var(--ease); }
   body.panel-open .legend.legend-card { right: calc(var(--side-w) + 14px); }
-  /* narrow desktops: drop the long labels so brand, switch and status never touch */
-  @media (max-width: 1080px) { .metric-toggle .l { display: none; } .metric-toggle .s { display: inline; } }
+
   .mapwrap .leaflet-bottom { bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -506,7 +506,6 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
 .foot { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 .foot a { color: var(--ink-2); }
 @media (max-width: 900px) {
-  .topbar { z-index: 1050; }   /* lets the phone map switch (fixed, inside the header) float above the map */
   .legend.legend-card { bottom: calc(var(--peek) + 38px); }   /* clear of the two-line map credits */
   .metric-toggle { bottom: calc(var(--peek) + 148px); }
 }
