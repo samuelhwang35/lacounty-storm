@@ -23,6 +23,7 @@ from . import analysis as A
 from . import archive, config, dpw, noaa
 
 DRY_GAP_H = config.DEFAULT_DRY_GAP_H
+LIVE_H = 2                                   # "in progress" = rain somewhere in the county within this many hours
 OUTAGE_MIN_GAUGES = 10
 
 
@@ -103,7 +104,7 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
     meta = {g["id"]: g for g in glist}
     for s in storms:
         sid, a, b = s["id"], s["start"], s["end"]
-        ongoing = (now - b) < pd.Timedelta(hours=DRY_GAP_H)
+        ongoing = (now - b) < pd.Timedelta(hours=LIVE_H)          # the site re-checks this against the viewer's clock
         summary_rows = []
         for g in gauges:
             gid, gs = g["id"], series[g["id"]]

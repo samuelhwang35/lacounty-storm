@@ -24,6 +24,9 @@ const C = {
   accent: "#256abf", accentDeep: "#17488a", ink: "#0b1220", ink2: "#434c5b", muted: "#8a93a1", rule: "#e8eaee", lump: "#b8c2ce",
   ramp: ["#a9cbf3", "#7eb0ec", "#4f92e2", "#2f78d0", "#225fae", "#1a4b8c", "#0f3365"],
 };
+// "in progress" is judged against the viewer's clock, not the build: rain somewhere in the county within the last LIVE_H hours
+const LIVE_H = 2;
+const isLive = (end) => !!end && Date.now() - new Date(end).getTime() < LIVE_H * 3600e3;
 const CFG = { nGauges: 4, farMi: 4, elevDiffFt: 1000, bbox: [33.28, -118.96, 34.83, -117.64], staleH: 3, minDepth: 0.04 };
 const DURS = ["1-hr", "6-hr", "12-hr", "24-hr", "48-hr"];       // display labels, everywhere
 const DUR_HOURS = { "1-hr": 1, "6-hr": 6, "12-hr": 12, "24-hr": 24, "48-hr": 48 };
@@ -287,10 +290,10 @@ function renderLanding() {
   const headline = !tv ? "Latest storm" : tr >= 1000 ? `Beyond NOAA's <em>1,000-year</em> ${state.dur} depth`
     : tr < 1 ? `Below <em>1-year</em> ${state.dur} rain` : `Up to <em>≈ ${niceT(tr)}-year</em> ${state.dur} rain`;
   const max = Math.max(0.01, ...rows.slice(0, 8).map((r) => r.by[state.dur].depth));
-  setPeek(`<span class="peek-k">Latest storm${s.ongoing ? " · live" : ""}</span><span class="peek-h">${headline}</span><span class="peek-s">${esc(dateRange(s.start, s.end))}${top ? ` · most severe at ${esc(shortName(top.name))}` : ""}</span>`);
+  setPeek(`<span class="peek-k">Latest storm${isLive(s.end) ? " · live" : ""}</span><span class="peek-h">${headline}</span><span class="peek-s">${esc(dateRange(s.start, s.end))}${top ? ` · most severe at ${esc(shortName(top.name))}` : ""}</span>`);
   $("results").innerHTML = `<div class="landing fade-in">
     <div class="hero"><div>
-      <div class="kicker">Latest storm · ${esc(dateRange(s.start, s.end))}${s.ongoing ? " · in progress" : ""}</div>
+      <div class="kicker">Latest storm · ${esc(dateRange(s.start, s.end))}${isLive(s.end) ? " · in progress" : ""}</div>
       <h1>${headline}</h1>${tv ? `<p class="aep-line">${esc(aepLine(tr))}</p>` : ""}
       <p class="deck">${top ? `Most severe at <b>${esc(shortName(top.name))}</b>: ${fmt(tv.depth)} in over ${state.dur} (${esc(riText(tr))}, ${esc(aepText(tr))}),${fmt(top.total_in)} in storm total. ` : ""}${wet} of ${state.gauges.length} gauges recorded rain this storm; ${raining} in the hour before ${esc(tlabel(state.status.data_as_of_utc))}. <b>Enter a project address above</b> to see what this storm did at the site.</p>
     </div></div>
@@ -485,7 +488,7 @@ async function analyze(sid, opts = {}) {
     });
     const p = valid[0];
     if (p) extremeCheck(p, valid.slice(1));
-    const result = { storm: sid, event: { start: summary.start, end: summary.end, duration_h: summary.duration_h, ongoing: summary.ongoing },
+    const result = { storm: sid, event: { start: summary.start, end: summary.end, duration_h: summary.duration_h, ongoing: isLive(summary.end) },
       gauges, primary: p, site: { ...state.site, elev_ft: siteElev }, site_warnings: state.warnings || [], outages: summary.outages || [],
       disclaimer: state.status.disclaimer, noaa_version: (p && p.pfds && p.pfds.version) || state.status.noaa_version,
       analyzed_at: state.status.data_as_of_utc };
@@ -649,7 +652,7 @@ function renderResults(d, prev) {
     <button class="btn btn-sm" id="btnCopy" type="button">${linkIcon}Copy link</button>
     <button class="btn btn-sm" id="btnDownload" type="button" title="Download this analysis as JSON">Download data</button>
   </div>`;
-  if (d.event.ongoing) html += `<div class="banner"><b>Provisional</b> — this storm may still be in progress. Results update automatically as new data arrives.</div>`;
+  if (d.event.ongoing) html += `<div class="banner"><b>Provisional</b> — rain was recorded in the last ${LIVE_H} hours, so this storm may still be in progress. Results update automatically as new data arrives.</div>`;
   if (!p) {
     html += `<div class="notes-box">${note("error", "No selected gauge has data for this storm.")}${d.gauges.filter((g) => g.error).map((g) => note("warn", `${shortName(g.name)}: ${g.error}`)).join("")}</div>`;
     $("results").innerHTML = html;
