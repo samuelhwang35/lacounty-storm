@@ -3,25 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LA Storm Events</title>
+<title>LA County Storm Tracker</title>
 <meta name="description" content="What storm hit your site? The latest LA County storm at your location, compared with NOAA Atlas 14 recurrence intervals.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23256abf' d='M16 3c-5 6.4-8.3 11.1-8.3 15.3a8.3 8.3 0 0 0 16.6 0C24.3 14.1 21 9.4 16 3z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..800&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./" aria-label="LA Storm Events home">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-      <path class="drop" d="M16 3c-5 6.4-8.3 11.1-8.3 15.3a8.3 8.3 0 0 0 16.6 0C24.3 14.1 21 9.4 16 3z"/>
-      <path class="ripple" d="M11.2 19.6c.6 2.4 2.5 4 4.8 4.3" fill="none" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>
-    <span class="wordmark">Storm<span>Events</span></span>
-    <span class="tag">LA County</span>
+  <a class="brand" href="./" aria-label="LA County Storm Tracker home">
+    <span class="wordmark">LA County Storm Tracker</span>
   </a>
   <nav class="topbar-right">
     <span id="archiveChip" class="status-pill" tabindex="0"><span class="dot"></span><span id="archiveText">Loading…</span></span>
@@ -50,7 +45,7 @@
     </div>
 
     <div id="legend" class="legend legend-strip">
-      <span class="kicker">Recurrence interval</span>
+      <div class="seg" id="metricSeg" role="radiogroup" aria-label="Color gauges by"></div>
       <div class="seg" id="durSeg" role="radiogroup" aria-label="Color gauges by duration"></div>
       <div id="legendBins" class="bins"></div>
     </div>

@@ -41,13 +41,7 @@ svg { flex: none; }
   border-bottom: 1px solid var(--rule); background: var(--paper); position: relative; z-index: 10; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
 .brand:hover { text-decoration: none; }
-.mark { width: 26px; height: 26px; }
-.mark .drop { fill: var(--accent); }
-.mark .ripple { stroke: #fff; opacity: .85; }
-.wordmark { font: 700 18px/1 var(--display); letter-spacing: -.03em; }
-.wordmark span { font-weight: 500; color: var(--muted); }
-.tag { font: 600 10.5px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2);
-  border-left: 1px solid var(--rule-strong); padding-left: 10px; margin-left: 2px; }
+.wordmark { font: 400 25px/1 "Instrument Serif", Georgia, "Times New Roman", serif; letter-spacing: -.005em; color: var(--ink); white-space: nowrap; }
 .topbar-right { display: flex; align-items: center; gap: 14px; }
 .status-pill { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--ink-2);
   font: 12.5px var(--text); cursor: default; padding: 6px 4px; }
@@ -400,7 +394,8 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
   .stat:nth-child(4) { border-left: 1px solid var(--rule); padding-left: 20px; }
   .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
   .menu { width: min(360px, calc(100vw - 32px)); }
-  .tag, #archiveText, .link-btn .lbl { display: none; }                      /* compact header: icons only */
+  .wordmark { font-size: 22px; }
+  #archiveText, .link-btn .lbl { display: none; }                      /* compact header: icons only */
   .status-pill { padding: 6px; }
   .results { padding: 24px 16px 48px; }
   .bar { position: static; margin: 0 0 24px; padding: 10px 0; }

@@ -34,6 +34,7 @@ const state = {
   gauges: [], gmap: {}, status: null, storms: [], markers: {}, charts: [],
   site: null, siteElev: null, ranked: [], sel: [], siteStorms: [], stormId: null, summary: null, result: null,
   dur: "24-hr", view: "landing", reqId: 0, followLatest: true,
+  metric: (() => { try { return localStorage.getItem("metric") === "depth" ? "depth" : "ri"; } catch { return "ri"; } })(),   // map: recurrence or depth
 };
 
 // ------------------------------------------------------------------ helpers
@@ -119,28 +120,43 @@ function fromLab([L, a, b]) {
     .map((c) => Math.round(255 * Math.min(1, Math.max(0, _gam(c)))).toString(16).padStart(2, "0")).join("");
 }
 const LAB_STOPS = RI_STOPS.map(([t, h]) => [Math.log10(t), toLab(h)]);
-function riColor(r) {
-  if (r == null || r < 0) return NODATA;
-  if (r < 1) return BELOW_1;                                   // rain, but less than the 1-yr depth
-  const x = Math.min(3, Math.log10(r));
+function colorAt(f) {                                          // f = 0..1 along the shared ramp
+  const x = 3 * Math.max(0, Math.min(1, f));
   for (let i = 1; i < LAB_STOPS.length; i++) if (x <= LAB_STOPS[i][0]) {
-    const [x0, a] = LAB_STOPS[i - 1], [x1, b] = LAB_STOPS[i], f = (x - x0) / (x1 - x0);
-    return fromLab(a.map((v, k) => v + f * (b[k] - v)));
+    const [x0, a] = LAB_STOPS[i - 1], [x1, b] = LAB_STOPS[i], t = (x - x0) / (x1 - x0);
+    return fromLab(a.map((v, k) => v + t * (b[k] - v)));
   }
   return RI_STOPS[RI_STOPS.length - 1][1];
 }
+function riColor(r) {
+  if (r == null || r < 0) return NODATA;
+  if (r < 1) return BELOW_1;                                   // rain, but less than the 1-yr depth
+  return colorAt(Math.log10(r) / 3);
+}
+// depth mode: the same ramp on a fixed, linear scale per duration, so a color means the same depth in every storm
+const DEPTH_MAX = { "1-hr": 2, "6-hr": 4, "12-hr": 8, "24-hr": 12, "48-hr": 16, Total: 20 };
+const depthMax = () => DEPTH_MAX[state.dur] || 12;
+function depthColor(d) { return d == null ? NODATA : d < 0.01 ? BELOW_1 : colorAt(d / depthMax()); }
 const riPos = (r) => Math.max(0, Math.min(1, Math.log10(Math.max(r, 1)) / 3));   // 0..1 along the 1 → 1,000-yr scale
 const RI_GRADIENT = `linear-gradient(90deg, ${Array.from({ length: 13 }, (_, i) => `${riColor(10 ** (i / 4))} ${((100 * i) / 12).toFixed(1)}%`).join(", ")})`;
 const RI_TICKS = [[1, "1"], [2, "2"], [10, "10"], [25, "25"], [100, "100"], [1000, "1k"]];
-function rampHTML(r, cls = "") {   // the shared scale: map legend (no marker) and the meter under each value (marker)
-  const mark = r != null && r >= 0 ? `<i class="mk" style="left:${(100 * riPos(r)).toFixed(1)}%;background:${riColor(r)}"></i>` : "";
+function scaleHTML(ticks, cls = "", pos = null, color = "") {   // ticks: [[0..1, label]]; optional marker at pos
+  const mark = pos != null ? `<i class="mk" style="left:${(100 * pos).toFixed(1)}%;background:${color}"></i>` : "";
   return `<div class="ramp ${cls}"><div class="rbar" style="background:${RI_GRADIENT}">${mark}</div>
-    <div class="tks">${RI_TICKS.map(([t, l]) => `<span style="left:${(100 * riPos(t)).toFixed(1)}%">${l}</span>`).join("")}</div></div>`;
+    <div class="tks">${ticks.map(([p, l]) => `<span style="left:${(100 * p).toFixed(1)}%">${l}</span>`).join("")}</div></div>`;
 }
-function riBadge(r) {
-  const bg = riColor(r), light = toLab(bg)[0] > 0.6;
-  return `<span class="badge" style="background:${bg};border-color:${light ? "var(--rule)" : bg};color:${light ? "var(--ink)" : "#fff"}">${esc(riText(r))}</span>`;
+function rampHTML(r, cls = "") {   // return-period scale: map legend (no marker) and the meter under each value (marker)
+  return scaleHTML(RI_TICKS.map(([t, l]) => [riPos(t), l]), cls, r != null && r >= 0 ? riPos(r) : null, riColor(r));
 }
+function depthRampHTML(cls = "") {
+  const max = depthMax();
+  return scaleHTML([0, 0.25, 0.5, 0.75, 1].map((f) => [f, f === 1 ? `${max}+` : String(+(f * max).toFixed(2))]), cls);
+}
+function badgeHTML(bg, text) {
+  const light = toLab(bg)[0] > 0.6;
+  return `<span class="badge" style="background:${bg};border-color:${light ? "var(--rule)" : bg};color:${light ? "var(--ink)" : "#fff"}">${esc(text)}</span>`;
+}
+const riBadge = (r) => badgeHTML(riColor(r), riText(r));
 function haversineMi(a, b, c, d) {
   const R = 3958.8, r = Math.PI / 180, dp = (c - a) * r, dl = (d - b) * r;
   const h = Math.sin(dp / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dl / 2) ** 2;
@@ -207,11 +223,21 @@ const siteIcon = L.divIcon({ className: "", html: '<div class="site-pin"></div>'
 
 // ------------------------------------------------------------------ countywide coloring (always on)
 function rowFor(id) { return state.summary ? state.summary._rows.get(id) : null; }
+const depthMode = () => state.metric === "depth";
+const durName = (d = state.dur) => (d === "Total" ? "Storm total" : d);
+// the value the map shows for a gauge row: max depth (+ return period) at the chosen duration, or the storm total
+function valOf(row) {
+  if (!row) return null;
+  if (state.dur === "Total") return row.total_in != null ? { depth: row.total_in, rank: -1 } : null;
+  return (row.by && row.by[state.dur]) || null;
+}
+const fillFor = (v) => (!v ? NODATA : depthMode() ? depthColor(v.depth) : riColor(v.rank ?? -1));
+const badgeFor = (v) => (depthMode() ? badgeHTML(depthColor(v.depth), `${fmt(v.depth)} in`) : riBadge(v.rank));
 function colorMap() {
   const sel = state.sel, primary = sel[0];
   for (const [id, m] of Object.entries(state.markers)) {
-    const row = rowFor(id), v = row && row.by && row.by[state.dur];
-    const fill = v ? riColor(v.rank ?? -1) : NODATA;
+    const row = rowFor(id), v = valOf(row);
+    const fill = fillFor(v);
     const isP = id === primary;                                // only the gauge shown in the panel is highlighted
     m.setStyle({ radius: isP ? 10 : 6, color: isP ? C.ink : "#ffffff", weight: isP ? 3.5 : 1.5, fillColor: fill, fillOpacity: 1 });
     m.setTooltipContent(tipHTML(id));
@@ -219,14 +245,32 @@ function colorMap() {
   }
 }
 function tipHTML(id) {
-  const g = state.gmap[id], row = rowFor(id), v = row && row.by && row.by[state.dur];
-  return `<b>${esc(shortName(g.name))}</b><br>${v ? `${state.dur}: <b>${esc(riText(v.rank))}</b> <span class="tip-aep">${esc(aepText(v.rank))}</span> · ${fmt(v.depth)} in<br>Storm total ${fmt(row.total_in)} in` : "No data for this storm"}`;
+  const g = state.gmap[id], row = rowFor(id), v = valOf(row);
+  if (!v) return `<b>${esc(shortName(g.name))}</b><br>No data for this storm`;
+  const body = state.dur === "Total" ? `Storm total: <b>${fmt(v.depth)} in</b>`
+    : depthMode() ? `${state.dur}: <b>${fmt(v.depth)} in</b> · ${esc(riText(v.rank))}<br>Storm total ${fmt(row.total_in)} in`
+    : `${state.dur}: <b>${esc(riText(v.rank))}</b> <span class="tip-aep">${esc(aepText(v.rank))}</span> · ${fmt(v.depth)} in<br>Storm total ${fmt(row.total_in)} in`;
+  return `<b>${esc(shortName(g.name))}</b><br>${body}`;
 }
 function renderLegend() {
-  $("durSeg").innerHTML = DURS.map((d) => `<button type="button" role="radio" aria-checked="${d === state.dur}" data-d="${d}">${d.replace("-hr", "h")}</button>`).join("");
+  const dm = depthMode();
+  $("metricSeg").innerHTML = [["ri", "Recurrence"], ["depth", "Depth"]].map(([k, l]) =>
+    `<button type="button" role="radio" aria-checked="${state.metric === k}" data-m="${k}">${l}</button>`).join("");
+  $("metricSeg").querySelectorAll("button").forEach((b) => (b.onclick = () => setMetric(b.dataset.m)));
+  $("durSeg").innerHTML = (dm ? [...DURS, "Total"] : DURS).map((d) =>
+    `<button type="button" role="radio" aria-checked="${d === state.dur}" data-d="${d}">${d === "Total" ? "Total" : d.replace("-hr", "h")}</button>`).join("");
   $("durSeg").querySelectorAll("button").forEach((b) => (b.onclick = () => setDuration(b.dataset.d)));
-  $("legendBins").innerHTML = `<span class="r"><span class="sw" style="background:${BELOW_1}"></span>&lt;1</span>${rampHTML(null, "legend-ramp")}` +
-    `<span class="unit">yr</span><span class="r"><span class="sw" style="background:${NODATA}"></span>none</span>`;
+  $("legendBins").innerHTML = `<span class="r"><span class="sw" style="background:${BELOW_1}"></span>${dm ? "0" : "&lt;1"}</span>` +
+    `${dm ? depthRampHTML("legend-ramp") : rampHTML(null, "legend-ramp")}<span class="unit">${dm ? "in" : "yr"}</span>` +
+    `<span class="r"><span class="sw" style="background:${NODATA}"></span>none</span>`;
+}
+function setMetric(m) {
+  state.metric = m;
+  try { localStorage.setItem("metric", m); } catch {}
+  if (m === "ri" && state.dur === "Total") state.dur = "24-hr";   // storm total has no NOAA return period
+  renderLegend();
+  colorMap();
+  if (state.view === "landing") renderLanding();
 }
 function setDuration(d) {
   state.dur = d;
@@ -237,10 +281,11 @@ function setDuration(d) {
 
 // gauge popups: numbers for the current storm + "Open detailed view" (that gauge's analysis in the results panel; never moves the site)
 function popupHTML(id) {
-  const g = state.gmap[id], row = rowFor(id), v = row && row.by && row.by[state.dur];
+  const vd = state.dur === "Total" ? "24-hr" : state.dur;
+  const g = state.gmap[id], row = rowFor(id), v = row && row.by && row.by[vd];
   return `<div class="gpop"><div class="t">${esc(shortName(g.name))}</div>
     <div class="m">ID ${esc(g.id)}${g.elev_ft != null ? ` · ${Math.round(g.elev_ft)} ft` : ""}${state.site ? ` · ${fmt(haversineMi(state.site.lat, state.site.lon, g.lat, g.lon), 1)} mi from site` : ""}</div>
-    ${row ? `<div class="g"><span>Storm total</span><b>${fmt(row.total_in)} in</b><span>${state.dur}</span><b>${esc(v ? riText(v.rank) : "–")}${v ? ` <small>${esc(aepText(v.rank))}</small>` : ""}</b><span>Rarest</span><b>${esc(riText(row.worst_rank))} · ${esc(row.worst_duration)}</b></div>` : `<div class="m">No record for this storm.</div>`}
+    ${row ? `<div class="g"><span>Storm total</span><b>${fmt(row.total_in)} in</b><span>${vd}</span><b>${!v ? "–" : depthMode() ? `${fmt(v.depth)} in <small>${esc(riText(v.rank))}</small>` : `${esc(riText(v.rank))} <small>${esc(aepText(v.rank))}</small>`}</b><span>Rarest</span><b>${esc(riText(row.worst_rank))} · ${esc(row.worst_duration)}</b></div>` : `<div class="m">No record for this storm.</div>`}
     <button class="btn btn-sm" type="button" data-view="${esc(id)}">Open detailed view</button></div>`;
 }
 map.on("popupopen", (e) => {
@@ -296,23 +341,33 @@ async function showLanding() {
 function renderLanding() {
   const s = state.summary, st = state.storms[0];
   if (!s) return;
-  const rows = s.gauges.filter((r) => r.by && r.by[state.dur]).sort((a, b) => b.by[state.dur].rank - a.by[state.dur].rank);
-  const top = rows[0], tv = top && top.by[state.dur];
+  const dm = depthMode(), isTotal = state.dur === "Total";
+  // rank gauges by the active metric: rarest (return period) or wettest (absolute depth)
+  const rows = s.gauges.map((r) => ({ r, v: valOf(r) })).filter((x) => x.v)
+    .sort((a, b) => (dm ? b.v.depth - a.v.depth : b.v.rank - a.v.rank));
+  const top = rows[0] && rows[0].r, tv = rows[0] && rows[0].v;
   const wet = s.gauges.filter((r) => r.total_in >= CFG.minDepth).length;
   const raining = state.gauges.filter((g) => (g.totals.h1 || 0) > 0).length;
-  const tr = tv ? tv.rank : -1;
-  const headline = !tv ? "Latest storm" : tr >= 1000 ? `Beyond NOAA's <em>1,000-year</em> ${state.dur} depth`
+  const tr = tv ? tv.rank : -1, word = dm ? "wettest" : "rarest";
+  const riBits = (r) => `${riText(r)}${r >= 1 && r < 1000 ? `, ${aepText(r)}` : ""}`;
+  const headline = !tv ? "Latest storm"
+    : dm ? `Up to <em>${fmt(tv.depth)} in</em> ${isTotal ? "storm total" : `of ${state.dur} rain`}`
+    : tr >= 1000 ? `Beyond NOAA's <em>1,000-year</em> ${state.dur} depth`
     : tr < 1 ? `Below <em>1-year</em> ${state.dur} rain` : `Up to <em>≈ ${niceT(tr)}-year</em> ${state.dur} rain`;
-  const max = Math.max(0.01, ...rows.slice(0, 8).map((r) => r.by[state.dur].depth));
-  setPeek(`<span class="peek-k">Latest storm${isLive(s.end) ? " · live" : ""}</span><span class="peek-h">${headline}</span><span class="peek-s">${esc(dateRange(s.start, s.end))}${top ? ` · most severe at ${esc(shortName(top.name))}` : ""}</span>`);
+  const sub = !tv ? "" : !dm ? aepLine(tr) : isTotal ? `Largest storm total, at ${shortName(top.name)}`
+    : `At ${shortName(top.name)}: ${riBits(tr)} relative to NOAA Atlas 14`;
+  const detail = !tv ? "" : isTotal ? `${fmt(tv.depth)} in storm total`
+    : `${fmt(tv.depth)} in over ${state.dur} (${riBits(tr)}), ${fmt(top.total_in)} in storm total`;
+  const max = Math.max(0.01, ...rows.slice(0, 8).map((x) => x.v.depth));
+  setPeek(`<span class="peek-k">Latest storm${isLive(s.end) ? " · live" : ""}</span><span class="peek-h">${headline}</span><span class="peek-s">${esc(dateRange(s.start, s.end))}${top ? ` · ${word} at ${esc(shortName(top.name))}` : ""}</span>`);
   $("results").innerHTML = `<div class="landing fade-in">
     <div class="hero"><div>
       <div class="kicker">Latest storm · ${esc(dateRange(s.start, s.end))}${isLive(s.end) ? " · in progress" : ""}</div>
-      <h1>${headline}</h1>${tv ? `<p class="aep-line">${esc(aepLine(tr))}</p>` : ""}
-      <p class="deck">${top ? `Most severe at <b>${esc(shortName(top.name))}</b>: ${fmt(tv.depth)} in over ${state.dur} (${esc(riText(tr))}, ${esc(aepText(tr))}),${fmt(top.total_in)} in storm total. ` : ""}${wet} of ${state.gauges.length} gauges recorded rain this storm; ${raining} in the hour before ${esc(tlabel(state.status.data_as_of_utc))}. <b>Enter a project address above</b> to see what this storm did at the site.</p>
+      <h1>${headline}</h1>${tv ? `<p class="aep-line">${esc(sub)}</p>` : ""}
+      <p class="deck">${top ? `${dm ? "Wettest" : "Rarest"} at <b>${esc(shortName(top.name))}</b>: ${esc(detail)}. ` : ""}${wet} of ${state.gauges.length} gauges recorded rain this storm; ${raining} in the hour before ${esc(tlabel(state.status.data_as_of_utc))}. <b>Enter a project address above</b> to see what this storm did at the site.</p>
     </div></div>
-    <section class="sec">${secHead("", `Most severe gauges · ${state.dur}`, "Click a gauge to analyze the storm there. Switch the duration on the map legend.")}
-      <div class="wet">${rows.slice(0, 8).map((r) => `<span class="nm" data-g="${esc(r.id)}">${esc(shortName(r.name))}</span><span class="b"><span style="width:${(100 * r.by[state.dur].depth) / max}%"></span></span>${riBadge(r.by[state.dur].rank)}`).join("")}</div>
+    <section class="sec">${secHead("", `${dm ? "Wettest" : "Rarest"} gauges · ${durName()}`, `Ranked by ${dm ? "rainfall depth" : "recurrence interval"}. Click a gauge to analyze the storm there; switch between recurrence and depth, or the duration, on the map legend.`)}
+      <div class="wet">${rows.slice(0, 8).map(({ r, v }) => `<span class="nm" data-g="${esc(r.id)}">${esc(shortName(r.name))}</span><span class="b"><span style="width:${(100 * v.depth) / max}%"></span></span>${badgeFor(v)}`).join("")}</div>
     </section>
     <footer class="colophon"><div><b>Source</b><br>LA County Public Works gauge telemetry, archived in <a href="${REPO}" target="_blank" rel="noopener">the open repository</a> · NOAA Atlas 14</div><div><b>Limitations</b><br>${esc(state.status.disclaimer)}</div></footer>
   </div>`;
