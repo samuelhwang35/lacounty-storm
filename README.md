@@ -109,5 +109,6 @@ There's also a full local FastAPI version (`python -m larain`, see `requirements
 - **Stream stage and flood stages:** NOAA National Weather Service, National Water Prediction Service (public domain); sensors operated by USACE, LA County DPW and USGS.
 - **Stream flow:** LA County Department of Public Works real-time telemetry (provisional, provided "as is").
 - **Imagery:** USGS The National Map (public domain), over Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0; contains modified Copernicus Sentinel data) to fill ocean and gaps.
+- **Major channels:** LA County LSPC major channel network (`Major_Channel_Simple`, NAD83 California State Plane Zone V, US ft), reprojected to WGS84 and simplified to about 9 m, in `web/channels.geojson`.
 - **County boundary:** US Census Bureau cartographic boundary (TIGERweb, public domain), simplified, in `web/la-county.geojson`.
 - **Map labels:** © OpenStreetMap contributors (ODbL), via OpenFreeMap. Address search uses OpenStreetMap Nominatim.

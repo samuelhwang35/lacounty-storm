@@ -202,6 +202,18 @@ const LABEL_LAYERS = {
   } catch (e) { console.warn("Labels unavailable:", e); }
 })();
 
+// major flood-control channels (LA County LSPC, simplified; static file): thin cyan lines under the gauges and labels
+(async () => {
+  try {
+    const gj = await (await fetch("channels.geojson")).json();
+    map.createPane("channels");
+    map.getPane("channels").style.zIndex = 340;
+    L.geoJSON(gj, { pane: "channels", style: { color: "#7fd8ff", weight: 1.8, opacity: 0.9, lineCap: "round" },
+      attribution: "Channels: LA County LSPC",
+      onEachFeature: (f, layer) => { if (f.properties.name) layer.bindTooltip(esc(f.properties.name), { sticky: true, direction: "top", className: "chan-tip" }); else layer.options.interactive = false; } }).addTo(map);
+  } catch (e) { console.warn("Channels unavailable:", e); }
+})();
+
 // LA County boundary (static file, Census cartographic boundary): a quiet dashed line above the labels, below the gauges
 (async () => {
   try {

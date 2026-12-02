@@ -527,4 +527,6 @@ dialog::backdrop { background: rgba(11, 18, 32, .35); backdrop-filter: blur(2px)
 .gpop .m.warn { color: var(--warn); margin-top: 6px; }
 .canvaswrap.short { height: 150px; }
 .bar .ev { font: 650 13.5px var(--display); }
+.lg-chan { display: inline-block; width: 16px; height: 0; border-top: 2px solid #4fb8e8; margin: 0 2px 0 12px; }
+.chan-tip { font-size: 11.5px; padding: 3px 7px; }
 
