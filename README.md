@@ -93,4 +93,5 @@ There's also a full local FastAPI version (`python -m larain`, see `requirements
 - **Rain-gauge data:** LA County Department of Public Works real-time telemetry. Provided "as is" by DPW, subject to transmission errors. Not affiliated with or endorsed by LA County.
 - **Precipitation frequency:** NOAA Atlas 14 Volume 6 (public domain).
 - **Imagery:** USGS The National Map (public domain).
+- **County boundary:** US Census Bureau cartographic boundary (TIGERweb, public domain), simplified, in `web/la-county.geojson`.
 - **Map labels:** © OpenStreetMap contributors (ODbL), via OpenFreeMap. Address search uses OpenStreetMap Nominatim.

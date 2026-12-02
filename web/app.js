@@ -187,6 +187,20 @@ const LABEL_LAYERS = {
   } catch (e) { console.warn("Labels unavailable:", e); }
 })();
 
+// LA County boundary (static file, Census cartographic boundary): a quiet dashed line above the labels, below the gauges
+(async () => {
+  try {
+    const gj = await (await fetch("la-county.geojson")).json();
+    map.createPane("boundary");
+    map.getPane("boundary").style.zIndex = 360;
+    map.getPane("boundary").style.pointerEvents = "none";
+    const opts = { pane: "boundary", interactive: false, fill: false };
+    L.geoJSON(gj, { ...opts, style: { color: "#0b1220", weight: 4, opacity: 0.35 } }).addTo(map);                       // halo
+    L.geoJSON(gj, { ...opts, style: { color: "#ffffff", weight: 1.6, opacity: 0.9, dashArray: "7 5" },
+      attribution: "Boundary: US Census Bureau" }).addTo(map);
+  } catch (e) { console.warn("County boundary unavailable:", e); }
+})();
+
 let siteMarker = null;
 const linkLayer = L.layerGroup().addTo(map);
 const siteIcon = L.divIcon({ className: "", html: '<div class="site-pin"></div>', iconSize: [20, 20], iconAnchor: [10, 10] });
