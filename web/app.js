@@ -79,11 +79,11 @@ function niceT(t) { return t < 10 ? (Math.round(t * 10) / 10).toString() : t < 1
 // "rank" = interpolated NOAA return period in years (fraction of the 1-yr depth when below 1-yr; -1 = no data).
 const rankOf = (ri) => (!ri ? -1 : ri.value != null ? ri.value : ri.pct_1yr != null ? (ri.pct_1yr / 100) * 0.999 : -1);
 function riText(r) { return r == null || r < 0 ? "–" : r < 1 ? "< 1-yr" : r >= 1000 ? "> 1,000-yr" : `≈ ${niceT(r)}-yr`; }
-// NOAA partial-duration return period T → annual exceedance probability: AEP = 1 − e^(−1/T)  (≈ 1/T for T ≥ 10)
-const aepPct = (r) => 100 * (1 - Math.exp(-1 / r));
+// annual exceedance probability, standard engineering convention: AEP = 1/T (25-yr = 4%, 100-yr = 1%)
+const aepPct = (r) => 100 / r;
 function aepText(r) {
   if (r == null || r < 0) return "";
-  if (r < 1) return "> 63% AEP";
+  if (r < 1) return "";
   if (r >= 1000) return "< 0.1% AEP";
   const p = aepPct(r);
   return `${p >= 10 ? Math.round(p) : Math.max(0.1, Math.round(p * 10) / 10)}% AEP`;
@@ -96,7 +96,7 @@ function headlineFor(r, dur) {
 }
 function aepLine(r) {
   if (r < 0) return "";
-  if (r < 1) return "More than a 63% chance of being equalled or exceeded in any year";
+  if (r < 1) return "Less than NOAA's 1-year depth for every duration";
   if (r >= 1000) return "Less than a 0.1% chance in any year: the edge of NOAA's table";
   return `${aepText(r).replace(" AEP", "")} annual exceedance probability: the chance of a storm at least this large in any given year`;
 }

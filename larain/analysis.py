@@ -125,8 +125,8 @@ def _nice(t: float) -> str:
 
 
 def aep_pct(t: float) -> float:
-    """Annual exceedance probability (%) for a NOAA partial-duration return period T: 1 - e^(-1/T)."""
-    return 100.0 * (1.0 - math.exp(-1.0 / t))
+    """Annual exceedance probability (%), standard convention AEP = 1/T (25-yr = 4%, 100-yr = 1%)."""
+    return 100.0 / t
 
 
 def recurrence(depth: float, row: list[float]) -> dict:

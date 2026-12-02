@@ -52,7 +52,7 @@ Runs started this way behave like scheduled ones: they publish only when there's
 
 - **Depth:** tip counts × bucket size. The bucket size (0.01 in or 1 mm) is inferred for each gauge from DPW's tip counter. DPW reports 1-mm tips rounded to 0.04 in; the tool corrects this.
 - **Peak depths:** 1-, 6-, 12-, 24- and 48-hr peaks use **sliding windows** on a 1-minute grid, not clock hours. Only the selected storm's rain counts.
-- **Recurrence intervals:** log-log interpolation of **NOAA Atlas 14 partial-duration** depths at the gauge, shown as one estimate (e.g. `≈ 14-yr`, or `< 1-yr` / `> 1,000-yr`) with its **annual exceedance probability** (AEP). For a partial-duration return period *T*, AEP = 1 − e^(−1/*T*), which is ≈ 1/*T* for *T* ≥ 10 (100-yr ≈ 1%).
+- **Recurrence intervals:** log-log interpolation of **NOAA Atlas 14 partial-duration** depths at the gauge, shown as one estimate (e.g. `≈ 14-yr`, or `< 1-yr` / `> 1,000-yr`) with its **annual exceedance probability** (AEP). AEP follows the standard convention AEP = 1/*T* (25-yr = 4%, 100-yr = 1%).
 - **Map colors:** a continuous scale on log(return period) from 1 to 1,000 years, the same scale shown under each value in the results.
 - **Delayed data:** when several tips arrive in one report after a telemetry gap, they're spread over the gap (the value shown) and also excluded; the resulting range is listed in the per-gauge Details table. DPW timestamps carry no time zone, so daylight-saving changes are handled explicitly.
 - **Quality flags:**
