@@ -666,20 +666,20 @@
   }
  },
  "last_mode": "targeted",
- "last_publish_utc": "2026-12-20T20:46:34.320212+00:00",
+ "last_publish_utc": "2026-12-20T23:58:18.574256+00:00",
  "last_rain_utc": "2026-12-15T23:02:59+00:00",
  "last_run_stats": {
   "dpw_pulled": 0,
   "errors": 0,
-  "new_rows": 1046,
-  "nwps_full": 15,
-  "planned": 133,
-  "pulled": 133,
-  "seconds": 48,
+  "new_rows": 0,
+  "nwps_full": 0,
+  "planned": 0,
+  "pulled": 0,
+  "seconds": 1,
   "stream_errors": 0,
-  "stream_rows": 456
+  "stream_rows": 40
  },
- "last_run_utc": "2026-12-20T20:46:34.320212+00:00",
+ "last_run_utc": "2026-12-20T23:58:18.574256+00:00",
  "last_sweep_utc": "2026-12-18T05:00:40.837898+00:00",
  "main_page_ok": true,
  "streams": {
@@ -728,7 +728,7 @@
    "3388": "2026-12-16T23:00:09.138961+00:00",
    "3394": "2026-12-06T17:25:59.840224+00:00"
   },
-  "last_run_utc": "2026-12-20T20:46:34.320212+00:00",
+  "last_run_utc": "2026-12-20T23:58:18.574256+00:00",
   "nwps_full": {
    "ALWC1": "2026-12-20T20:46:34.320212+00:00",
    "ARAC1": "2026-12-20T20:46:34.320212+00:00",
