@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T09:55:28.192349+00:00",
+ "generated_utc": "2026-12-24T15:57:46.212221+00:00",
  "pairing_v": 2,
  "gauges": [
   {
@@ -167,8 +167,8 @@
   {
    "id": "BQUC1",
    "name": "Bouquet Canyon Creek",
-   "lat": 34.431111111111,
-   "lon": -118.59972222222,
+   "lat": 34.4489,
+   "lon": -118.507,
    "nwps": "BQUC1",
    "dpw": "2540907",
    "dpw_name": "Bouquet Cyn",
