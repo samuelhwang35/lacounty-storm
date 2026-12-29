@@ -1,0 +1,187 @@
+FXUS66 KLOX 190457
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+857 PM PST Fri Dec 18 2026
+
+.SYNOPSIS...18/832 PM.
+
+Warm and dry weather with breezy offshore winds will continue on
+Saturday. Sunday through Tuesday, a cold storm system will dig
+into the region, and bring light rain and mountain snow as early
+as Sunday night. Expect widespread windy conditions and
+very cool temperatures. Then Wednesday through Thursday, Santa
+Ana winds are expected after the storm. Building tides and periods
+of large surf will bring coastal flooding concerns through next
+week.
+
+&&
+
+.SHORT TERM (FRI-MON)...18/856 PM.
+
+Saturday offshore winds and warm temperatures will continue, with
+the warmest coastal/valley areas climbing into the mid 80s. Most
+areas will be 6-12 degrees above normal. Surface pressure
+gradients and upper level support will trend downwards going
+forward, thus winds will be below advisory levels.
+
+On Sunday, focus turns to a much cooler and unsettled pattern as
+a cold front approaches the area. This will bring a significant
+pattern change to the area, starting with strong southwesterly
+winds ahead of the front on Sunday. There is a good chance of
+advisory- level winds across the interior sections as well as the
+Central Coast. Sunday night through Tuesday rain (and mountain
+snow) will be possible, and very strong and potentially damaging
+northwest to north winds will develop, as well as very chilly low
+temperatures. There is a high likelihood of widespread advisory-
+level winds for most areas, with even a good chance of warning-
+level winds across the mountains and foothills and the northwest
+section of the Antelope Valley. As for temperatures, expect highs
+only in the 40s and 50s for most areas Monday and Tuesday, with
+very cold overnight low temperatures. Some frost/freeze products
+may be needed along the Central Coast and most valley areas Monday
+and Tuesday nights.
+
+As for rain with the fronts, most of the shower activity with
+this system will occur from Sunday night into Monday morning,
+however showers will likely linger at times across the north
+facing slopes through Monday night or Tuesday morning. This system
+has limited moisture but is cold and fairly dynamic. Most areas
+will likely see less than 0.25 inches of precipitation (likely
+highest along the Central Coast). The north facing mountain slopes
+will likely see higher amounts, with 0.25-0.50 inches of
+precipitation (mostly falling as snow). With 500 mb temperatures
+falling as low was -25 degrees Celsius on Monday and marginal CAPE
+showing on model soundings for areas north of Point Conception,
+there is a small 5-10 percent chance of thunderstorms.
+
+As for snow, snow levels will be in the 6000-7000 foot range
+ahead of the cold front, but will drop rapidly down to 3500-4500
+foot range by Monday morning, and possibly as low as 2500 feet on
+interior slopes by Monday night. A Winter Storm Warning has been
+issued for the Interstate 5 Corridor and Northern Ventura County
+Mountains from midnight Sunday night to 9 AM Tuesday morning, for
+expected heavy snow and high winds. Total snow accumulations up to
+six inches at high elevations, with 1-2 inches possible on the
+Tejon Pass.
+
+.LONG TERM (TUE-FRI)...18/228 PM.
+
+For Wednesday and Christmas Eve, dry conditions are expected, but
+temperatures will still be rather chilly with highs topping out
+in the 50s to mid 60s.
+
+On Christmas Day, dry conditions will persist across most of the
+area. The only exception will be areas north of Point Conception
+where the tail end of a passing system may bring some light
+showers.
+
+&&
+
+.AVIATION...19/0443Z.
+
+At 0430Z at KLAX, there was a surfaced based inversion. The top of
+the inversion was 2100 feet with a temperature of 21 degree
+Celsius.
+
+For the 06Z TAF package, high confidence in VFR conditions for
+most sites through the period. The only exception will be KPRB
+with a 30-40% chance of IFR/MVFR conditions 09Z-17Z.
+
+KLAX...High confidence in 06Z TAF as CAVU conditions are expected
+through the period. No significant easterly wind component is
+expected.
+
+KBUR...High confidence in 06Z TAF as CAVU conditions are expected
+through the period.
+
+&&
+
+.MARINE...18/828 PM.
+
+For the Outer Waters, high confidence in current forecast. Through
+Sunday, a combination of Small Craft Advisory (SCA) level
+northwesterly winds and seas is expected. From Sunday night into
+Tuesday, a combination of GALE FORCE winds (gusts 35-45 knots) and
+SCA level seas (13-19 feet) are likely and a GALE WATCH remains
+in effect from Sunday evening through Tuesday afternoon.
+
+For the Inner Waters north of Point Sal, high confidence in
+current forecast. Through Sunday afternoon, a combination of SCA
+level winds and seas is expected. For Sunday night through
+Tuesday, a combination of SCA level northwesterly winds and seas
+is expected. Additionally, GALE FORCE winds (gusts 35-40 knots)
+are likely. Therefore, a GALE WATCH remains in effect from Sunday
+evening through Tuesday afternoon.
+
+For the Inner Water south of Point Conception, moderate to high
+confidence in current forecast. Through Sunday, winds and seas
+will remain below SCA levels. For Sunday night through Tuesday,
+northwest winds will increase with GALE FORCE winds likely. So, a
+GALE WATCH remains in effect from Sunday night through Tuesday.
+Rough, short-period, SCA level seas are also expected during this
+period.
+
+&&
+
+.BEACHES...18/828 PM.
+
+A series of large, long period northwest swells will bring
+periods of elevated to high surf to the beaches through next
+week. The largest surf will be focused across west to northwest
+facing beaches. Peak high tides will be 6.5 to 7.0 ft MLLW this
+weekend. Looking into next week, King Tides will likely peak
+8.0-8.5 ft south of Point Conception and 7.5-8.0 ft along the
+Central Coast. There is potential that water levels may exceed
+these values on Monday into Tuesday due to a strong onshore wind
+component.
+
+An active period through at least Christmas Day is on tap for the
+beaches. Beach Hazards Statements, High Surf Advisories, and
+Coastal Flood Advisories will likely be needed at various points
+depending on swell activity. High Surf Warnings and Coastal Flood
+advisories have been issued along the Central Coast for Saturday.
+Another peak is expected Monday into Tuesday bringing a moderate
+chance for WARNING-LEVEL surf and coastal flooding. Stay tuned
+for future updates and refer to LAXCFWLOX for more information
+on current products.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...High Surf Warning in effect until 9 PM PST Saturday for zones
+      340-346. (See LAXCFWLOX).
+     Coastal Flood Advisory in effect from 1 AM to 9 AM PST
+      Saturday for zones 340-346. (See LAXCFWLOX).
+     High Surf Advisory in effect until 6 PM PST Sunday for zone
+      354. (See LAXCFWLOX).
+     Coastal Flood Advisory in effect from 4 AM to 9 AM PST Monday
+      for zones 354-362-366. (See LAXCFWLOX).
+     Beach Hazards Statement in effect through Sunday morning for
+      zones 362-366. (See LAXCFWLOX).
+     Winter Storm Warning in effect from midnight Sunday night to
+      9 AM PST Tuesday for zones 377-378. (See LAXWSWLOX).
+PZ...Small Craft Advisory in effect until 6 PM PST Sunday for
+      zones 645-670-673. (See LAXMWWLOX).
+     Gale Watch in effect from Sunday evening through Tuesday
+      afternoon for zones 645-670-673. (See LAXMWWLOX).
+     Gale Watch in effect from late Sunday night through Tuesday
+      evening for zones 650-655-676. (See LAXMWWLOX).
+     Small Craft Advisory in effect until midnight PST Sunday
+      night for zone 676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Gomberg/Thompson/Schoenfeld
+AVIATION...RAT
+MARINE...RAT/DB/RS
+BEACHES...Black/RAT/Ciliberti
+SYNOPSIS...Gomberg/RS
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

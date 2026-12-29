@@ -9,6 +9,7 @@ Output (under <out>/api/):
   storms.json                         all storms, newest first
   gauge/<id>.json                     storms at one gauge (its own timing, depth, worst RI)
   storm/<sid>/summary.json            every gauge's headline numbers for one storm (storm map)
+  afd/index.json, afd/<id>.txt        saved NWS forecast discussions
   storm/<sid>/<id>.json               full analysis of one gauge for one storm (+ NOAA table)
 """
 from __future__ import annotations
@@ -20,7 +21,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import analysis as A
-from . import archive, config, dpw, noaa, streams
+from . import afd, archive, config, dpw, noaa, streams
 
 DRY_GAP_H = config.DEFAULT_DRY_GAP_H
 LIVE_H = 2                                   # "in progress" = rain somewhere in the county within this many hours
@@ -56,6 +57,15 @@ def merge_storms(events_by_gauge: dict) -> list[dict]:
     for st in storms:
         st["id"] = st["start"].tz_convert(config.TZ).strftime("%Y%m%d-%H%M")
     return storms
+
+
+def archive_storms() -> list[dict]:
+    """The countywide storms in the archive, without the per-gauge analysis (used by the discussion backfill)."""
+    events = {}
+    for g in archive.gauges():
+        gs = dpw.condition(g["id"], archive.load_rows(g["id"]))
+        events[g["id"]] = A.split_events(gs, DRY_GAP_H) if gs.bucket_in else []
+    return merge_storms(events)
 
 
 def build(out: Path, web_dir: Path | None = None) -> dict:
@@ -176,6 +186,11 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
     for gid, lst in gauge_storms.items():
         _dump(api / "gauge" / f"{gid}.json", {"id": gid, "storms": sorted(lst, key=lambda x: x["start"], reverse=True)})
 
+    try:                                         # the forecast area is an extra: it can never stop a rain/stream build
+        afd.publish(api)
+    except Exception as e:
+        print(f"Forecast discussions not published: {type(e).__name__}: {e}")
+
     status = {"built_utc": pd.Timestamp.now(tz="UTC").isoformat(), "data_as_of_utc": now.isoformat(),
               "collector": {k: st.get(k) for k in ("last_run_utc", "last_mode", "main_page_ok", "last_run_stats",
                                                     "last_sweep_utc", "last_rain_utc")},
@@ -196,7 +211,7 @@ def build(out: Path, web_dir: Path | None = None) -> dict:
         if idx.exists():
             ver = pd.Timestamp.now(tz="UTC").strftime("%Y%m%d%H%M%S")
             html = idx.read_text(encoding="utf-8")
-            html = html.replace('src="app.js"', f'src="app.js?v={ver}"').replace('href="style.css"', f'href="style.css?v={ver}"')
+            html = html.replace('src="app.js"', f'src="app.js?v={ver}"').replace('src="forecast.js"', f'src="forecast.js?v={ver}"').replace('href="style.css"', f'href="style.css?v={ver}"')
             idx.write_text(html, encoding="utf-8")
     (out / ".nojekyll").write_text("")
     return {"storms": len(storm_index), "gauges": len(gauges)}

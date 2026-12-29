@@ -1,0 +1,191 @@
+FXUS66 KLOX 172221
+AFDLOX
+
+Area Forecast Discussion
+National Weather Service Los Angeles/Oxnard CA
+221 PM PST Tue Nov 17 2026
+
+.SYNOPSIS...17/522 AM.
+
+Cool, below normal temperatures will be ongoing through the week.
+A moderate to strong low pressure system will bring gusty winds,
+widespread rain, mountain snow, and a chance for thunderstorms
+Wednesday through Thursday. There is a risk of significant
+impacts, including a flooding and the potential for wind related
+issues. Very large surf and high tides will continue, with ongoing
+surf and flooding hazards at the coast.
+
+&&
+
+.SHORT TERM (TDY-FRI)...17/215 PM.
+
+Still a few lingering light showers this afternoon, mainly in the
+northwest flow off the Central Coast but some showers moving
+onshore from Morro Bay north. Otherwise, dry conditions for the
+most part and much cooler. In fact, temperatures will drop below
+freezing across the Antelope Valley later on tonight, near
+freezing across interior SLO County.
+
+Our next storm system is quickly approaching with rain arriving as
+early as Wednesday morning in SLO County but holding off for
+LA/Ventura Counties until 10pm or later. This storm is packing
+quite a punch. PW's increase rapidly to between 1.25 and 1.50",
+which is above the 97th percentile. In addition the 30-45 mph
+south to southwest winds aloft will provide a favorable upslope
+enhancement to the rain rates. Widespread rain rates of a half
+inch per hour are expected, with localized areas of 0.75 to as
+high as one inch per hour, highest in the south facing mountains
+from Santa Barbara County through LA County. The timing of those
+heavier rates would be after 10pm Wednesday in coastal SLO
+County, after 3am in SB County and during the morning and early
+afternoon hours in Ventura and LA Counties. And with these heavier
+bursts of rain there is a chance of thunderstorms as well. A flood
+watch has been issued for all counties, minus the Antelope Valley,
+though locally brief heavy rain is possible there as well.
+
+Strong winds will accompany the storm as well, reaching 30-45 mph
+when the strongest part of the storm moves through Wednesday night
+and Thursday. Will likely be issuing a wind advisory for many
+areas. It would be prudent to avoid parking vehicles under trees
+and being mindful of any heavy patio furniture.
+
+Snow levels will be above 9000 feet for much of the storm but on
+the back end there will be a few hours where snow levels drop to
+7000 feet, possibly producing 3-8 inches of snow.
+
+Overnight temperatures Thursday night will be dropping rapidly and
+another round of frost advisories will likely be needed for the AV
+and possibly parts of interior SLO County. Friday is expected to
+dry and cool with highs in the 60s at lower elevation and 50s
+elsewhere.
+
+.LONG TERM (SAT-TUE)...17/219 PM.
+
+Dry weather expected over the weekend but still on the cooler
+side with most areas in the 60s. Overnight lows in some interior
+valleys will be close to or slightly below freezing. Models are
+still showing a much weaker system for next Sunday night and/or
+Monday and again the middle of next week. Temperatures will remain
+5-10 degrees below normal.
+
+&&
+
+.AVIATION...17/1728Z.
+
+At 17Z at KLAX, there was no marine layer nor an inversion.
+
+Good confidence in VFR TAFs. Gusty north to northwest winds will
+continue through this evening at most terminals.These winds could
+create light to moderate LLWS at times over some of the coastal
+and valley airports. 15% chance of 1/4-1/2SM vsbys and VV001-002
+cigs at KPRB after 10Z.
+
+KLAX...Moderate confidence in TAF. VFR conditions are expected.
+North winds will shift to west-northwest in the next couple
+hours, with gusty onshore winds continuing through this evening.
+Any est wind component is expected to remain below 8 kts.
+
+KBUR...Moderate confidence in TAF. VFR conditions are expected.
+Expecting northerly winds to prevail, but brief periods of
+southwesterly winds may occur between 21Z-02Z.
+
+&&
+
+.MARINE...17/218 PM.
+
+High confidence in dangerous ocean conditions through Friday due
+to a combination of gusty winds and large seas, although a
+relative decrease in winds and seas is expected late tonight into
+Wednesday morning. However, conditions will once again deteriorate
+fairly rapidly Wednesday as another storm system moves into the
+coastal waters. At this point, there is a 40-50% chance for Gale
+Force winds Wednesday across the waters primarily north and west
+of Point Conception, with a 20-30% chance elsewhere. Along with
+gusty southwest to northwest winds, seas will rapidly increase due
+to the combination of a large northwest swell and southwest wind
+swell. Large breaking waves may impact Morro Bay Harbor and to a
+lesser extent Ventura Harbor from Wednesday through Thursday.
+Additionally, the piers at Pismo and Cayucos may see breaking
+waves at or over the base of the pier.
+
+The storm system Wednesday-Thursday will bring widespread moderate
+to locally heavy rain, along with the potential for
+thunderstorms with gusty winds, heavy downpours, and lightning.
+
+Conditions will improve through the day Friday and become
+relatively mild through Saturday. Another storm system is possible
+as early as next Sunday, thus another round of dangerous winds and
+seas is possible early next week.
+
+&&
+
+.BEACHES...17/218 PM.
+
+A series of large, long period west-northwesterly swells
+continues to impact the coastline of southwest California,
+creating large surf and dangerous conditions for most areas. The
+largest surf will be focused along exposed west to northwest
+facing shores. The surf will lower this afternoon through
+Wednesday morning, then another larger swell is forecast for late
+Wednesday night through Thursday, with enhanced southwesterly
+winds contributing to some enhancement in surf for more south
+facing beaches (especially north of Point Conception.
+
+Large surf will create very dangerous rip currents and very
+dangerous conditions on jetties. Additionally, minor to moderate
+coastal flooding issues may occur, especially on Thursday during
+peak morning high tide. Some impacts may be shallow seawater
+flooding over low lying beaches/walkways/parking lots and
+significant beach erosion. Impacts along the Central Coast will
+likely be locally higher such as localized wave damage (especially
+to piers, localized coastal flooding impacting roads and possibly
+structures, as well as breaking waves at Morro Bay Harbor.
+
+High Surf Advisories have been extended and a Coastal Flood
+Advisory has been issued for the Central Coast. Additional High
+Surf Advisories will likely be needed for portions of the coast
+for Thursday. Coastal Flood Advisories may be needed as well.
+
+Extremely high tides are forecast for next week (Thanksgiving
+week). Additionally swells are possible as well.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Flood Watch in effect from late Wednesday night through
+      Thursday afternoon for zones 38-346>358-369-374>377-549-550. (See LAXFFALOX).
+     High Surf Advisory in effect until 3 AM PST Wednesday for
+      zone 87. (See LAXCFWLOX).
+     Flood Watch in effect from Thursday morning through Thursday
+      afternoon for zones 88-362-366>368-370>373-378>380-548. (See LAXFFALOX).
+     High Surf Advisory in effect until 9 PM PST Friday for zones
+      340-346. (See LAXCFWLOX).
+     Flood Watch in effect from Wednesday afternoon through late
+      Wednesday night for zones 340>345. (See LAXFFALOX).
+     Coastal Flood Advisory in effect from 3 AM to 10 AM PST
+      Thursday for zones 340-346. (See LAXCFWLOX).
+     High Surf Advisory in effect until 9 PM PST this evening for
+      zones 349-350-362-366. (See LAXCFWLOX).
+     High Surf Advisory in effect until 4 AM PST Wednesday for
+      zone 354. (See LAXCFWLOX).
+     Frost Advisory in effect from 2 AM to 7 AM PST Wednesday for
+      zone 383. (See LAXNPWLOX).
+PZ...Small Craft Advisory in effect until 3 AM PST Friday for
+      zones 645-670-673-676. (See LAXMWWLOX).
+     Small Craft Advisory in effect until 3 AM PST Wednesday for
+      zones 650-655. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...MW
+AVIATION...Lewis
+MARINE...Lewis
+BEACHES...Lewis
+SYNOPSIS...Phillips/Ciliberti
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

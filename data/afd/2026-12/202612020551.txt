@@ -1,0 +1,161 @@
+FXUS66 KLOX 020551
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+951 PM PST Tue Dec 1 2026
+
+.SYNOPSIS...01/740 PM.
+
+Today's storm will wind down overnight. It will be dry for most
+of Wednesday and Thursday with additional weak storms likely on
+Friday and Sunday.
+
+&&
+
+.SHORT TERM (TUE-FRI)...01/803 PM.
+
+***UPDATE***
+
+Today's super storm is winding down. Rain has left SLO and SBA
+counties and light rain is wrapping around into VTA county. A 997
+sfc low is currently 100 miles west of San Diego and is driving
+numerous showers into LA county. Rain rates across LA county are
+currently a tenth to two tenths of an inch per hour with the
+exception of the coastal slopes of the eastern San Gabriels where
+rates area currently .25 to .67 in/hr. This wrap around rain will
+last until midnight and then diminish - likely ending around 300
+am. An additional third to half inch of rain will likely fall
+across most of the csts/vlys but the eastern San Gabriels could
+get about an inch.
+
+Please see the product LAXRERLOX for all of today's rainfall
+records.
+
+***From Previous Discussion***
+
+A strong storm continues to impact the area, though most of the
+heavier rain now has finally shifted to LA County after spending
+most of the time over Ventura County since last night. Rain
+amounts over 9 inches! were reported in the Thousand Oaks area and
+around 5 inches across the Oxnard Plain. Several streams and
+small rivers overshot their banks and those will still be a
+concern through this evening even though rain rates have dropped
+off.
+
+The main emphasis now and through the evening will be on LA
+County. Rain rates up to one inch per hour are expected through
+this evening. Still can't rule out a severe storm, including a
+small tornado until the storm is past later tonight.
+
+Dry weather expected Wednesday, then a very weak system may drop
+very light rain Thursday afternoon and evening.
+
+.LONG TERM (SAT-TUE)...01/224 PM.
+
+Another fast moving ridge will keep Saturday dry. It will remain
+on the cool side with highs only in the 60s across the csts/vlys.
+
+The fast moving flow continues on Sunday and another chc of rain
+will overspread the area. Rainfall amounts do not look
+significant, under a quarter inch. CLouds and rain will keep max
+temps in the 60s.
+
+Not the best mdl agreement on Monday but right now look for a cool
+and dry day.
+
+&&
+
+.AVIATION...02/0550Z.
+
+At 0445Z at KLAX, there was no marine layer nor an inversion.
+
+SLO, SBA and VTA county TAFs: Moderate confidence in TAFs there
+is a 25 percent chc of IFR/LIFR conds 08Z-16Z.
+
+LA County TAFs: Low confidence in TAFs thru 08Z then Moderate
+confidence. Thru 08Z Cigs and Vis will vary frequently. There is a
+20 percent chc of IFR cigs/vis 11Z-16Z.
+
+KLAX...Low confidence in TAF thru 08Z with frequent changes in cig
+and vis and rain rates. Moderate confidence after 08Z with a 25
+percent chc of 4SM BKN005 conds thru 16Z. There is a 20% chance
+of a 10 to 12kt east wind component thru 06Z.
+
+KBUR...Low confidence in TAF thru 08Z with frequent changes in cig
+and vis and rain rates. Moderate confidence after 08Z with a 25
+percent chc of 4SM BKN005 conds thru 16Z.
+
+&&
+
+.MARINE...01/839 PM.
+
+For the Outer Waters, moderate to high confidence in current
+forecast. High confidence in GALE FORCE winds and Small Craft
+Advisory (SCA) level seas (peaking 15-17 feet) today, then
+diminishing overnight. For Thursday, winds and seas are expected
+to drop below SCA levels. For Friday through Saturday, there is a
+50-70% chance of a combination of SCA level winds and seas, then
+SCA level seas for Saturday night into Monday.
+
+For the Inner Waters north of Point Sal, moderate to high
+confidence in current forecast. Through tonight, high confidence
+in a combination of SCA level winds and seas. For Thursday through
+Saturday, there is a 50-70% chance of a combination of SCA level
+winds and seas followed by conds dropping below SCA levels
+Saturday night through Monday night.
+
+For the Inner Waters south of Point Conception, high confidence
+in SCA level winds through tonight. For Thursday, high confidence
+in winds and seas remaining below SCA levels. There is a 50-70%
+chance of SCA level winds Thursday nigh thru Friday night then
+high confidence in winds and seas below SCA levels on Saturday
+through Monday night.
+
+&&
+
+.BEACHES...01/839 PM.
+
+A large westerly swell moving through the coastal waters, along
+with building northwest wind swell, will bring elevated to high
+surf to the beaches of SW California through late this evening.
+HIGH SURF ADVISORIES are in effect through 1000 PM for the
+Central Coast as well as the Ventura and LA counties. For the
+Santa Barbara county South Coast, surf will be elevated and a
+BEACH HAZARDS STATEMENT is in effect for this area. There is a 30%
+chance that the high surf conditions may continue through Friday,
+especially across the Central Coast and the Ventura county coast.
+High tides are expected to increase to 6.5 to 7.4 feet Thursday
+into the weekend. These tides are lower than those previously
+experienced, so coastal flooding concerns are reduced. However,
+areas that have experienced significant coastal flooding and beach
+erosion may be more vulnerable to coastal flooding.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Flood Watch in effect until 10 PM PST this evening for zones
+      38-87-88-346>358-362-366>383-548>550. (See LAXFFALOX).
+     High Surf Advisory in effect until 10 PM PST Wednesday for
+      zones 87-340-346-354-362-366. (See LAXCFWLOX).
+     Beach Hazards Statement in effect through Wednesday evening
+      for zones 349-350. (See LAXCFWLOX).
+PZ...Small Craft Advisory in effect until 3 AM PST Thursday for
+      zones 645-650-655. (See LAXMWWLOX).
+     Gale Warning in effect until 3 PM PST Wednesday for zones
+      670-673-676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...MW/Rorke
+AVIATION...Rorke
+MARINE...Sirard/Ciliberti
+BEACHES...Ciliberti
+SYNOPSIS...MW
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

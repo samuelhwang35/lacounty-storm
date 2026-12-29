@@ -1,0 +1,143 @@
+FXUS66 KLOX 301915
+AFDLOX
+
+Area Forecast Discussion
+National Weather Service Los Angeles/Oxnard CA
+1215 PM PDT Fri Oct 30 2026
+
+.SYNOPSIS...30/248 AM.
+
+Rain chances continue through much of the weekend, with the peak
+of the rain likely occuring Saturday evening into Sunday morning.
+Warmer and drier conditions expected next week.
+
+&&
+
+.SHORT TERM (TDY-MON)...30/1214 PM.
+
+Overall, current models indicate no major changes to previous
+forecast thinking. Synoptically, cyclonic flow aloft will prevail
+through Saturday morning then an upper low will develop offshore
+of Baja California Saturday afternoon/evening then move inland
+across northern Baja on Sunday. With this pattern, it will be a
+wet Halloween weekend for Southwestern California.
+
+Through Saturday morning, the combination of a deep moist layer
+and the cyclonic flow aloft will continue to generate scattered
+light showers just about anywhere. Outside of an isolated moderate
+shower, rain totals with this activity will only be a few
+hundredths of an inch. So, no significant issues are expected in
+this time frame.
+
+By Saturday afternoon/evening, the previously mentioned upper low
+will develop and move eastward, moving across northern Baja during
+the day on Sunday. So, late Saturday afternoon through Sunday
+morning will be peak period of widespread rain for the area with
+the rain chances tapering off quickly Sunday afternoon. Current
+models continue the trend of keeping the most significant rainfall
+south of LA county. However, latest models also continue to
+exhibit consistent differences in the amount of expected rainfall.
+Essentially, the ECMWF and its various ensembles indicate heavier
+rainfall than the GFS and even the RRFS, mainly across LA county.
+Based on QPF guidance from WPC, current expected rainfall totals
+between 0.25 and 1.00 inches (with local amounts up to 2.00 inches
+across the foothills/mountains) look reasonable for a best case
+forecast. However, given the persistence of the ECMWF, will
+continue to stress a 20% chance of double the amounts as well as a
+20% chance of half the expected amounts.
+
+As for rainfall rates, do not anticipate anything too significant.
+With the best 'energy' remaining south of the area, rainfall rates
+are expected to be in the 0.10 to 0.33 inch/hour range. So, other
+than some nuisance urban flooding, do not anticipate any
+hydrologic issues.
+
+By Sunday night and Monday, an upper level ridge will build over
+the area. At the surface, weak offshore pressure gradients will
+develop. So, will expect mostly clear skies and warmer conditions
+on Monday. Fortunately, any upper level support will be minimal.
+So, only weak offshore winds are expected.
+
+.LONG TERM (TUE-FRI)...30/1214 PM.
+
+For the extended, models start out in good agreement on Tuesday,
+but then start to diverge noticeably Wednesday through Friday. On
+Tuesday, the upper level ridge will still be over the area with
+weak offshore surface flow. So, will expect clear skies,
+comfortable temperatures (upper 60s and 70s) and some weak
+offshore winds.
+
+For the Wednesday through Friday time period, forecast confidence
+wanes dramatically. This decrease in forecast confidence is due to
+noticeable uncertainties in the track of a couple of upper lows.
+At this time, there is high confidence in a gradual cooling trend
+through this period. However, confidence in rain potential is
+very low. The GFS family keeps the area dry while the ECMWF family
+indicates the potential for some shower activity across the area.
+If any shower activity should develop, it would likely be on the
+light side in terms of amounts. So, the forecast will have some
+slight chance POPs for some areas through this period with a hope
+of more model agreement in future runs.
+
+&&
+
+.AVIATION...30/1500Z.
+
+At 15Z at KLAX, there was no inversion or marine layer.
+
+Off and on again MVFR-VFR ceilings and -SHRA expected through
+Saturday morning. While confidence is low on timing, moderate
+confidence that most of the period will be VFR and dry with
+ceilings not lowering to IFR or below.
+
+KLAX...High confidence in ceilings being common through 18Z
+Saturday, moderate confidence of ceiling not lowering below MVFR,
+low confidence in timing of -SHRA and MVFR ceilings. East winds
+likely Saturday 10-17Z, with a 20% chance of reaching 8-10 knots.
+
+KBUR...High confidence in ceilings being common through 18Z
+Saturday, moderate confidence of ceiling not lowering below MVFR,
+low confidence in timing of -SHRA and MVFR ceilings.
+
+&&
+
+.MARINE...30/729 AM.
+
+Moderate confidence in winds and seas staying below Small Craft
+Advisory (SCA) through Saturday evening, except for a 20% chance
+of brief gusty downdraft winds with any heavier showers on
+Saturday. SCA-level NW winds likely to form Saturday Night and
+Sunday from the Central Coast to San Nicolas Island, including the
+western Santa Barbara Channel. NE winds under SCA-levels likely to
+follow on Monday.
+
+&&
+
+.BEACHES...30/730 AM.
+
+High tides will continue to lower into early next week. The
+Coastal Flood Advisory will continue through early this afternoon,
+but as tides lower, impacts should also lower in severity and
+coverage.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Coastal Flood Advisory in effect until 2 PM PDT this
+      afternoon for zones 87-340-346-349-350-354-362-366. (See LAXCFWLOX).
+PZ...NONE.
+
+&&
+
+$$
+
+PUBLIC...Thompson
+AVIATION...RK
+MARINE...RK
+BEACHES...RK
+SYNOPSIS...MW
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

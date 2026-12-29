@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from . import archive, config, dpw, geo, net, noaa, streams
+from . import afd, archive, config, dpw, geo, net, noaa, streams
 
 MAIN_ATTEMPTS = 3
 MAIN_RETRY_S = 15
@@ -138,10 +138,16 @@ def run(force=False) -> dict:
     except Exception as e:
         stats["stream_errors"] = stats.get("stream_errors", 0) + 1
         st.setdefault("streams", {})["fatal"] = f"{type(e).__name__}: {e}"[:300]
+    # NWS forecast discussions: last and separate, so a failure never touches rain or stream data
+    try:
+        stats.update(afd.collect(st))
+    except Exception as e:
+        stats["afd_errors"] = 1
+        st.setdefault("afd", {})["last_error"] = f"{type(e).__name__}: {e}"[:300]
     # publish (rebuild + deploy) only when there is new data, or at least hourly so the site's
     # freshness stamp stays honest; runs every 10 min otherwise just check and exit quietly
     last_pub = st.get("last_publish_utc")
-    publish = force or stats["new_rows"] > 0 or stats.get("stream_rows", 0) > 0 or not last_pub or \
+    publish = force or stats["new_rows"] > 0 or stats.get("stream_rows", 0) > 0 or stats.get("afd_new", 0) > 0 or not last_pub or \
         now - pd.Timestamp(last_pub) >= pd.Timedelta(minutes=PUBLISH_AT_LEAST_MIN)
     if publish:
         st["last_publish_utc"] = now.isoformat()

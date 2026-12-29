@@ -1,0 +1,184 @@
+FXUS66 KLOX 030713
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+1113 PM PST Wed Dec 2 2026
+
+.SYNOPSIS...02/754 PM.
+
+A weak system will bring a chance of light showers Thursday.
+Gusty northerly winds are likely Friday especially in the
+mountains. Followed by clear skies and temperatures mostly
+in the 60s through Saturday. A weak system may impact the
+region on Monday.
+
+&&
+
+.SHORT TERM (WED-SAT)...02/754 PM.
+
+***UPDATE***
+
+A weak cold front will move through the region on Thursday.
+Still on track for rain totals less than 0.10" with very localized
+totals up to 0.25" possible. Many areas will see little to no
+measurable precipiation. Increase cloud cover will be the main
+contributor to slightly cooler max temps than we felt today. Earlier
+timing wrt to clouds, showers, and frontal passage will result in
+most cooling across far NW SLO county (around 6 degrees). Minimal to
+minor impacts at most are expected with this system.
+
+Temperatures will drop to near or below freezing Thursday night in
+Lockwood valley and adjacent mtns. Lingering moisture will overlap
+with lowering snow levels in northerly post-frontal flow. The
+biggest question is how much overlap will we see? Current thinking
+is flurries to light snow accumulations above 5,000 ft in the
+aforementioned area. Looks unlikely that moisture will still be
+present once snow levels drop to Grapevine elevation. Future
+shifts will reassess this.
+
+For Friday and Saturday, gusty northerly winds will develop with
+potential for advisory-level across the interior mtns including
+Santa Ynez Range (western Thursday night/ eastern Friday night).
+Even a chance for advisory level winds to reach down into some
+LA/VTA valleys. Otherwise, expect clear skies and cooler
+temperatures mostly in the 60s across lower elevations.
+The forecast remains on track.
+
+***From Previous Discussion***
+
+Overall a much more quiet day today compared to yesterday. There
+have been a few light showers in the eastern San gabriel mountains
+but in general dry conditions with light winds and daytime temps
+in the 60s at lower elevations.
+
+Thursday will start out dry but under mostly cloudy skies as the
+tail end of a storm over Oregon and northern California moves
+through the region. Light rain could start up along the Central
+Coast as soon as mid to late morning, then working its way to
+Ventura and LA Counties later in the afternoon and evening.
+Because the trajectory of this storm is from the northwest
+(compared to southwest with the previous storm) the Transverse
+ranges to our north are going create a downsloping component that
+will weaken the storm and limit precipitation. As a result, most
+areas will just get some very light showers with amounts under
+0.10, and some areas will get little to no measurable rain
+particularly from southeastern Santa Barbara County to eastern
+Ventura County. The north facing transverse mountains could get a
+little extra precipitation and possibly some light snow down to
+as low as 4500 feet Thursday night. There is a non-zero chance of
+very light snow over the Grapevine Thursday late night and will
+evaluate that further tomorrow.
+
+.LONG TERM (SUN-WED)...02/147 PM.
+
+The upper level pattern through at least the middle of next week
+continues to favor weak systems dropping south through interior
+California and the Great Basin. While rain can't be completely
+ruled out, the chance for any impactful rain is basically zero.
+The first of these inside systems arrives Sunday night followed by
+a colder system Monday night. Very light precip is possible with
+those, but favoring the north facing mountains. This pattern is
+also conducive to gusty north winds at times following each
+storm, especially in the mountains. Otherwise, high and low
+temperatures will remain on the cooler side with some sub-freezing
+overnight lows across the interior.
+
+&&
+
+.AVIATION...03/0609Z.
+
+At 0512Z at KLAX, there was no marine layer nor an inversion.
+
+Good confidence in VFR conditions across the region through this
+evening, with a good chance for MVFR cigs at coastal sites
+overnight and KPRB. Some gusty NW winds will be common across
+coastal sites, primarily Ventura County and northward.
+
+KLAX...Moderate confidence in TAF. There is a 30 percent chc of
+BKN025 conds through 18Z and a 30 percent chc of SCT conds after
+18Z. An 8 to 10 kt east wind component is possible through 16Z.
+
+KBUR...Fair confidence in TAF thru 16Z then good confidence.
+There is a 20 percent chc of BKN025 conds thru 16Z.
+
+&&
+
+.MARINE...02/1113 PM.
+
+For the Outer Waters, high confidence in Small Craft Advisory
+(SCA) level winds and seas through tonight, then diminishing
+overnight. There is a 40% chance that SCAs will be extended
+despite the brief improvement in conditions due to seas lingering
+near 10 feet. After this brief break in SCA conditions, winds and
+seas will once again increase to SCA levels Thursday afternoon
+through at least Friday. There is a 30% chance of Gale Force Winds
+around Point Conception and south to San Nicolas Island Thursday
+night. Winds will likely decrease to below SCA levels much of
+Saturday and Sunday, but seas will likely linger near SCA levels
+over the weekend before rapidly increasing early Monday.
+
+For the Inner Waters north of Point Sal, high confidence
+in a combination of SCA level winds and seas through tonight.
+While winds are likely to decrease well below SCA levels. A
+combination of SCA winds and seas is likely Thursday afternoon
+through at least Friday. Winds will likely decrease to below SCA
+levels much of Saturday and Sunday, but seas will likely linger
+near SCA levels over the weekend before rapidly increasing early
+Monday.
+
+For the Inner Waters south of Point Conception, high confidence
+in SCA level winds through tonight, then decreasing to below SCA
+levels through Thursday morning. Then moderate to high confidence
+in SCA winds and steep, choppy seas Thursday afternoon through
+Friday night. Then good confidence in winds and seas below SCA
+levels Saturday through Monday night.
+
+&&
+
+.BEACHES...02/1113 PM.
+
+Wave heights are trending down tonight into Thursday, so things
+look on track to end the high surf advisory and beach hazards
+statement for the area. However, if the swell is slower to fall
+along the Central Coast, may need to extend the high surf advisory
+through Thursday afternoon.
+
+Additional high surf advisories are likely as soon as late
+Thursday night, with periods of elevated to high surf continuing
+into next week. Highest confidence exists for the Central Coast
+and Ventura County. Tides will also increase to around 7.0 to 7.6
+feet MLLW as Friday through next week. Additional coastal
+flooding issues may be of concern if peak tides and surf overlap.
+However, these tides are lower than those previously experienced,
+so coastal flooding concerns aren't quite as high as the
+Thanksgiving Week event at this point. Areas that have
+experienced significant coastal flooding and beach erosion may be
+more vulnerable to coastal flooding.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...High Surf Advisory in effect until 3 AM PST Thursday for
+      zones 87-340-346-354-362-366. (See LAXCFWLOX).
+     Beach Hazards Statement in effect until 3 AM PST Thursday for
+      zones 349-350. (See LAXCFWLOX).
+PZ...Small Craft Advisory in effect until 3 AM PST Thursday for
+      zones 645-670-673-676. (See LAXMWWLOX).
+     Small Craft Advisory in effect until 1 AM PST Thursday for
+      zone 650. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...MW/Black
+AVIATION...Rorke
+MARINE...Phillips/Lewis
+BEACHES...Phillips/Lewis
+SYNOPSIS...Black
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

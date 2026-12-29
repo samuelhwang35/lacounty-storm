@@ -1,0 +1,207 @@
+FXUS66 KLOX 092142
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+242 PM PDT Fri Oct 9 2026
+
+.SYNOPSIS...09/200 PM.
+
+Temperatures will cool region wide through the weekend and into
+early next week. Tropical Storm Rachel is expected to track well
+south of Los Angeles County, but periods of light to moderate
+rain showers with a low chance of thunderstorms is forecast from
+Saturday evening into early next week. Another warm up with the
+potential for offshore flow is likely Wednesday into the weekend.
+
+&&
+
+.SHORT TERM (TDY-MON)...09/200 PM.
+
+Further cooling with relatively quiet conditions and a deepening
+marine layer will occur Saturday, then a much more interesting
+period of weather will kick off Saturday night.
+
+First of all, Tropical Storm Rachel is expected to track well
+south of Los Angeles. While we will not see direct impacts from
+Rachel in our area, we will still some impacts related to
+Rachel's influence. On Saturday a weak upper low around 500 NM
+miles west of Point Conception is forecast to continue to move
+south, pulling in mositure from Rachel. Periods of steady to
+showery rain are likely as soon as Saturday evening south of Point
+Conception, but at this point the primary focus is across Los
+Angeles and Ventura Counties. There is a small chance for a few
+light showers Saturday afternoon ahead of the bulk of moisture.
+There is some sensitivity in terms of peak timing of rain chances,
+but best chances exist from early Sunday morning into the early
+afternoon hours. However, chances exist into Sunday night. There
+is a low (5-10% chance) of thunderstorms over eastern LA County
+during this period. Breezy onshore northwest to southwest onshore
+flow will be common area wide on Sunday, but at this point winds
+look to be below advisory levels.
+
+A second, much colder upper low is then forecast to drop down
+though coastal California late Sunday into Monday morning. There
+is some disagreement on how far inland of California and and how
+far south this next upper low will track, but we have good
+confidence in some of the coolest temperatures Southwest
+California has experienced in quite some time. We also are fairly
+confident in more widespread chances of rain from early Monday
+through the late evening hours. There is still some uncertainty
+regarding rain totals and intensity, but at this point it appears
+that we will see fairly light rainfall from this secondary
+system. PWATs decrease fairly rapidly from 1.5 inches Sunday to
+0.8 inches by Monday afternoon near Los Angeles. However, if the
+upper low tracks further south and just off the coast of
+California and southerly flow develops, there may be some enhanced
+precipitation totals (and rates especially over terrain) for
+areas south of Point Conception. There again is a 5-10% chance of
+thunderstorms anywhere on Monday. Once again depending on the
+track of this upper low there may be some advisory level wind
+gusts especially focused across the mountains early Monday
+morning. At this point confidence isn't high enough for any wind
+headlines.
+
+For rain totals for both days our best estimate is between 0.25
+and 1.0 inches, locally higher in the mountains, especially the
+Eastern San Gabriels. We're not expecting widespread freshwater
+flooding at this point, but some areas of minor roadway flooding
+is possible. The more significant impacts are likely going to come
+from the coastal flooding side of things, especially for south
+facing beaches in Los Angeles County. Please refer to our Marine
+Discussion and our CFWLOX products for more details.
+
+.LONG TERM (TUE-FRI)...09/200 PM.
+
+Rain shower chances continue into Tuesday with only light rain
+expected. Then there is solid model agreement that the upper low
+will move to the east fairly rapidly. We will then dry out and
+likely see some increasing northerly flow. Wednesday will more or
+less be a transition period as we enter a pretty rapid warming
+trend which will becoming more apparent Thursday and Friday as a
+ridge (near 590 dam) builds in and offshore flow is forecast to
+develop. While there is a wide range of outcomes regarding the
+offshore flow, the most likely outcome is a weak to moderate Santa
+Ana Wind event.
+
+&&
+
+.AVIATION...09/1906Z.
+
+At 1722Z at KLAX, the marine layer was 900 feet deep. The top of
+the inversion was 2700 feet with a temperature of 23 degrees C.
+
+High confidence in KWJF and KPMD. For all other sites, moderate
+confidence in TAFs as timing of flight category changes through
+the period could be +/- 3 hours of current forecasts, and there is
+a 20-40% chance that cigs may not develop at all where they are
+forecast.
+
+KLAX...Moderate confidence in TAF. Timing of flight category
+changes could be +/- 3 hours of current forecasts, and there is a
+20% of only a few hours if any of cigs developing tonight. No
+significant easterly wind component is expected.
+
+KBUR...Moderate confidence in TAF. There is a 15% chance of
+BKN002-10 cigs forming between 10Z-15Z Sat.
+
+&&
+
+.MARINE...09/840 AM.
+
+For the Outer Waters, moderate to high confidence in current
+forecast. Today through Saturday morning, high confidence in winds
+and seas remaining below Small Craft Advisory (SCA) levels. From
+Saturday afternoon through Monday morning, high confidence in a
+combination of SCA level winds and seas. On Tuesday, there is a
+50% chance of SCA level winds around Point Conception with winds
+remaining below SCA levels elsewhere.
+
+For the Inner Waters north of Point Sal, high confidence in
+current forecast. Today through Saturday morning, winds and seas
+are expected to remain below SCA levels. From Saturday afternoon
+through Tuesday, SCA level winds are expected (mainly in the
+afternoon and evening hours) with seas approaching SCA levels on
+Sunday and Monday.
+
+For the Inner Waters south of Point Conception, moderate to high
+confidence in current forecast. Today through Saturday, high
+confidence in winds and seas remaining below SCA levels. For
+Sunday, there is a 60-80% chance of SCA level winds. For Monday
+through Tuesday, high confidence in winds and seas remaining below
+SCA levels except for a 50% chance of SCA level winds on Tuesday
+across the western half of the Santa Barbara Channel.
+
+Periods of light to moderate showers is likely Saturday evening
+through Tuesday, with highest confidence for Sunday-Monday. There
+is a 10% chance of thunderstorms during the same time frame. While
+showers or thunderstorms are possible anywhere, highest chances
+exist south of Point Conception.
+
+&&
+
+.BEACHES...09/237 PM.
+
+A Coastal Flood Warning has been issued for the beaches of Los
+Angeles County (including the Malibu Coast and Catalina Island),
+in effect now through 3 PM Sunday. Impacts are expected for
+vulnerable south- facing beaches, especially Long Beach and
+Malibu, and damaging sea- water flooding is likely. For all other
+beaches and harbors, minor coastal flooding is expected. High surf
+of 4 to 7 feet is also expected with strong rip currents. Sunday
+carries the widest range of coastal flooding outcomes due to
+chances of rain, wind, low pressure tidal enhancements, and swells
+from multiple directions. Coastal flooding impacts on Sunday
+could be similar to other days, or greatly enhanced. High tides of
+7.3 to 7.6 feet will be common each morning for LA County. This
+warning may be extended past Sunday, or converted to a Coastal
+Flood Advisory through Tuesday.
+
+For beaches of Ventura County northward, minor to nuisance
+coastal flooding will be possible as well as periods of elevated
+to high surf and rip currents. Please see CFWLOX for additional
+details.
+
+A very complex series of swells from the south, west, and
+northwest will impact our coastlines into at least early next
+week. Energy from Tropical Storm Rachel, southern hemisphere
+swells, northwest swells, and local wind swells will add up with
+each other to produce the aforementioned coastal impacts.Please
+continue to monitor the forecast.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Coastal Flood Warning in effect until 3 PM PDT Sunday for
+      zones 87-362-366. (See LAXCFWLOX).
+     Beach Hazards Statement in effect from Saturday morning
+      through late Saturday night for zones 340-346. (See LAXCFWLOX).
+     High Surf Advisory in effect from 6 AM Sunday to 10 PM PDT
+      Monday for zones 340-346. (See LAXCFWLOX).
+     Beach Hazards Statement in effect from Saturday morning
+      through Tuesday afternoon for zones 349-350. (See LAXCFWLOX).
+     Coastal Flood Advisory in effect until 2 PM PDT Tuesday for
+      zone 354. (See LAXCFWLOX).
+     High Surf Advisory in effect from 6 AM to 10 PM PDT Sunday
+      for zones 354-362-366. (See LAXCFWLOX).
+PZ...Small Craft Advisory in effect from 3 PM Saturday to 3 AM PDT
+      Sunday for zone 645. (See LAXMWWLOX).
+     Small Craft Advisory in effect from 6 PM Saturday to 9 PM PDT
+      Sunday for zones 650-655-676. (See LAXMWWLOX).
+     Small Craft Advisory in effect from 6 AM Saturday to 9 PM PDT
+      Monday for zones 670-673. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Lewis
+AVIATION...RS/CC
+MARINE...RAT/Lewis
+BEACHES...Lewis/RS
+SYNOPSIS...Lewis
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

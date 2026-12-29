@@ -1,0 +1,139 @@
+FXUS66 KLOX 230041
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+441 PM PST Sun Nov 22 2026
+
+.SYNOPSIS...22/437 PM.
+
+There will be a chance of light rain through tonight as a weak
+cold front moves over the area. Warm and dry conditions are
+expected Monday into Tuesday. Light rain is possible again
+Tuesday night into Wednesday, mainly north of Point Conception.
+Thanksgiving will be dry and warmer.
+
+&&
+
+.SHORT TERM (TDY-WED)...22/123 PM.
+
+Overall, latest model guidance indicates no major changes to
+previous forecast thinking for the short term period.
+
+Through tonight, a weak cold front will sweep across the area.
+Currently, the front is impacting San Luis Obispo and Santa
+Barbara counties with some light shower activity. As the front
+moves south and east, Ventura and Los Angeles counties will have
+the threat of showers late this evening and overnight. Rainfall
+totals, if any, will be rather light with amounts around 0.25
+inches or less expected (with the highest totals likely across
+Santa Barbara county). No significant hydrologic issues are
+expected.
+
+For Monday and Tuesday, an upper level ridge will pop up over the
+area, peaking in strength on Monday. At the same time, weak
+offshore pressure gradients will develop, peaking in strength on
+Tuesday morning. So, warm and dry conditions can be expected
+across the area. High temperatures will peak on Tuesday with
+widespread upper 60s to mid 70s across the coasts and coastal
+valleys. As for winds, there will be some northeasterly winds due
+to the offshore pressure gradients. However with minimal upper
+level support, the offshore winds will remain weak and well below
+advisory levels.
+
+For Tuesday night and Wednesday, another weak system will impact
+the area. Based on latest guidance, this particular system will
+only bring a grazing shot of rain to San Luis Obispo and Santa
+Barbara counties Tuesday night and Wednesday morning with rain
+totals of 0.25 inches or less. For Ventura and Los Angeles
+counties, the chances for any measurable rain are less than 15%
+Tuesday night and Wednesday. As for temperatures, there will
+actually be a bit of warming for most areas on Wednesday as an
+upper level ridges noses in behind the weak front.
+
+.LONG TERM (THU-SUN)...22/123 PM.
+
+For the extended period, no major changes to previous forecast
+thinking.
+
+For Thanksgiving Day and Black Friday, the combination of a strong
+upper level ridge (588-590 DM heights) and weak offshore surface
+pressure gradients will bring warm and dry conditions to the area.
+High temperatures will peak on Friday with coastal and coastal
+valley areas topping out in the 70s to lower 80s while interior
+sections climb into the mid 60s to lower 70s. Essentially, most
+areas will be about 4-8 degrees above seasonal normals. As for
+winds, there will be some northeasterly winds across the area.
+However with limited upper level support, the northeast winds are
+expected to remain weak and the chances for advisory-level winds
+is very low.
+
+For Saturday and Sunday, another weak system will move across the
+area. Models differ in the timing of this system, but agree on the
+fact it will not be very impressive. Current rainfall estimates
+for this system are generally for under 0.25 inches for the area.
+However northwest San Luis Obispo county (Rocky Butte area) could
+get up to 0.75 inches of rain. With the passing systems,
+temperatures will tumble back down into the 60s to around 70.
+
+&&
+
+.AVIATION...23/0041Z.
+
+At 0023Z at KLAX, there was no marine layer and no inversion.
+
+Moderate confidence in the 00Z TAFs through 15Z Monday. There is
+a 20-40 percent chance of -shra for the coastal and valley TAF
+sites, but the timing of rain may differ by +/- 2 hours from TAF
+times.
+KLAX...Moderate to high confidence in the 00Z TAF. High
+confidence in VFR conds but moderate confidence in the timing of
+any -SHRA. Light northeast winds are possible from 12Z to 16Z. Any
+east wind component is expected to be 7 kt or less thru the fcst
+period.
+
+KBUR...Moderate to high confidence in the 00Z TAF. High
+confidence in VFR conds but moderate confidence in the timing of
+any -SHRA.
+
+&&
+
+.MARINE...22/1246 PM.
+
+High confidence that winds and seas will remain below small craft
+advisory (SCA) levels through Tuesday.
+
+Two storms are expected to affect the area. The first will be
+later today and tonight, and another on Wednesday. These systems
+will bring the best chance of rain to the seas north of Pt
+Conception. Post- frontal low-end SCA level NW-W winds will still
+be possible Wednesday/night south of Point Conception. A
+significant westerly swell (around 14-16 feet) is expected mid-
+week, with large, SCA level seas for the outer waters.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Coastal Flood Advisory in effect from 3 AM Monday to 3 PM PST
+      Thursday for zones 87-349-350. (See LAXCFWLOX).
+     High Surf Advisory in effect until 3 PM PST Thursday for
+      zones 340-346. (See LAXCFWLOX).
+     Coastal Flood Advisory in effect from 3 AM Monday to 3 AM PST
+      Wednesday for zones 340-346-354-362-366. (See LAXCFWLOX).
+     Coastal Flood Watch in effect from late Tuesday night through
+      Thursday afternoon for zones 340-346-354-362-366. (See LAXCFWLOX).
+PZ...NONE.
+
+&&
+
+$$
+
+PUBLIC...Thompson
+AVIATION...Ciliberti
+MARINE...Ciliberti/RM
+SYNOPSIS...Ciliberti
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

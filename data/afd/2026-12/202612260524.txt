@@ -1,0 +1,228 @@
+FXUS66 KLOX 260524
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+924 PM PST Fri Dec 25 2026
+
+UPDATED AVIATION SECTION
+
+.SYNOPSIS...25/626 PM.
+
+Temperatures will gradually warm through the weekend. Hazardous
+beach conditions and areas of coastal flooding are expected as
+well. Scattered showers are expected along the Central Coast
+through the weekend. Shower activity will spread south Monday
+through Tuesday. A much stronger storm is expected later next week
+through New Years Day, possibly with periods of heavy rain and
+significant flooding issues.
+
+&&
+
+.SHORT TERM (FRI-MON)...25/804 PM.
+
+***UPDATE***
+
+Merry Christmas from LOX! Another weak cold front will approach
+the Central Coast tomorrow. Have adjusted QPF and POPs slightly
+across SLO/SB counties - taking a similar approach as yesterday
+with a RRFS/HRRR blend which worked out fairly well. With this,
+still expecting a minor inconvenience at most similar to what
+happened Today. Otherwise, the forecast remains on track!
+
+***From Previous Discussion***
+
+Scattered showers continue today across portions of San Luis
+Obispo and Santa Barbara counties, mainly north of Point
+Conception. For the remainder of the afternoon/evening, the
+light shower activity is expected to slowly sag southward
+into southern Santa Barbara county, but Ventura and LA counties
+will remain mostly dry and mild. Automated gauges have mostly
+shown less than 0.50 inches of rain across San Luis Obispo County
+as of 1 pm, but there have been localized higher amounts across
+the north coast (such as Cambria near 0.70 inches) and the Santa
+Lucia mountains which have locally seen between 0.50 and 1.40
+inches of rain.
+
+Another weak impulse will bring additional chances of light
+showers to areas north of Point Conception later tonight into
+Sunday, with the greatest probability across northern San Luis
+Obispo county and the adjacent Santa Lucia range. Max temps will
+jump pretty nicely south of Pt Conception due to weak offshore
+flow and ample sunshine. Max temps across the Central Coast will
+be in the mid 60s while csts/vlys in LA/Ventura counties will
+rise into the upper 60s to mid 70s.
+
+Sunday will be the nicest day (and the warmest) of the next 7. A
+small ridge will move over the state and hgts will will rise to
+577 dam. There will be 4 to 5 mb of offshore flow which will bring
+gusty Santa Ana winds to wind prone areas in the morning. It will
+be a dry, sunny, a little breezy and warm day. Max temps will
+reach the upper 60s across the Central Coast. South of Pt
+Conception max temps will be in the lower to mid 70s (4 to 8
+degrees above normal).
+
+.LONG TERM (TUE-FRI)...25/242 PM.
+
+Monday will be a transition day between the sunny and warm Sunday
+and the xtnd period of storminess starting Tuesday. The ridge will
+be pushed to the east as a sharp long wave trof approaches the
+west coast. Skies will turn mostly cloudy during the day as the
+storm approaches. A chance of light rain will spread over the
+Central Coast in the afternoon. Rainfall amounts, if any, will be
+insignificant. Max temps will fall across the csts/vlys by 3 to 6
+degrees, but will still end up a little above normal.
+
+The storm door opens Monday night. An impulse will move through
+the area and will bring rain to the Central Coast (>90% chc) with
+rain likely (60-70% chc) developing south of Pt Conception. The
+rain will turn to scattered showers by mid morning and then
+persist through the day. Rainfall totals for the Monday evening to
+Tuesday afternoon period will be a quarter to half inch across the
+Central Coast and a tenth or two south of Pt Conception. Dramatic
+cooling will bring high temps down to the lower to mid 60s across
+the csts/vlys.
+
+The main event will start Wednesday and persist through Friday
+night and possibly into Saturday. A cold upper low will move
+just to the west of Washington state and then sit and spin through
+Friday before pushing to the east on Saturday. This system has
+more of an atmospheric river component, with a long duration of
+moist southwest flow, interacting with fairly strong jet energy
+at times during the event. There is a broad area of precipitable
+water values in the 1.0 to 1.3 inch range. While the atmospheric
+river IVT values are expected to be higher to our north, the most
+likely scenario for our region would be values peaking in the
+500-750 kg/m/s range.
+
+The current rainfall forecast for the 30th to the 2nd calls for
+3-6 inches at lower elevations and 6-12 inches in the mountains.
+While it is still early and timing could change, the Pasadena
+area will likely see some rain at times on New Years Eve through
+New Years Day, potentially impacting events.
+
+This is a developing serious situation and residents need to
+follow the forecast closely as we refine it every day. This
+preliminary forecast could well change over the next 4 days.
+
+Due to the likely orographic enhancement of rainfall with this
+upcoming system, the mountains, foothills, and canyons will have
+the highest potential for significant impacts that could include
+widespread flooding, rockslides, and mudslides. For low elevation
+areas, there will be the potential for some urban roadway and
+small stream flooding. Another potential impact with this system
+will be gusty southeast to southwest winds sometime between
+Wednesday and Thursday night, potentially reaching damaging
+warning levels across higher terrain.
+
+This is a warmer system with a subtropical connection and snow
+levels will be at or above 8000 ft so snow will not be a concern.
+
+Max temps will be in the 60s every day.
+
+&&
+
+.AVIATION...26/0521Z.
+
+At 06Z at KLAX, there was no marine layer nor an inversion.
+
+High confidence in VFR TAFs for all sites except for KPRB, KSBP,
+& KSMX through forecast period.
+
+For KPRB/KSBP/KSMX, periods of MVFR expected with occasional
+IFR conditions possible. Chc for -SHRA after 26/15Z. No sig
+wind issues expected.
+
+KLAX...High confidence in VFR TAF. Any east wind component is
+expected to be 6 kt or less.
+
+KBUR...High confidence in VFR TAF. No wind issues expected.
+
+&&
+
+.MARINE...25/705 PM.
+
+For the Outer Waters, high confidence in current forecast. Winds
+and seas will continue to build to Small Craft advisory (SCA)
+levels and persist through at least Wed night with periods of
+brief lulls below advisory levels. There is a 40-50% chance of
+Gale Force S to SW winds for the central and northern outer
+waters Tue night thru Wed night as well as a strong storm system
+moves into the area.
+
+For the Inner Waters north of Point Sal, high confidence in
+current forecast. There will be periods of SCA level winds and/or
+seas through at least Wed night. There is also a 40-50% chance of
+Gale Force S to SW winds Tue night thru Wed night.
+
+For the Inner Water south of Point Conception, moderate to high
+confidence in current forecast. Winds and seas will be below SCA
+levels thru Tue, except for a 30% chance of SCA northeast wind
+gusts for the eastern waters from south of Ventura to Santa Monica
+during the night into morning hours Sat night into Mon morning.
+For Tue night thru Wed night, S to SW winds are expected to
+increase to at least SCA levels, with a 40% to 50% chance of Gale
+Force winds Wed and Wed night as the strong storm approaches.
+
+&&
+
+.BEACHES...25/702 PM.
+
+High astronomical morning tides are expected to be between 6.9 to
+7.4 feet Saturday and 6.3 to 6.7 feet Sunday. Coastal Flood
+Advisories are in effect for all coastal areas through Saturday
+focusing on the exceptionally high tides each morning during the
+period. Coastal Flood Advisories were extended to the Sunday
+morning high tide for the Central Coast and Ventura County Coast
+due to the combination of astronomical high tide and high surf
+which could result in minor coastal flooding. Please see the
+latest Coastal Hazard Message (LAXCFWLOX) for further details.
+
+A large west swell will affect the Central Coast for the next
+several days, and a High Surf Advisory is in effect for this area
+through Monday afternoon for breaking waves of 12 to 16 feet.
+This Advisory will likely be needed to be extended into Tuesday
+and beyond, with a chance of a High Surf warning as surf up to 20
+feet will be possible at that time. The swell energy has reached
+areas south of Point Conception this afternoon, and a High Surf
+Advisory is now in effect for the Ventura County coast for surf up
+to 6 to 10 feet on west-facing beaches. A Beach Hazards Statement
+is in effect for the Los Angeles County Coast as well this
+afternoon to late Saturday night for elevated surf of 4 to 6
+feet, but transitioning to a High Surf Advisory for late saturday
+night thru Monday afternoon as surf builds up to 7 feet.
+
+Elevated to high surf will likely continue through much of next
+week with the potential for High Surf Warnings for some beaches by
+Tuesday or Wednesday.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Coastal Flood Advisory in effect until noon PST Saturday for
+      zones 87-349-350-362-366. (See LAXCFWLOX).
+     Coastal Flood Advisory in effect until 1 PM PST Sunday for
+      zones 340-346-354. (See LAXCFWLOX).
+     High Surf Advisory in effect until 4 PM PST Monday for zones
+      340-346-354. (See LAXCFWLOX).
+     Beach Hazards Statement in effect through late Saturday night
+      for zones 362-366. (See LAXCFWLOX).
+     High Surf Advisory in effect from 4 AM Sunday to 4 PM PST
+      Monday for zones 362-366. (See LAXCFWLOX).
+PZ...Small Craft Advisory in effect until 3 AM PST Monday for
+      zones 645-670-673-676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Gomberg/Black/Rorke
+AVIATION...Black
+MARINE...Sirard/KL
+BEACHES...Sirard
+SYNOPSIS...MW/DG/DB
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

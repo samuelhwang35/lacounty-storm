@@ -1,0 +1,153 @@
+FXUS66 KLOX 031113
+AFDLOX
+
+Area Forecast Discussion
+National Weather Service Los Angeles/Oxnard CA
+313 AM PST Thu Dec 3 2026
+
+.SYNOPSIS...03/312 AM.
+
+A weak system will bring a chance of light showers to the area
+today. Gusty northerly winds are likely Friday especially in the
+mountains. Followed by mostly clear skies and temperatures mostly
+in the 60s Saturday through Monday.
+
+&&
+
+.SHORT TERM (TDY-SAT)...03/312 AM.
+
+A weak cold front will move through the region today. Clouds will
+increase early this morning and the day will be mostly cloudy.
+The system does not have much moisture to work with and will
+likely only produce rain totals less than 0.10" with localized
+totals up to 0.25" across NW SLO county and the north slopes. The
+downslope area from the city of SBA to southern VTA county may see
+no rain at all. Many areas will see little to no measurable
+precipitation. Cloudy skies and lowering hgts will lead to 3 to 6
+degrees of cooling.
+
+Temperatures will drop to near or below freezing tonight in
+Lockwood valley and adjacent mtns. Lingering moisture will overlap
+with lowering snow levels in northerly post-frontal flow. Snow
+levels will be near 5000 ft with some some accumulations likely
+above that value. Accumulating snow is unlikely on the Grapevine,
+but would not be surprised to see a few flurries in the air.
+
+In the wake of the cold front strong NNW flow aloft will develop
+as well as moderate offshore flow from the north to south. This
+will produce gusty northerly winds from the late evening Friday to
+Saturday morning. Advisory level gusts are likely for the mtns and
+possible in the vlys and SBA south coast below passes and canyons.
+
+Skies will be mostly clear both Fri and Sat. 2 to 4 degrees of
+cooling on Friday due to all the cold air advection behind the
+front will bring max temps down into the 60s. Ridging and offshore
+flow will allow max temps to rebound 1 to 3 degrees on Saturday.
+
+.LONG TERM (SUN-WED)...03/312 AM.
+
+Weak ridging will keep the area dry on Sunday. It will not have
+much effect on temperatures, which will remain below normal.
+
+A series of fast moving mostly inside sliding trof will move
+through the state Monday and Tuesday. Mdls have trended dryer and
+dryer with these systems to the point where there is less than a
+15 percent chc of precipitation with them with the exception of
+the north slopes which may see some light rain or even snow. This
+pattern will generate periods of gusty north winds likely reaching
+advisory levels at times. Max temps will continue in the 60s for
+the csts and vlys.
+
+A decent sized ridge moves into the area on Wednesday. Hgts are
+fcst to reach 578 dam. This along with offshore flow will bring 3
+to 4 degrees of warming. Look for slightly above normal temps with
+highs near 70.
+
+&&
+
+.AVIATION...03/1112Z.
+
+At 0832Z at KLAX, there was no marine layer nor an inversion.
+
+Good confidence in VFR conditions across the region through this
+evening, with a good chance for MVFR cigs at coastal sites
+overnight and KPRB. Some gusty NW winds will be common across
+coastal sites, primarily Ventura County and northward.
+
+Light rain is possible late morning through early evening.
+
+KLAX...Moderate confidence in TAF. There is a 30 percent chc of
+BKN025 conds through 18Z and a 30 percent chc of SCT conds after
+18Z. An 8 to 10 kt east wind component is possible through 16Z.
+
+KBUR...Fair confidence in TAF thru 16Z then good confidence.
+There is a 20 percent chc of BKN025 conds thru 16Z.
+
+&&
+
+.MARINE...03/312 AM.
+
+After a brief break today in small craft advisory (SCA)
+conditions, winds and seas will once again increase to SCA levels
+late this afternoon or evening and last through at least Friday.
+There is a 30% chance of Gale Force Winds around Point Conception
+and south to San Nicolas Island tonight. Winds will likely be
+below SCA levels much of Saturday and Sunday, but seas will likely
+linger near SCA levels over the weekend before rapidly increasing
+early Monday.
+
+For the Inner Waters north of Point Sal, moderate confidence that
+winds and seas will remain just under SCA levels. Winds will
+likely decrease to below SCA levels much of Saturday and Sunday,
+but seas will likely linger near SCA levels over the weekend
+before rapidly increasing early Monday.
+
+For the Inner Waters south of Point Conception, moderate
+confidence that winds and seas will remain just under SCA levels
+through the afternoon. Then moderate confidence in SCA winds and
+steep, choppy seas this evening through Friday night. Then good
+confidence in winds and seas below SCA levels Saturday through
+Monday night.
+
+&&
+
+.BEACHES...02/1113 PM.
+
+Wave heights are trending down tonight into Thursday, so things
+look on track to end the high surf advisory and beach hazards
+statement for the area. However, if the swell is slower to fall
+along the Central Coast, may need to extend the high surf advisory
+through Thursday afternoon.
+
+Additional high surf advisories are likely as soon as late
+Thursday night, with periods of elevated to high surf continuing
+into next week. Highest confidence exists for the Central Coast
+and Ventura County. Tides will also increase to around 7.0 to 7.6
+feet MLLW as Friday through next week. Additional coastal
+flooding issues may be of concern if peak tides and surf overlap.
+However, these tides are lower than those previously experienced,
+so coastal flooding concerns aren't quite as high as the
+Thanksgiving Week event at this point. Areas that have
+experienced significant coastal flooding and beach erosion may be
+more vulnerable to coastal flooding.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...NONE.
+PZ...NONE.
+
+&&
+
+$$
+
+PUBLIC...Rorke
+AVIATION...Rorke
+MARINE...Phillips/Lewis
+BEACHES...Phillips/Lewis
+SYNOPSIS...Black
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

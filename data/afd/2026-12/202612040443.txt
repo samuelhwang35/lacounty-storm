@@ -1,0 +1,191 @@
+FXUS66 KLOX 040443
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+843 PM PST Thu Dec 3 2026
+
+.SYNOPSIS...03/631 PM.
+
+Spotty showers will linger into the evening. Gusty northerly
+winds are expected Friday especially in the mountains. Followed
+by mostly clear skies and temperatures mostly in the 60s Saturday
+through Monday.
+
+&&
+
+.SHORT TERM (THU-SUN)...03/727 PM.
+
+***UPDATE***
+
+Rain totals from this system have generally been under 0.10"
+with localized pockets up to 0.25" across NW SLO county.
+Lingering showers in Post-frontal W-NW flow are expected to
+continue though this evening. Additional amounts are generally
+expected to be 0.00-0.05". However, localized spots across LA
+basin, San Gabriel mtns, and along the shoreline of the Central
+Coast could see a bit more.
+
+Not expecting any issues at the grapevine in terms of snow
+accumulations tonight due to inadequate overlapping of freezing
+temperatures and moisture. Wintry mix or flurries are possible at
+the Tejon Pass from 1 AM to 6 AM Friday, with only a 10% chc of a
+dusting. Surrounding communities above 5,000 ft could see light
+accumulations up to 1".
+
+Mid to upper level support along with a rapid trend offshore in
+the SBA-SMX/SBA-BFL has resulted in the issusance of wind advisory
+across the Santa Ynez range until 5 AM Friday. The overnight shift
+will continue to montior SFC obs and trends in short-range models
+to see if an extension will be needed into the morning hours.
+Otherwise, the forecast remains on track.
+
+***From Previous Discussion***
+
+As mentioned in earlier discussions, the north facing slopes
+along the Kern/Ventura County line will have the best chance for
+as much as a half inch of rain due to the favorable upslope flow
+that the mountains create. Snow levels will start out around 8000
+feet but will lower to 6000 feet later this evening and as low as
+5000 feet after midnight, though by then precip will be tapering
+off. Can't still rule out a a few flurries down to around 4000
+feet but little or no accumulation is expected at that level.
+
+Gusty north winds are expected to develop tonight and peak
+after midnight across the mountains and some winds filtering into
+the LA/Ventura Valleys. A wind advisory is in effect for the
+mountain portion through early Saturday morning.
+
+Dry but cool weather expected by Friday morning. Cold overnight
+lows are expected in many areas this weekend, much colder than
+most areas have felt so far this fall. A Freeze watch has been
+posted for the Antelope Valley Saturday morning with lows in the
+low to mid 20s, and likely similar cold temps Sunday morning as
+well. Across coast and valleys overnight lows will drop low to
+mid 40s and likely some 30s in the usual cold spots line Ojai,
+the western San Fernando Valley, and much of the Central Coast.
+
+.LONG TERM (MON-THU)...03/152 PM.
+
+Another very weak weather system will move south through the area
+Sunday night into Monday morning. Rain amounts likely even less
+than tonight's system.
+
+After Monday, high pressure will build over the eastern Pacific
+shifting storms well to the north and starting a warming trend
+locally that will bring high temps back to near normal. However,
+overnight lows will remain mostly in the 30s and 40s.
+
+&&
+
+.AVIATION...03/1722Z.
+
+At 1700Z at KLAX, there was no marine layer nor an inversion.
+
+For 18Z TAF package, moderate confidence in current forecasts.
+Weak cold front will sweep across the area this afternoon and
+evening, bringing the threat of light showers to most sites. The
+best chances will be north of Point Conception with any showers
+associated with MVFR CIGs. South of Point Conception, there is a
+30-40% chance of MVFR CIGS this evening and overnight.
+
+KLAX...Moderate confidence in 18Z TAF. There is a 30-40% chance of
+MVFR CIGs 01Z-08Z. No significant easterly wind component is
+expected, but gusty northwest winds are likely in the 06Z-16Z time
+frame.
+
+KBUR...Moderate confidence in 18Z TAF. There is a 30-40% chance of
+MVFR CIGs 01Z-08Z. Gusty northerly winds are likely after 14Z.
+
+&&
+
+.MARINE...03/821 PM.
+
+For the Outer Waters, high confidence in current forecast. Through
+Tuesday, high confidence in a combination of Small Craft Advisory
+(SCA) level seas and winds at SCA level or stronger.
+Moderate to high confidence in GALE FORCE winds through Friday
+evening across all of the outer waters.
+
+For the Inner Waters north of Point Sal, moderate to high
+confidence in current forecast. Through Saturday afternoon, high
+confidence in combination of SCA level winds and seas. For Sunday,
+high confidence in winds and seas remaining below SCA levels. For
+Monday and Tuesday, high confidence in winds remaining below SCA
+levels, but with a 30-40% chance of SCA level seas developing.
+
+For the Inner Waters south of Point Conception, moderate to high
+confidence in current forecast. Today through Saturday morning,
+high confidence in SCA level winds. For Sunday through Tuesday,
+high confidence in winds and seas remaining below SCA for most
+areas. The only exception will be the nearshore waters from Point
+Mugu to Santa Monica with a 50% chance of SCA level N-NE winds
+Tuesday morning.
+
+&&
+
+.BEACHES...03/809 PM.
+
+A large, long-period, westerly swell will continue to move through
+the coastal waters through this coming weekend, bringing elevated
+to high surf and coastal flooding concerns to the area.
+
+For the Central Coast, high surf conditions (8-12 feet with local
+sets to 14 feet) will develop tonight and continue through
+Saturday. Morning high tides are expected to top out in the 7.0 to
+7.3 range. So, there is a risk of moderate coastal flooding. So, a
+HIGH SURF ADVISORY and a COASTAL FLOOD ADVISORY are in effect
+from 1000 PM this evening through 300 PM Saturday.
+
+For Ventura county beaches, high surf conditions (4 to 7 feet
+with local sets to 9 feet) are expected tonight through Saturday.
+At the time of morning high tide, there may some localized, minor
+coastal flooding. A HIGH SURF ADVISORY is in effect from 1000 PM
+this evening through 300 PM Saturday.
+
+For the beaches of southern Santa Barbara County and the LA County
+beaches, elevated surf conditions and dangerous rip currents are
+expected. So for these areas, a BEACH HAZARDS STATEMENT is in
+effect from 1000 PM this evening through 300 PM Saturday.
+
+There is a decent chance that some of these advisories may need to
+be extended into Sunday or even Monday.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Beach Hazards Statement in effect through Saturday afternoon
+      for zones 87-349-350-362-366. (See LAXCFWLOX).
+     Coastal Flood Advisory in effect until 3 PM PST Saturday for
+      zones 340-346. (See LAXCFWLOX).
+     High Surf Advisory in effect until 3 PM PST Saturday for
+      zones 340-346-354. (See LAXCFWLOX).
+     Wind Advisory in effect until 5 AM PST Friday for zones
+      351-352. (See LAXNPWLOX).
+     Wind Advisory in effect until 3 AM PST Saturday for zones
+      353-370-375>379-381. (See LAXNPWLOX).
+     Freeze Watch in effect from Friday evening through Saturday
+      morning for zone 383. (See LAXNPWLOX).
+PZ...Small Craft Advisory in effect until 3 PM PST Saturday for
+      zone 645. (See LAXMWWLOX).
+     Small Craft Advisory in effect until 9 AM PST Saturday for
+      zones 650-655. (See LAXMWWLOX).
+     Small Craft Advisory in effect until 9 PM PST this evening
+      for zones 670-673-676. (See LAXMWWLOX).
+     Gale Warning in effect until 9 PM PST Friday for zones
+      670-673-676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...MW/Black
+AVIATION...RAT
+MARINE...RAT/Ciliberti
+BEACHES...RAT/Ciliberti
+SYNOPSIS...Black
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

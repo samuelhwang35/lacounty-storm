@@ -1,0 +1,260 @@
+FXUS66 KLOX 160752
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+1152 PM PST Sun Nov 15 2026
+
+.SYNOPSIS...15/119 PM.
+
+An active weather pattern will continue with multiple periods of
+rain are expected this week. The risk of significant impacts and
+flooding exists with a midweek storm. Very large surf and high
+tides will support continued hazards at the coast.
+
+&&
+
+.SHORT TERM (SUN-WED)...15/805 PM.
+
+The latest satellite imagery showing clouds increasing across the
+region this evening in advance of the next weather system, with
+radar showing the leading edge of steady rainfall reaching the
+Monterey Bay area as of 830 pm. While a few light pre-frontal
+showers may develop later tonight for areas south of Point
+Conception, most of the rain with this next system will
+occur Monday into Monday night.
+
+While this system overall is pretty meager it does have a
+somewhat favorable overlap of cooling 500 mb temperatures with
+weak cyclonic flow coupled with the very warm water temperatures
+to support a slight chance of thunderstorms focused across
+southern and eastern LA County including coastal to coastal
+valley areas, and the adjacent coastal waters. High resolution
+model data showing surface based CAPE values of 200-300 J/kg in
+this region Monday afternoon into Monday evening. While
+this system will mostly bring beneficial rain to the region,
+with totals generally under 0.50 inches, there is a chance of
+some brief heavier downpours if the convection develops
+across southern/eastern LA counties. Some rain shadowning
+will likely result in lower totals across coastal/valley areas
+of Ventura and southern Santa Barbara counties.
+
+Snow levels will generally be above 7000 feet, but could drop to
+5000-6000 feet Monday night, supporting a 20-30 percent chance of
+snow showers with little to no accumulation focused across higher
+mountains near the I-5 and into eastern LA County. Gusty northwest
+to north winds are expected across interior mountains to
+southwest Santa Barbara County and possibly filtering into some
+valleys and mountains near the Ventura County/LA County border
+behind this system Monday night into Tuesday morning with a 20-30
+percent chance of reaching advisory levels.
+
+Near normal temperatures through Monday will fall into Tuesday and
+remain cool into Wednesday with frost/freeze concerns for interior
+and sheltered coastal valleys.
+
+We have moderate confidence in a widespread significant storm
+beginning as early as Wednesday, especially for the Central Coast.
+See long term discussion for details.
+
+.LONG TERM (THU-SUN)...15/828 PM.
+
+High confidence (70-80 percent chance) in at least moderate
+Wednesday through Thursday night storm. Still some uncertainty in
+terms of exact track and timing of this system.
+
+This could be the first storm of the season with truly widespread
+moderate to heavy rain and high elevation mountain snow. We have a
+slight risk (at least 15 percent chance, except around 5 percent
+far interior areas) of excessive rainfall leading to minor to
+moderate flooding and near recent burn scars the added threat of
+debris flows.
+
+Guidance has been fairly consistent with a weak to moderate
+atmospheric river on the leading edge of a fairly progressive cold
+front. If these trends hold, the greatest widespread threat of
+flooding may occur within a 4-8 hour window (starting as early as
+Wednesday afternoon for the Central Coast and Wednesday night
+southern areas). While river flooding is unlikely with this storm,
+rising water levels in normally dry riverbeds is likely if
+rainfall totals are near or greater than the current forecast.
+
+This system will have a good tap of subtropical moisture with
+precipitable waters peaking in the 1.0-1.2 inch range, along with
+fairly strong jet dynamics. In addition, there will likely be
+substantial low level south-southwest winds with this system,
+which will likely provide orographic enhancement of rain totals
+and rates across south and southwest facing slopes. Lastly, there
+is an increasing risk (15-20 percent chance) of connectively
+enhanced bands or thunderstorms along the front Wednesday
+afternoon into early Thursday, along with the continued risk
+of convection in the cold air behind the front. The high
+resolution RRFS model for instance is showing CAPE values ranging
+between 500-1000 J/kg along the cold front, along with favorable
+upper level divergence with the jet stream. If model trends
+continue with this instability along the front, thunderstorm
+threats may need to be increased, especially considering the very
+warm sea surface temperatures off the coast that would enhance
+instability.
+
+The most likely rainfall totals are 1-3 inches, except 2-5 inches
+for south and southwest facing mountain slopes to foothills
+including coastal ranges. While there is some uncertainty in
+rain rates this far in advance, early indications show the
+potential for peak rain rates in the 0.50 to 1.00 inch per hour
+range, with the higher rates favored if convection develops along
+the front. In addition, brief heavy downpours (sub-hourly in
+nature) could continue with convection behind the front on
+Thursday. As a result of these rain amounts and intensities,
+potential flood impacts could include urban roadway flooding,
+rockslides (especially canyon roadways), and possible debris flow
+concerns near recent burn scars. As we get closer in time, these
+potential impacts will likely become more clear.
+
+Snow levels look to be generally above 7500 feet for the initial
+several hours of heavier precipitation along and ahead of the cold
+front, likely lowering to 6000 to 7500 feet post front with
+scattered snow showers possibly continuing into Thursday evening.
+While heavy snow accumulations are possible above 8000 feet, we
+could see light accumulations as low as around 6500 feet.
+
+The storm is looking strong enough to support widespread peak wind
+gusts of 30 to 50 mph, with 40 to 60 mph gusts across mountains
+and interior foothills. If these trends hold wind hazards would
+likely be issued early this week. The strong winds and rain
+loosened soils may increase the risk for downed trees and power
+outages.
+
+Friday will likely be dry with rebounding temperatures and light
+offshore flow possible.
+
+Below normal confidence in forecast details into next weekend as
+at least light showers (focused across the Central Coast) may
+return with a weakening front around Sunday.
+
+&&
+
+.AVIATION...16/0751Z.
+
+At 0030Z at KLAX, there was no marine layer nor an inversion.
+There was a moist layer present around 5500 feet.
+
+Moderate confidence in the TAFs. Rain chances start around 08-12Z
+Monday with higher confidence in sites north of Point Conception.
+Rain should be fairly light and spotty, especially south of Point
+Conception.
+
+KLAX...Moderate to high confidence in TAF. There is a 10-20% chance
+of light and spotty rain starting around 12Z to Mon. Low
+confidence in rain chances into the afternoon. Any east wind
+component expected to remain below 8 kts.
+
+KBUR...High confidence in CAVU 12Z TAF. Moderate to low confidence
+in timing of rain showers. There is a 10-20% chance of light and
+spotty rain starting 12Z Mon, increasing to around 30% after 19z.
+No wind issues expected.
+
+&&
+
+.MARINE...15/840 PM.
+
+For the Outer Waters, moderate confidence in current forecast.
+Through Wednesday, high confidence in a combination of Small
+Craft Advisory (SCA) level winds and seas. Swell models continue
+to under- predict wave heights, especially for locations near and
+south of Point Conception, so forecast leans toward slightly
+higher wave heights for today, with another peak of 13-18 feet
+expected. Another peak is expected late Wednesday night through
+Thursday. There is a 40-60% chance of Gale force winds Monday
+night and Thursday, most likely south of Point Conception over
+PZZ673-676
+
+For the Inner Waters north of Point Sal, high confidence in the
+combination of SCA level winds and seas, although lower confidence
+in actual wave heights due to model discrepancies. Another peak in
+swell will build into the waters today (11-16 feet), followed by
+another peak Wednesday night through Thursday. SCA winds are
+likely Monday through Wednesday with a chance of Gales Wed night
+through Thursday night.
+
+For the Inner Waters south of Point Conception, moderate confidence
+in current forecast. Seas at the mid Santa Barbara channel buoy
+are currently 8-10 feet, so the SCA was continued through this
+afternoon. For tonight through Thursday, high confidence in SCA
+level winds developing with a 40-60% chance of SCA level seas
+during the swell peaks. Additionally, there is a 30-40% chance of
+Gale force winds at times, mainly during the evening hours,
+tonight through Friday.
+
+There is a continuing threat of dangerous breaking waves at
+Ventura and especially Morro Bay harbor entrances. Refer to the
+Marine Weather Statement which has been issued (MWSLOX) for more
+details.
+
+Periodic rain can be expected through the middle of this coming
+week with a small chance of isolated thunderstorms Wednesday
+through Thursday.
+
+&&
+
+.BEACHES...15/828 PM.
+
+A series of large, long period west-northwesterly swells will
+impact the coastline of southwest California through this week,
+creating large surf and dangerous conditions across the coasts.
+The largest surf will be focused along exposed west to northwest
+facing shores. The surf is now increasing as another swell moves
+into the waters, and will peak on Monday, but will be lower than
+the previous event. Another large swell is forecast for late
+Wednesday night through Thursday.
+
+Shallow tidal overflows may affect some low- lying beach walkways
+and parking lots, especially in the early afternoon hours near
+high tide. The highest risk of coastal flooding impacts will be
+along the Central Coast where a Coastal Flood Advisory is in
+effect Monday morning through late Monday night. Large surf will
+continue to create dangerous rip currents, along with strong long-
+shore currents, potential sneaker waves, and large shore pound.
+Impacts will be less for south- facing shores.
+
+The highest surf-related risks will be for the Central Coast as
+large surf between 10 to 15 feet with local sets to 20 feet on
+Monday. Another round of large surf, potentially to warning
+level, will be possible late Wednesday through Thursday.
+
+For west-facing beaches in LA/Ventura counties, high surf
+advisories are in effect with high surf expected to continue
+through at least Tuesday if not Thursday.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Beach Hazards Statement in effect through Tuesday afternoon
+      for zones 87-349-350. (See LAXCFWLOX).
+     High Surf Advisory in effect until 3 PM PST Tuesday for zones
+      340-346-354-362-366. (See LAXCFWLOX).
+     Coastal Flood Advisory in effect from 6 AM to 9 PM PST Monday
+      for zones 340-346. (See LAXCFWLOX).
+PZ...Small Craft Advisory in effect until 3 AM PST Wednesday for
+      zones 645-650-670. (See LAXMWWLOX).
+     Small Craft Advisory in effect from 2 PM Monday to 3 AM PST
+      Wednesday for zone 655. (See LAXMWWLOX).
+     Small Craft Advisory in effect until 4 PM PST Monday for
+      zones 673-676. (See LAXMWWLOX).
+     Gale Watch in effect from Monday afternoon through late
+      Monday night for zones 673-676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Gomberg/Munroe
+AVIATION...Phillips/Gomberg
+MARINE...Ciliberti/KL
+BEACHES...Ciliberti/KL
+SYNOPSIS...Munroe
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

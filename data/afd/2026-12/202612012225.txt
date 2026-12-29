@@ -1,0 +1,167 @@
+FXUS66 KLOX 012225
+AFDLOX
+
+Area Forecast Discussion
+National Weather Service Los Angeles/Oxnard CA
+225 PM PST Tue Dec 1 2026
+
+.SYNOPSIS...01/137 PM.
+
+A STRONG STORM will continue to bring moderate to heavy rain
+across Los Angeles County through the evening, along with gusty
+winds, and possible thunderstorms. Dangerous flooding, wind
+damage, including many downed trees will be likely. It will be dry
+for most of Wednesday and Thursday with additional weak storms
+likely on Friday and Sunday.
+
+&&
+
+.SHORT TERM (TDY-FRI)...01/223 PM.
+
+A strong storm continues to impact the area, though most of the
+heavier rain now has finally shifted to LA County after spending
+most of the time over Ventura County since last night. Rain
+amounts over 9 inches! were reported in the Thousand Oaks area and
+around 5 inches across the Oxnard Plain. Several streams and
+small rivers overshot their banks and those will still be a
+concern through this evening even though rain rates have dropped
+off.
+
+The main emphasis now and through the evening will be on LA
+County. Rain rates up to one inch per hour are expected through
+this evening. Still can't rule out a severe storm, including a
+small tornado until the storm is past later tonight.
+
+Dry weather expected Wednesday, then a very weak system may drop
+very light rain Thursday afternoon and evening.
+
+.LONG TERM (SAT-TUE)...01/224 PM.
+
+Another fast moving ridge will keep Saturday dry. It will remain
+on the cool side with highs only in the 60s across the csts/vlys.
+
+The fast moving flow continues on Sunday and another chc of rain
+will overspread the area. Rainfall amounts do not look
+significant, under a quarter inch. CLouds and rain will keep max
+temps in the 60s.
+
+Not the best mdl agreement on Monday but right now look for a cool
+and dry day.
+
+&&
+
+.AVIATION...01/1835Z.
+
+At 17Z at KLAX, there was no marine layer nor an inversion.
+
+Low confidence in all TAFs thru this evening then confidence
+improves overnight into Wed morning as the storm moves away and
+conds improve. Cigs and Vis will vary frequently as rain moves in
+and out of the area and also switch between light and heavy thru
+this afternoon into the evening then pcpn and vsby changes become
+more sporadic later in the evening and overnight. There is a 30
+to 40 percent chc of TSTMs through 02/01Z
+
+KLAX...Low confidence in TAF thru late tonight then moderate to
+hi confidence in the fcst aft 12Z as the storm moves away and
+conds improve to VFR. Cigs and Vis will vary frequently as rain
+moves in and out of the area and also switch between light and
+heavy mainly thru this evening. There is a 30 to 40 percent chc
+of TSTMs through 02/01Z. There is a 50% chance of a 10 to 12kt
+east wind component 20Z-06Z.
+
+KBUR...Low confidence in TAF thru later tonight then moderate
+confidence in the fcst aft about 09Z-12Z as conds improve. Cigs
+and Vis will vary frequently as rain moves in and out of the area
+and also switch between light and heavy mainly thru this evening.
+There is a 30 to 40 percent chc of TSTMs through 02/01Z.
+
+&&
+
+.MARINE...01/207 PM.
+
+A strong low pressure system will move through the central and
+southern coastal waters through tonight, bringing reduced
+visibilities, widespread gusty winds, rain, steep choppy seas, and
+possible thunderstorms and waterspouts. These conditions will
+make ocean travel dangerous, and boats are advised to remain in
+safe harbor or seek safe harbor until conditions improve.
+
+For the Outer Waters, moderate to high confidence in current
+forecast. High confidence in GALE FORCE winds and Small Craft
+Advisory (SCA) level seas (peaking 15-17 feet) through Wednesday.
+For Thursday, winds and seas are expected to drop below SCA
+levels. For Friday through Saturday, there is a 50-70% chance of a
+combination of SCA level winds and seas, then SCA level seas for
+Saturday night into Monday.
+
+For the Inner Waters north of Point Sal, moderate to high
+confidence in current forecast. Through Wednesday night, high
+confidence in a combination of SCA level winds and seas. For
+Thursday through Saturday, there is a 50-70% chance of a
+combination of SCA level winds and seas followed by conds dropping
+below SCA levels Saturday night through Monday night.
+
+For the Inner Waters south of Point Conception, high confidence
+in SCA level winds through Wednesday night. For Thursday, high
+confidence in winds and seas remaining below SCA levels. There is
+a 50-70% chance of SCA level winds Thursday nigh thru Friday
+night then high confidence in winds and seas below SCA levels on
+Saturday through Monday night.
+
+&&
+
+.BEACHES...01/210 PM.
+
+The combination of a large westerly swell moving into the coastal
+waters and large southerly wind-driven seas will bring high surf
+conditions to west-facing beaches through Wednesday evening. HIGH
+SURF ADVISORIES are in effect through 1000 PM Wednesday for the
+Central Coast as well as the Ventura and LA counties. For the
+Santa Barbara county South Coast, surf will be elevated and a
+BEACH HAZARDS STATEMENT is in effect for this area. There is a
+decent chance that the high surf conditions may continue through
+Friday, especially across the Central Coast and the Ventura county
+coast.
+
+Through Wednesday, high tides are expected to be in the 5.5 to
+6.4 foot range, then increasing to 6.5 to 7.4 feet Thursday into
+the weekend. These tides are lower than previously experienced, so
+coastal flooding concerns are reduced. However, areas that have
+experienced significant coastal flooding and beach erosion may be
+more vulnerable to coastal flooding.
+
+There is a 20-40% chance of thunderstorms through this evening for
+the Los Angeles County coastal areas. Any thunderstorms that form
+will have the potential to bring dangerous cloud-to-surface
+lightning, heavy downpours limiting visibility, locally damaging
+wind gusts, and small hail.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Flood Watch in effect until 10 PM PST this evening for zones
+      38-87-88-346>358-362-366>383-548>550. (See LAXFFALOX).
+     High Surf Advisory in effect until 10 PM PST Wednesday for
+      zones 87-340-346-354-362-366. (See LAXCFWLOX).
+     Beach Hazards Statement in effect through Wednesday evening
+      for zones 349-350. (See LAXCFWLOX).
+PZ...Small Craft Advisory in effect until 3 AM PST Thursday for
+      zones 645-650-655. (See LAXMWWLOX).
+     Gale Warning in effect until 3 PM PST Wednesday for zones
+      670-673-676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...MW/Rorke
+AVIATION...Sirard
+MARINE...Sirard
+BEACHES...Sirard
+SYNOPSIS...MW
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

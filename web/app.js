@@ -377,7 +377,7 @@ function styleStreams() {
 async function showStream(id, opts = {}) {
   const g = state.smap[id];
   if (!g || !state.stormId) return;
-  if (state.view !== "stream") state.streamBack = state.view === "site" && state.result ? "site" : "landing";
+  if (state.view !== "stream") state.streamBack = (state.view === "site" || (state.view === "forecast" && state.site)) && state.result ? "site" : "landing";
   state.view = "stream";
   state.streamId = id;
   styleStreams();
@@ -543,7 +543,7 @@ async function showLanding() {
   state.view = "landing";
   if (!state.storms.length) { $("results").innerHTML = note("info", "No storms in the archive yet."); return; }
   await loadStorm(state.storms[0].id);
-  renderLanding();
+  if (state.view === "landing") renderLanding();              // the forecast may have been opened meanwhile
 }
 function renderLanding() {
   const s = state.summary, st = state.storms[0];
@@ -844,6 +844,11 @@ async function poll(force = false) {
     renderStatus();
     if (state.view !== "stream") await refreshStreams();
     if (state.view === "landing") await showLanding();
+    else if (state.view === "forecast") {                     // keep the map and "This storm" current behind the forecast
+      const sid = state.storms.some((x) => x.id === state.stormId) ? state.stormId : state.storms[0] && state.storms[0].id;
+      if (sid) await loadStorm(sid);
+      if (fc.tab === "storm" && !fc.open) await renderForecast();
+    }
     else if (state.view === "stream") {
       await refreshStreams();
       const sid = state.storms.some((x) => x.id === state.stormId) ? state.stormId : state.storms[0] && state.storms[0].id;
@@ -1142,6 +1147,7 @@ function setSheet(s) {
   $("sheetHandle").setAttribute("aria-expanded", String(s === "full"));
   $("sheetBody").inert = s !== "full";
   document.body.classList.toggle("panel-open", s === "full");
+  if (state.view === "forecast") markForecastSeen();
   placeToggle();
   setTimeout(placeToggle, 340);   // again once the panel's width transition has finished
 }

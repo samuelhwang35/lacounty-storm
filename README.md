@@ -92,6 +92,14 @@ pytest -q
 
 There's also a full local FastAPI version (`python -m larain`, see `requirements.txt`) with a background collector and on-demand refresh. It's useful offline or for development.
 
+## Forecast discussion
+
+The **Forecast** button shows the latest NWS Los Angeles/Oxnard (LOX) Area Forecast Discussion in NWS's own words. **This storm** lists every version issued from 72 h before the selected storm starts until it ends.
+
+- The page reads the newest version directly from `api.weather.gov` on load and every 10 minutes. If that fails, it shows the last saved copy, marked as possibly out of date.
+- The collector saves each version in `data/afd/<YYYY-MM>/<UTC issue time>.txt`. It runs last and on its own, so an NWS outage never affects rain or stream data.
+- `python -m larain afd-backfill` fills in past storms from Iowa State University's archive.
+
 ## Limitations
 
 - Point gauge data. Rainfall at a site can differ from the nearest gauge, especially in the foothills and mountains.
@@ -107,6 +115,7 @@ There's also a full local FastAPI version (`python -m larain`, see `requirements
 - **Rain-gauge data:** LA County Department of Public Works real-time telemetry. Provided "as is" by DPW, subject to transmission errors. Not affiliated with or endorsed by LA County.
 - **Precipitation frequency:** NOAA Atlas 14 Volume 6 (public domain).
 - **Stream stage and flood stages:** NOAA National Weather Service, National Water Prediction Service (public domain); sensors operated by USACE, LA County DPW and USGS.
+- **Forecast discussions:** NOAA National Weather Service, Los Angeles/Oxnard (public domain); past versions from the Iowa Environmental Mesonet, Iowa State University.
 - **Stream flow:** LA County Department of Public Works real-time telemetry (provisional, provided "as is").
 - **Imagery:** USGS The National Map (public domain), over Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0; contains modified Copernicus Sentinel data) to fill ocean and gaps.
 - **Major channels:** LA County LSPC major channel network (`Major_Channel_Simple`, NAD83 California State Plane Zone V, US ft), reprojected to WGS84 and simplified to about 9 m, in `web/channels.geojson`.

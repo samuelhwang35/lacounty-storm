@@ -1,0 +1,212 @@
+FXUS66 KLOX 151230
+AFDLOX
+
+Area Forecast Discussion
+National Weather Service Los Angeles/Oxnard CA
+430 AM PST Sun Nov 15 2026
+
+.SYNOPSIS...15/428 AM.
+
+Multiple periods of light to moderate rain are expected this
+coming week. Dry conditions will prevail through Today, with the
+next round of wet conditions set for tonight into Monday night,
+followed by more rain chances Wednesday night into Thursday
+night. The risk of significant impacts and flooding exists with
+the second storm system, as moderate to heavy rain will be
+possible. Temperatures will remain at or below normal. Very large
+surf will bring coastal impacts well into the coming week.
+
+&&
+
+.SHORT TERM (TDY-TUE)...15/424 AM.
+
+Today will look very similar to yesterday temperature wise, with
+dry conditions and mostly clear skies. However, some stratus has
+developed over some of the valleys and interior mountains
+overnight, and if clouds linger this could limit warming in these
+locations. There is a small chance (5-10%) for could be a few
+small showers over the southern coastal waters this afternoon, but
+otherwise dry weather is expected for the day. Tonight into
+Monday, a front will sweep through the area bringing more rain
+chances. Current high resolution guidance is trending lower with
+rain coverage and amounts. If the HRRR and RRFS are on track,
+showers will generally be light, and spotty, with some areas
+likely remaining completely dry. There is also a slight chance of
+thunderstorms for southeastern L.A. County later Monday night as
+the tail end of the front moves through. Overall though, this
+front does not look too impressive. Current QPF forecasts are very
+meager with about a third of an inch or less expected across the
+area (with the best totals across northwest San Luis Obispo county
+and eastern San Gabriel Mtns). It is possible that much of
+southern Santa Barbara County and a good portion of Ventura County
+fail to see any rain at all. Snow levels look to drop to around
+5500 feet Monday evening/night, so a dusting of snow would not be
+out of the question above that level. Northwesterly winds are
+expected to increase across the I-5 Corridor, the Santa Ynez Range
+and the Santa Ynez Range Monday night with a 30-40% chance of
+advisory- level winds (especially through the I-5 Corridor),
+supported by a LAX-BFL offshore gradient around 4 mb.
+
+A drier NW flow will move into the region behind the front Monday
+night into Tuesday with clearing skies and cool temps. Highs on
+Tuesday should turn out to be about 5-10 deg below normal for
+most areas. This drier air will also allow overnight low
+temperatures to fall to around or below freezing Monday and
+Tuesday night, especially over the interior. Frost and/or freeze
+products may be needed.
+
+.LONG TERM (WED-SAT)...15/416 AM.
+
+For the extended period, models are in generally good agreement
+with yet another low pressure system from the northwest sweeping
+through southern California Wednesday evening to Thursday night.
+This system looks quite cold, with 500 mb temperatures as cold
+as -24 C, so along with the additional clouds and rain,
+thunderstorms are possible. Snow levels on the back side of the
+system could fall to as low as 5,500 - 6,000 feet, and mountain
+snow appears likely. The main front will move slowly through the
+forecast area Wed night thru Thu, then there will be lingering
+showers behind the main front Thu night.
+
+The main front will move slowly through the forecast area Wed
+night thru Thu, then there will be lingering showers behind the
+main front Thu night. Still seeing potential for significant
+widespread rainfall. Looking at QPF amounts, this particular
+frontal passage could be a bit more impressive with deterministic
+models indicating rainfall totals in the 1-3 inch range, with
+local amounts of 3-5 inches not out of the question along favored
+south-facing slopes. Ensemble forecasts also seem to be leaning
+towards a bit more impressive frontal system than previous ones.
+Given the potential for some decent southerly flow, orographic
+effects could easily generate such totals across the foothills. Of
+course, a lot could change between now and then, so expected
+totals could change noticeably. On Friday, there may be some
+lingering showers in the morning hours, but most of the day
+should still be dry. Weak upper level ridging will bring dry
+conditions to the area for Sat. Temps will remain well below
+normal for Fri with only a slight warm-up for Sat.
+
+High temperatures should range 5-10 degrees Wednesday, with
+further cooling Thursday, followed by a gradual warming trend
+Friday into Saturday. Overnight lows are becoming quite cold, and
+frost/freeze products may be needed for interior areas and
+possibly some valleys on the coldest nights.
+
+&&
+
+.AVIATION...15/0526Z.
+
+At 0433Z at KLAX, there was no marine layer nor an inversion.
+
+Overall, high confidence in the 06Z TAF Package. LIFR conditions
+are possible at KPRB between 10Z and 16Z, but there is a 40%
+chance that LIFR conds are periodic and a 20% chance the site
+remains VFR. Otherwise, CAVU conditions expected at all sites thru
+fcst pd.
+
+KLAX...High confidence in CAVU conds for the 06Z TAF. Any east
+wind component expected to remain below 8 kts.
+
+KBUR...High confidence in CAVU 06Z TAF. No wind issues expected.
+
+&&
+
+.MARINE...15/414 AM.
+
+For the Outer Waters, moderate confidence in current forecast.
+Through Wednesday, high confidence in a combination of Small
+Craft Advisory (SCA) level winds and seas. However, as the models
+are underdoing wave heights, especially for locations near and
+south of Point Conception, adjustments have been made to the
+forecast. Dangerously large seas are currently observed to be
+between 18 to 23 feet, and they will lower some through tonight,
+but a secondary peak of 13-19 feet is expected on Monday.
+Additionally, there is a 30-50% chance of Gale force winds on
+Monday and Tuesday, most likely south of Point Conception.
+
+For the Inner Waters north of Point Sal, high confidence in the
+combination of SCA level winds and seas. Although models continue
+to underdo the wave heights, the swell is expected to lower some
+through today, with a secondary peak arriving on Monday (11-16
+feet). SCA winds are likely Monday through Wednesday with a chance
+of Gales Wed night through Thursday night.
+
+For the Inner Waters south of Point Conception, moderate
+confidence in current forecast. Seas at the mid channel buoy are
+currently 11-12 feet, so forecast has been adjusted to indicate
+SCA level seas through late tonight. For Monday through Thursday,
+high confidence in SCA level winds developing with a 40-60%
+chance of SCA level seas. Additionally, there is a 30-40% chance
+of Gale force winds developing Tuesday night and Thursday night.
+
+There is a continuing threat of dangerous breaking waves at
+Ventura and especially Morro Bay harbor entrances. Refer to the
+Marine Weather Statement which has been issued (MWSLOX) for more
+details.
+
+Periodic rain can be expected through the middle of next week.
+
+&&
+
+.BEACHES...15/414 AM.
+
+A series of very large, long period west-northwesterly swells
+will impact the coastline of southwest California through at least
+Tuesday of this coming week, creating large surf and dangerous
+conditions at all coasts. The largest surf will be focused along
+exposed west to northwest facing shores. The surf will decrease
+some through today, then a potential secondary increase is likely
+on Monday. Shallow tidal overflows may affect some low- lying
+beach walkways and parking lots, especially in the morning hours
+near high tide. Large surf will continue to create dangerous rip
+currents, along with strong long- shore currents, potential
+sneaker waves, and large shore pound. Impacts will be less for
+south- facing shores.
+
+The highest surf-related risks will be for the Central Coast as
+large surf between 15 to 18 feet continues, gradually lowering to
+10 to 15 feet today. A High Surf Advisory is now in effect for the
+Central Coast and will likely persist through at least Tuesday or
+Wednesday. A secondary swell will arrive later tonight into
+Monday, likely bumping up surf heights again to 16-18 feet.
+
+For west-facing beaches in LA/Ventura counties, high surf
+advisories are in effect with high surf expected to continue
+through at least Tuesday. There may be a relative "lull" in the
+surf today before the second swell arrives, but surf and rip
+currents will still remain hazardous.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Beach Hazards Statement in effect through Tuesday afternoon
+      for zone 87. (See LAXCFWLOX).
+     High Surf Warning in effect until 4 PM PST this afternoon for
+      zones 340-346. (See LAXCFWLOX).
+     High Surf Advisory in effect from 4 PM this afternoon to 3 PM
+      PST Tuesday for zones 340-346. (See LAXCFWLOX).
+     High Surf Advisory in effect until 10 AM PST this morning for
+      zones 349-350. (See LAXCFWLOX).
+     Beach Hazards Statement in effect from 10 AM PST this morning
+      through Tuesday afternoon for zones 349-350. (See LAXCFWLOX).
+     High Surf Advisory in effect until 3 PM PST Tuesday for zones
+      354-362-366. (See LAXCFWLOX).
+PZ...Small Craft Advisory in effect until 3 AM PST Wednesday for
+      zones 645-670-673-676. (See LAXMWWLOX).
+     Small Craft Advisory in effect until 3 AM PST Monday for zone
+      650. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Phillips/Phillips/Sirard
+AVIATION...Ciliberti
+MARINE...RAT/Black/Ciliberti
+BEACHES...Ciliberti
+SYNOPSIS...Phillips/Ciliberti
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

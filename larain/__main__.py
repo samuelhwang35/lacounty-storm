@@ -26,6 +26,7 @@ def main():
     b.add_argument("--out", default="_site")
     b.add_argument("--web", default="web")
     sub.add_parser("seed", help="one-off: export the local SQLite archive into the repo archive")
+    sub.add_parser("afd-backfill", help="one-off: save NWS discussions for every archived storm (Iowa State archive)")
     a = ap.parse_args()
     for d in (config.CACHE, config.SNAPSHOTS):
         d.mkdir(parents=True, exist_ok=True)
@@ -39,6 +40,10 @@ def main():
     if a.cmd == "build":
         from . import static_build
         print(static_build.build(a.out, a.web))
+        return
+    if a.cmd == "afd-backfill":
+        from . import afd, static_build
+        print(afd.backfill(static_build.archive_storms()))
         return
     if a.cmd == "seed":
         from . import seed

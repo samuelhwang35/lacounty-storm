@@ -1,0 +1,193 @@
+FXUS66 KLOX 171330
+AFDLOX
+
+Area Forecast Discussion
+National Weather Service Los Angeles/Oxnard CA
+530 AM PST Tue Nov 17 2026
+
+.SYNOPSIS...17/522 AM.
+
+Cool, below normal temperatures will be ongoing through the week.
+A moderate to strong low pressure system will bring gusty winds,
+widespread rain, mountain snow, and a chance for thunderstorms
+Wednesday through Thursday. There is a risk of significant
+impacts, including a flooding and the potential for wind related
+issues. Very large surf and high tides will continue, with ongoing
+surf and flooding hazards at the coast.
+
+&&
+
+.SHORT TERM (TDY-THU)...17/529 AM.
+
+Northerly winds developed last night, and have been quite gusty
+over the Santa Ynez Range, the I-5 Corridor, and the Antelope
+Valley with winds in the 20 to 45 mph range. These winds should
+persist for the I-5 Corridor and Antelope Valley this morning,
+weakening into this evening. Low clouds and fog have developed
+over interior San Luis Obispo County last night, and these clouds
+will likely prevent lows from falling into the low 30s and
+prevent frost from developing. Frost is still possible spots over
+the interior that see calm conditions, but widespread frost is not
+expected for our interior valleys at this time.
+
+Shower activity persists over the waters off the Central Coast,
+supported by warmer than normal ocean temperatures. These showers
+over the waters should be ongoing through this morning, possibly
+lingering into the afternoon. Otherwise, mostly dry conditions are
+expected for today with high temperatures in the 50s and 60s,
+trending 8-15 degrees below normal away from the immediate coasts.
+These cool high temperatures will last through Thursday.
+Overnight lows are expected to fall to near or below freezing
+values through the mountains and the interior Tuesday night, and
+frost/freeze products may be needed.
+
+A far more impactful storm will arrive around Wednesday to
+Thursday, bringing heavy rain, gusty winds, mountain snow, and a
+chance of thunderstorms to the area. Rain will start over the
+northwest first, and move southeast overnight into Thursday. Rain
+rates still look to be quite high, especially in the mountains,
+possibly approaching an inch per hour. The heaviest periods of
+rain will be Wednesday evening to early Thursday morning for San
+Luis Obispo County, Thursday morning into Thursday afternoon for
+Santa Barbara and Ventura County, and Thursday afternoon to
+Thursday evening for Los Angeles County. There is also a 20%
+chance for thunderstorms, with the main threats being heavy rain
+and gusty winds, and a remote threat for weak tornadoes. Will
+likely need flood watches for this event. Rain totals expected to
+be 1-3" coast and valleys (highest in the foothills) and isolated
+amounts of 5 inches in south facing mountains.
+
+Snow levels look to be generally above 7500 feet for the initial
+several hours of heavier precipitation along and ahead of the cold
+front, likely lowering to 6000 to 7500 feet post front with
+scattered snow showers possibly continuing into Thursday evening.
+While heavy snow accumulations are possible above 8000 feet, we
+could see light accumulations as low as around 6500 feet.
+
+The storm is looking strong enough to support widespread peak wind
+gusts of 30 to 50 mph, with 40 to 60 mph gusts across mountains
+and interior foothills. High resolution guidance also indicates
+winds could be exceptionally strong at the coasts. If these
+trends hold wind hazards would likely later today. The strong
+winds and rain loosened soils may increase the risk for downed
+trees and power outages.
+
+.LONG TERM (FRI-MON)...17/528 AM.
+
+Friday will likely be dry with somewhat warmer temperatures and
+light offshore flow possible. Guidance appears to agree in the
+potential for a cold front to reach the area around Sunday,
+however it is unclear if this system will result in a widespread
+moderate rain event or isolated, low impact showers. Brief ridging
+should follow, so temperatures should warm after the front passes.
+
+&&
+
+.AVIATION...17/1248Z.
+
+At 06Z at KLAX, there was no marine layer nor an inversion.
+
+Moderate confidence in TAFs. Gusty northerly winds could create
+light to moderate LLWS at times over some of the coastal and
+valley airports. Low clouds and fog are possible for the valleys
+and the interior through 16Z.
+
+KLAX...Moderate confidence in the 12Z TAF. VFR conditions are
+expected. Moderate risk of significant north winds through 17Z
+Tuesday with light to moderate LLWS.
+
+KBUR...Moderate confidence in the 12Z TAF. Wind shifts may be off
+by 1-2 hours.
+
+&&
+
+.MARINE...17/456 AM.
+
+For the Outer Waters, moderate confidence in current forecast.
+SCA winds are expected across the outer waters today through
+Wednesday morning, with Gales likely to follow Wednesday afternoon
+through Wednesday night. After that time, SCA winds are expected
+through Friday with lighter winds over the weekend. Seas will
+diminish some Tuesday night into Wednesday, then build again
+Wednesday night into Thursday, finally lowering below 10 feet
+Friday night through Saturday night.
+
+For the Inner Waters north of Point Sal, high confidence in the
+combination of SCA level winds and large seas. Swell will subside
+some through tonight, followed by another peak Wednesday afternoon
+through Thursday. SCA winds are likely through Wednesday with a
+chance of Gales Wed afternoon and Wednesday night, and possibly
+again Thursday night. After that, both winds and seas will
+diminish into Friday with sub-SCA conditions possible through
+Saturday.
+
+For the Inner Waters south of Point Conception, moderate to high
+confidence in current forecast with SCA winds expected through
+Friday, with lighter winds and smaller seas Saturday.
+
+Periodic rain can be expected through the middle of this coming
+week with a small chance of isolated thunderstorms Wednesday
+through Thursday.
+
+&&
+
+.BEACHES...17/456 AM.
+
+A high surf advisory has been issued for the Santa Barbara South
+Coast, highlighting beaches with west exposure, due to a large
+swell of 10-11 feet at 15 seconds moving through the channel. The
+direction has been mostly WSW through the afternoon and evening,
+which is more favorable for surf along the South Coast. Peak wave
+heights are forecast to be 6 to 9 feet on the more exposed breaks.
+
+A series of large, long period west-northwesterly swells continues
+to impact the coastline of southwest California, creating large
+surf and dangerous conditions for most areas. The largest surf
+will be focused along exposed west to northwest facing shores. The
+surf will lower today through early Wednesday morning, then
+another larger swell is forecast for late Wednesday night through
+Thursday.
+
+Shallow tidal overflows may affect some low- lying beach walkways
+and parking lots, especially in the early afternoon hours near
+high tide. Large surf will continue to create dangerous rip
+currents, along with strong long- shore currents, potential
+sneaker waves, and large shore pound. Impacts will be less for
+south- facing shores.
+
+Another round of large surf, potentially to warning level, will
+be possible late Wednesday through Thursday.
+
+High surf advisories are also in effect for the Central Coast,
+Ventura and LA Coasts through at least Thursday.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...High Surf Advisory in effect until 3 AM PST Wednesday for
+      zone 87. (See LAXCFWLOX).
+     High Surf Advisory in effect until 4 AM PST Wednesday for
+      zones 340-346-354. (See LAXCFWLOX).
+     Dense Fog Advisory in effect until 9 AM PST this morning for
+      zones 343-344. (See LAXNPWLOX).
+     High Surf Advisory in effect until 9 PM PST this evening for
+      zones 349-350-362-366. (See LAXCFWLOX).
+     Wind Advisory in effect until 9 AM PST this morning for zones
+      349-351-352-378. (See LAXNPWLOX).
+PZ...Small Craft Advisory in effect until 3 AM PST Wednesday for
+      zones 645-650-655-670-673-676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Phillips/MW/KL
+AVIATION...Phillips/Ciliberti
+MARINE...Ciliberti
+BEACHES...Ciliberti
+SYNOPSIS...Phillips/Ciliberti
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

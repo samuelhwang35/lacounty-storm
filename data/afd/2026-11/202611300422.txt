@@ -1,0 +1,234 @@
+FXUS66 KLOX 300422
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+822 PM PST Sun Nov 29 2026
+
+.SYNOPSIS...29/819 PM.
+
+The first in a series of storms will move through the region
+tonight, and taper off Monday afternoon. A much stronger system
+with heavy rain will move through the area early Tuesday morning
+through late Tuesday night, bringing the potential for significant
+flooding and thunderstorms. After a lull on Thursday, additional
+storms are likely next weekend.
+
+&&
+
+.SHORT TERM (SUN-WED)...29/818 PM.
+
+***UPDATE***
+
+Forecast remains on track for the major storm that will impact the
+area Monday night through at least Tuesday night. Currently, the
+first and weaker system is bringing light rain San Luis Obispo
+and Santa Barbara Counties, with totals so far between a trace and
+0.33 inches along the Central Coast. Light rain will extend south
+through Ventura and Los Angeles Counties overnight into Monday.
+Totals from the first system by Monday afternoon will mostly be
+around 0.10 to 0.5 inches, with minimal impacts. Starting Monday
+night, the second and much stronger storm is expected to start
+impacting the region, bringing moderate to heavy rainfall and risk
+of flooding and thunderstorms (see below for details).
+
+***From Previous Discussion***
+
+***POWERFUL WINTER STORM WILL IMPACT SOUTHWESTERN CALIFORNIA
+ MONDAY NIGHT THROUGH WEDNESDAY MORNING***
+
+Overall, latest models in good synoptic agreement through the
+short term period. Unfortunately, this means some very impactful
+weather for Southwestern California.
+
+Through the short term period, two systems will impact the area.
+The first system will move across the area today through Monday
+morning. Light rain will spread south and east across the area
+through Monday morning with high likelihood of most areas
+receiving measurable rainfall. At this time, totals look to be
+around one third of an inch or less with the highest totals across
+northwest San Luis Obispo county.
+
+For the balance of Monday, there will be scattered light showers
+just about anywhere across the district. However by Monday night,
+the second, and much more significant, storm will begin to impact
+the area with moderate to heavy rainfall for all areas through
+Tuesday night and Wednesday morning. Latest models have come in
+more impressive with higher QPF amounts and more instability. Here
+are the latest details:
+
+RAINFALL TOTALS: From Santa Barbara county to LA county, coastal
+and valley areas can expect 2-4 inches with 4-8 inches across the
+foothills and mountains and about 1-2 inches across the deserts.
+For San Luis Obispo county, totals will be lower, ranging between
+0.50 and 2.00 inches.
+
+RAINFALL RATES: Hourly rainfall rates of 0.50-1.00 inches will be
+common for all areas with local hourly rates up to around 1.50
+inches with any thunderstorm activity and across coastal slopes.
+Sub-hourly rates could even be more intense on Tuesday.
+
+THUNDERSTORM POTENTIAL: Latest models indicate better instability
+parameters (CAPE, MUCAPE, LI's, etc) than previous runs. So on
+Tuesday and Tuesday evening, thunderstorm chances will range from
+15 to 40 percent with the highest chances south of Point
+Conception. Given the parameter ramp up, any thunderstorms that
+develop may range from strong to locally severe. So, strong
+thunderstorm winds, intense brief heavy rain and weak tornadoes
+and waterspouts will be possible.
+
+SNOWFALL: Later in the day on Tuesday and into Wednesday morning,
+snow levels will drop to the 7000-8000 foot range. So, there may
+be several inches of snow accumulation at or above the resort
+level.
+
+WIND: Strong southerly winds, gusting up to 60 MPH, will be
+possible on Tuesday across the mountains of Santa Barbara, Ventura
+and LA counties. A HIGH WIND WATCH is in effect for these areas
+from 600 AM to 1000 PM Tuesday.
+
+IMPACTS: LIFE THREATENING FLOODING will be possible across Santa
+Barbara, Ventura and LA counties. Roads and low-lying areas as
+well as creeks and small streams will be at risk. Across canyon
+roadways, there will be significant threat of rock and mudslides.
+Near recent burn scars, there is the potential for dangerous
+debris flows in and around the burn scars. A FLOOD WATCH is in
+effect for all of Santa Barbara, Ventura and LA counties from
+100 AM to 1000 PM Tuesday.
+
+With the potential for strong winds, both thunderstorm and non
+thunderstorm related, there could be issues with downed trees and
+powerlines.
+
+On Wednesday, there will be some lingering showers across far
+eastern LA county in the morning. Otherwise, things should be
+dry.
+
+.LONG TERM (THU-SUN)...29/146 PM.
+
+For the extended, models are not in good synoptic agreement, but
+all indicate a continuation of unsettled weather for the area.
+
+On Thursday, conditions will be rather benign. An upper level
+ridge overhead and weak surface pressure gradients will prevail.
+Models indicate the potential for some scattered light showers in
+the afternoon/evening hours, but any rainfall would be very light.
+High temperatures will range in the upper 50s and 60s, hovering
+around seasonal normals.
+
+For Friday through Sunday, models indicate another couple of
+more storms (Friday-Saturday then again on Sunday) will impact the
+area. Currently, the official forecasts for each of these two
+storm is for rainfall amounts of 0.50 inches or less. However,
+looking at the ensembles, and given the differences in the model
+tracks of the storm systems, there is the potential for each of
+these storms to generate higher rainfall totals. Hopefully, the
+models will come into better focus for next weekend.
+
+&&
+
+.AVIATION...30/0244Z.
+
+At 18Z at KLAX, there was no marine layer but there was an
+elevated inversion with a base near 3000 feet and the top around
+4200 feet with a temperature of 14 deg C.
+
+High confidence in desert TAFs.
+
+Moderate confidence in all other TAFs. Arrival of MVFR cig could
+be off by +/- 2 hours and could persist 2 hours past fcst of
+lifting. Periodic -SHRA are expected across the area, but the
+timing is lower confidence. CIGs and VSBY could be off by 1 cat
+at any point after rain arrives.
+
+KLAX...Moderate confidence in the 00Z TAF. -SHRA are possible as
+early as 06Z, and CIG and VIS could be off by 1 flight cat at any
+point once rain arrives. Good confidence that any east wind
+component will be AOB 7 kts.
+
+KBUR...Moderate confidence in the 00Z TAF. -SHRA is possible as
+early as 06Z, and CIG and VIS could be off by 1 flight cat at any
+point once rain arrives.
+
+&&
+
+.MARINE...29/115 PM.
+
+Conditions across all the waters will remain below Small Craft
+Advisory (SCA) levels into Monday night. Starting late Monday
+night or Tuesday, winds and seas will start to increase to SCA
+levels ahead of an approaching significant storm system. By
+Tuesday morning, there is a 40-60% chance of Gale Force Winds
+across much of the waters, lasting potentially into Wednesday
+morning, with SCA seas lasting into Wednesday night. For the
+direction, areas north of the low pressure system will have a N-NE
+wind direction, while areas south of the Channel Islands will be
+south of the low pressure system with winds from a S-SW direction,
+shifting to a N-NW direction Tuesday evening. However, for the
+southern inner waters (south of Point Conceptions) conds will
+likely drop below advisory levels Wednesday morning.
+
+For the aforementioned storm system, it looks very likely that
+there will be significant impacts over the coastal waters mainly
+from Monday night into Wednesday. Gale Force winds and hazardous
+seas will spread to all the coastal waters with this system, along
+with the potential for squalls with thunderstorms. Any
+thunderstorm that forms has the capability of producing dangerous
+cloud-to-surface lightning, locally gusty and erratic winds, heavy
+rain reducing visibility, small hail, and even a small chance of
+waterspouts. Mariners are encouraged to pay close attention to
+the latest forecasts and any future statements regarding this
+storm system.
+
+&&
+
+.BEACHES...29/112 PM.
+
+Conditions across the beaches will remain at or near High Surf
+Advisory levels with the potential for minor tidal overflows
+during high tides through the week. Additionally, a strong storm
+system will bring another large W-NW swell and large, southerly
+wind- driven seas. There will also be a risk of thunderstorms
+Monday night into Wednesday.
+
+Another large swell with a moderate period will impact the waters
+mid-week with the incoming storm Tuesday through Wednesday, which
+has the potential to bring high surf to the beaches once again.
+Tides will be lowering each day to 5.5-6.0 feet by Wednesday,
+then start to increase back up to 6.5-7.0 feet next weekend. With
+the lower tides, coastal flooding concerns will be less than with
+previous events. However, low pressure moving over the area with
+the storm, combined with southerly/onshore winds could result in
+higher water levels causing some tidal overflow.
+
+There is a 20-40% chance of thunderstorms Monday night and
+Tuesday. Any thunderstorm that forms has the potential to bring
+dangerous cloud-to-surface lightning, heavy downpours limiting
+visibility, locally damaging wind gusts, and small hail. The
+highest chances will be for beaches south of Point Conception.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...NONE.
+PZ...Small Craft Advisory in effect from 11 AM Tuesday to 3 AM PST
+      Wednesday for zones 645-650. (See LAXMWWLOX).
+     Gale Watch in effect from Tuesday morning through late
+      Tuesday night for zone 655. (See LAXMWWLOX).
+     Gale Watch in effect from Tuesday afternoon through Wednesday
+      morning for zones 670-673-676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Thompson/Schoenfeld
+AVIATION...Ciliberti
+MARINE...KL/Ciliberti
+BEACHES...KL/Ciliberti
+SYNOPSIS...RAT/Ciliberti
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

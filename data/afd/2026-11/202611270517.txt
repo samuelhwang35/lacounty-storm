@@ -1,0 +1,200 @@
+FXUS66 KLOX 270517
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+917 PM PST Thu Nov 26 2026
+
+.SYNOPSIS...25/1156 PM.
+
+Warm temperatures and dry weather is expected through Satuday due
+to a predominant offshore flow pattern. Temperatures will peak on
+today and Friday with some gusty northeast winds at times, then
+cooling will begin over the weekend. There is an increasing
+possibility of a large storm system around the middle of next
+week.
+
+&&
+
+.SHORT TERM (THU-SUN)...26/910 PM.
+
+***UPDATE***
+
+A big ridge, 588 dam hgts and offshore flow all contributed to a
+stand out Thanksgiving day today. Max temps were in the lower to
+mid 80s across the csts/vlys of VTA/LA counties and in the mid to
+upper 70s across the csts/vlys of SLO/SBA counties. These max
+temps were 8 to 12 degrees above normal. Looks a similarly warm
+and sunny day tomorrow.
+
+All eyes on the storms gathering for next week.
+
+Current forecast is in good shape and no updates are planned.
+
+***From Previous Discussion***
+
+Yet another beautiful southern California Thanksgiving with Santa
+Ana winds creating warm temperatures and 15-25% humidities.
+Offshore flow is expected to start weakening Friday but not before
+temperatures peak in the upper 70s to mid 80s. Some offshore
+winds will develop again but weaker and mostly just in the Santa
+Susana and Santa Lucia ranges. Otherwise, just another classic
+southern California warm and dry day.
+
+However, the trend is strongly towards a return to much cooler
+and wetter conditions for next week. The first system Sunday
+afternoon into Monday morning will just be a very weak storm that
+may not even drop measurable rain across the entire area. At most
+maybe a tenth of an inch. At least two more storms are lined up
+the rest of next week.
+
+.LONG TERM (MON-THU)...26/113 PM.
+
+The storm door is definitely open next week with at least two
+more storms passing through the area. The one change from
+yesterday is the gap between the Sunday night system and the much
+bigger second storm has shrunk by at least 12 hours, resulting in
+rain from storm two starting as early as Monday night or Tuesday
+morning. Of course we are still 4-5 days out so timing and
+strength and still shift.
+
+In any case, the second storm is still considerably stronger with
+good consistency between the models showing a 545dam low moving
+into the southern California bight region with rapidly backing
+winds aloft. PW's are strong as well coming in at around 1.2"
+which is high for a "winter" storm. This storm is still a couple
+days out from entering into the higher res model window but even
+at this early point models are indicating a high chance for heavy
+rain. And given the approach angle the storm is taking
+thunderstorms are a good possibility. Overall, it still has the
+makings of a 1-3/3-5 inch storm (coast/mountains) with a
+possibilty of severe weather. Some of the long range ensemble
+guidance is showing 50+ mph winds during the peak of the storm.
+Residents, especially in areas that are compromised by fires in
+the last year or two should pay close attention to the forecasts.
+
+A third storm is still expected later in the week but is still
+much weaker than the midweek storm.
+
+&&
+
+.AVIATION...27/0514Z.
+
+At 0425Z at KLAX, there was a surface-based inversion. The top of
+the inversion was at 1800 feet with a temp of 22 deg C.
+
+High confidence in VFR TAFs.
+
+KLAX...High confidence in VFR TAF. Good confidence that any east
+wind component remains below 7 kts. N to NE winds around 5 kt are
+possible 09Z-20Z.
+
+KBUR...High confidence in VFR TAF.
+
+&&
+
+.MARINE...26/201 PM.
+
+For the Outer Waters, moderate to high confidence in current
+forecast. Expecting Small Craft Advisory (SCA) level seas with
+areas of SCA level winds to persist through Friday night. Then
+conds will be largely below SCA levels Saturday through Monday
+before winds increase Monday evening to SCA levels ahead of an
+approaching strong storm system. Winds are expected to increase
+further to Gale Force late Monday night and continue through
+Tuesday night along with large and increasingly hazardous seas as
+the storm impacts the area.
+
+For the Inner Waters north of Point Sal, moderate to high
+confidence in current forecast. Expecting SCA level seas lasting
+through Friday evening. E to NE SCA level winds are expected at
+times through tonight. Conds will be largely below SCA levels
+Saturday through Monday before winds increase Monday evening to
+SCA levels ahead of an approaching strong storm system. Winds are
+expected to increase further to Gale Force late Monday night and
+continue through Tuesday night along with large and increasingly
+hazardous seas as the storm impacts the area.
+
+For the Inner Waters south of Point Conception, moderate to high
+confidence in current forecast. Through tonight, winds will
+generally be below SCA levels, except for the near shore waters
+from Point Mugu to Santa Monica where offshore near-SCA level
+winds are expected through tonight. For Friday through Monday,
+winds and seas are expected to remain below SCA. Winds are
+expected to increase to SCA to Gale Force levels Monday night
+ahead of an approaching strong storm system. Gale Force winds are
+expected Tuesday and Tuesday night as the storm impacts the
+region.
+
+A large, west long period swell will create hazardous boating
+conditions through this evening for the coastal waters, by
+creating large breaking waves near coastlines and possibly also
+near harbor entrances. These waves can capsize small vessels.
+Follow guidance from local officials.
+
+&&
+
+.BEACHES...26/913 PM.
+
+A large, long period, west swell will continue to slowly subside
+across the waters tonight through Friday night. Exceptionally
+high tides of 7.4 to 7.7 feet are expected Friday morning and up
+to 7.2 feet Saturday morning, and this will continue the threat
+of moderate coastal flooding over low-lying coastal areas. A
+Coastal Flood Advisory continues until noon Friday for many
+beaches and until 2 PM Saturday for the Ventura County beaches.
+
+High surf with the moderate coastal flooding issues Friday
+morning are expected across the Central Coast from Point
+Conception northward, as well as the Ventura County and Los
+Angeles County coastlines. Elsewhere, there may still be minor
+coastal flooding issues. Moderate coastal flooding will continue
+to be an issue Saturday morning for the Ventura County coastline
+during the late morning high tide.
+
+Low-lying coastal areas with no protection from the ocean will be
+most vulnerable to sea water intrusion. There will be many,
+strong rip currently nearly everywhere, strong long shore
+currents, some risk of sneaker waves, large shore pound, and
+coastal erosion. These conditions will lead to an increased risk
+of drowning and make swimming dangerous.
+
+Please check out LAXCFWLOX for the latest details about all of the
+current advisories in effect.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Coastal Flood Advisory in effect until 4 PM PST Friday for
+      zones 87-340-346-362-366. (See LAXCFWLOX).
+     High Surf Advisory in effect until 3 PM PST Saturday for
+      zones 340-346. (See LAXCFWLOX).
+     Wind Advisory in effect until 9 AM PST Friday for zones
+      342-345. (See LAXNPWLOX).
+     Beach Hazards Statement in effect through Saturday afternoon
+      for zones 349-350. (See LAXCFWLOX).
+     Coastal Flood Advisory in effect until 2 PM PST Saturday for
+      zone 354. (See LAXCFWLOX).
+     High Surf Advisory in effect until 9 PM PST Saturday for zone
+      354. (See LAXCFWLOX).
+PZ...Small Craft Advisory in effect until 3 PM PST Friday for zone
+      645. (See LAXMWWLOX).
+     Small Craft Advisory in effect until 3 AM PST Saturday for
+      zones 670-673. (See LAXMWWLOX).
+     Small Craft Advisory in effect until 3 AM PST Friday for zone
+      676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...MW/Rorke
+AVIATION...Rorke
+MARINE...Sirard/Ciliberti
+BEACHES...Sirard/Ciliberti
+SYNOPSIS...MW
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox
