@@ -1,0 +1,172 @@
+FXUS66 KLOX 242218 AAA
+AFDLOX
+
+Area Forecast Discussion...UPDATED
+National Weather Service Los Angeles/Oxnard CA
+218 PM PST Thu Dec 24 2026
+
+updated marine and beaches discussions
+
+.SYNOPSIS...24/1233 PM.
+
+Temperatures will gradually warm through the weekend. Hazardous
+beach conditions and areas of coastal flooding are expected as
+well. Scattered showers are expected along the Central Coast
+tonight and off and on through the weekend then. These will
+spread south Monday through Tuesday. A much stronger storm is
+expected later next week through New Years Day, possibly with
+periods of heavy rain and significant flooding issues.
+
+&&
+
+.SHORT TERM (TDY-SUN)...24/1258 PM.
+
+A weak storm system is slowly moving south through northern and
+central California. It is expected to bring some light rain to the
+Central Coast Friday, followed by a similarly weak storm late
+Saturday into Sunday. Rain totals through the weekend are
+expected to remain under a half inch. There could be some
+sprinkles or light showers as far south as Santa Barbara this
+weekend but Ventura and LA Counties are expected to stay dry until
+at least Monday afternoon. In fact, temperatures there will be
+warming up as a moderate offshore flow develops this weekend and
+peaks Sunday and Monday. Could see some gusty northeast winds at
+times in the usual areas but mostly below advisory levels. Main
+impact will be warming temperatures with highs in the mid to upper
+70s for coast and valleys Saturday and peaking Sunday.
+
+.LONG TERM (MON-THU)...24/139 PM.
+
+No significant changes to the forecast for next week, although
+models do seem to be converging on a solution that will bring a
+significant amount of rain to southern California. The light
+showers along the Central Coast this weekend will finally spread
+south into LA/Ventura Counties by Monday night into Tuesday.
+
+Rain rates are expected to increase Wednesday as the storm track
+shifts south into southern California and precipitable waters
+increase to around 1.25" but still mostly just minor impacts
+locally. However, by Thursday and Friday the latest AR forecast
+indicates that there will be at least a weak atmospheric river
+over the area with periods of moderate to heavy rain, particularly
+over the south and southwest facing mountain slopes. At this time
+the chances of a wet New Years Eve and Day are at least in the 60
+to 80 percent range, with at least a 10-20 percent chance of
+significant impacts, including widespread flooding of area roads,
+and mudslides in the mountains and canyons. Can't rule out debris
+flows in the burn areas, though currently not seeing rain rates
+quite reaching that level yet. This could just end up being a
+long duration moderate rain event with minor to locally moderate
+impacts, but we're still at least a week out from the main brunt
+of the storm so there could still be significant changes either
+way. Very preliminary rain totals through Jan 2 based on the
+latest ensemble means continue to hover around 3-6 inches at
+lower elevations and 6-12" in the mountains.
+
+The main message now would be to pay very close attention to
+the forecast and be ready to prepare for a major storm around the
+New Year should the models shift in that direction.
+
+&&
+
+.AVIATION...24/1750Z.
+
+At 17Z at KLAX, there was no marine layer nor an inversion.
+
+High confidence in VFR TAFs for all sites except KPRB through
+forecast period.
+
+For KPRB, there is moderate confidence in timing of MVFR conds
+developing with a good chance of rain moving in aft about 11Z Fri.
+There is a 50% chance of IFR vsbys developing aft about 14Z Fri as
+well.
+
+KLAX...High confidence in VFR TAF. Any east wind component is
+expected to be 6 kt or less.
+
+KBUR...High confidence in VFR TAF. No wind issues expected.
+
+&&
+
+.MARINE...24/142 PM.
+
+For the Outer Waters, high confidence in current forecast. Winds
+and seas will be below Small Craft advisory (SCA) levels through
+this afternoon, then there will be periods of SCA level winds
+and/or seas tonight through at least Tue night, along with a 40%
+chance of Gale Force winds for the central and northern outer
+waters Tue night.
+
+For the Inner Waters north of Point Sal, high confidence in
+current forecast. Winds and seas will be below SCA levels through
+this afternoon, then there will be periods of SCA level winds
+and/or seas tonight through at least Tue night.
+
+For the Inner Water south of Point Conception, moderate to high
+confidence in current forecast. Winds and seas will be below SCA
+levels thru Tue night, except for a 40-50% chance of SCA northeast
+wind gusts for the eastern waters from south of Ventura to Santa
+Monica Sun night into Mon morning, and a 40% chance of SCA
+southerly wind gusts for the western Santa Barbara Channel Tue
+night.
+
+&&
+
+.BEACHES...24/201 PM.
+
+King Tides are expected to be between 7.4 and 8.0 feet MLLW
+Christmas Day (Friday). Tides will lower starting Saturday and
+into next week. Coastal Flood Advisories are in effect for all
+coastal areas through Saturday focusing on the exceptionally high
+tides each morning during the period. Please see the latest
+Coastal Hazard Message (LAXCFWLOX) for further details.
+
+A large west swell will affect the Central Coast for the next
+several days, and a High Surf Advisory is in effect for this area
+through Saturday evening for breaking waves of 10 to 15 feet. This
+Advisory will likely be needed to be extended into Sunday and
+beyond, with a chance of a High Surf warning as surf up to 20 feet
+will be possible at that time. The swell energy will reach areas
+south of Point Conception on Friday, and a High Surf Advisory is
+in effect starting Friday for the Ventura County coast for surf up
+to 7 to 10 feet on west-facing beaches, and a Beach Hazards
+Statement is in effect for the Los Angeles County Coast as well
+starting Friday afternoon into the weekend for elevated surf of 4
+to 6 feet. Periods of elevated to high surf will likely continue
+for through much of next week with the potential for High Surf
+Warnings for some beaches by Tuesday or Wednesday.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Coastal Flood Advisory in effect until noon PST Saturday for
+      zones 87-340-346-349-350-354-362-366. (See LAXCFWLOX).
+     High Surf Advisory in effect until 10 PM PST Saturday for
+      zones 340-346. (See LAXCFWLOX).
+     High Surf Advisory in effect from 6 AM Friday to 4 PM PST
+      Monday for zone 354. (See LAXCFWLOX).
+     Beach Hazards Statement in effect from Friday afternoon
+      through late Saturday night for zones 362-366. (See LAXCFWLOX).
+PZ...Small Craft Advisory in effect from 10 PM this evening to 3
+      PM PST Friday for zone 645. (See LAXMWWLOX).
+     Small Craft Advisory in effect until 3 AM PST Sunday for zone
+      670. (See LAXMWWLOX).
+     Small Craft Advisory in effect from 10 PM this evening to 3
+      AM PST Sunday for zone 673. (See LAXMWWLOX).
+     Small Craft Advisory in effect from 6 AM to 3 PM PST Friday
+      for zone 676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...MW
+AVIATION...Sirard
+MARINE...Sirard
+BEACHES...Sirard
+SYNOPSIS...MW
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox
