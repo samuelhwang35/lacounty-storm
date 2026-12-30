@@ -1,0 +1,169 @@
+FXUS66 KLOX 230518
+AFDLOX
+
+Area Forecast Discussion
+National Weather Service Los Angeles/Oxnard CA
+918 PM PST Tue Dec 22 2026
+
+.SYNOPSIS...22/917 PM.
+
+Temperatures will remain well below normal through Thursday.
+Hazardous beach conditions and areas of coastal flooding are
+expected through next weekend. Light rain is expected along the
+Central Coast Thursday night into Friday. A much stronger storm
+is expected next week, possibly including New Years Day.
+
+&&
+
+.SHORT TERM (TUE-FRI)...22/917 PM.
+
+***UPDATE***
+
+Another cold day for the area, especially for the mountains and
+interior where highs were stuck in the 30s and 40s. Overnight lows
+tonight will become quite chilly, especially for the Antelope
+Valley, and other valley and coast regions will approach freezing
+temperatures. Current Freeze Warnings for many valley and coastal
+areas look on track for tonight. Did cool high temperatures for
+the mountains Wednesday, as guidance continues to over warm this
+area. Will likely need more cold products for Wednesday night,
+especially for the Antelope Valley. Temperatures will trend back
+closer to normal over the next few days as high pressure builds
+in.
+
+Offshore winds will continue through tonight into Wednesday
+morning, and should mostly be sub- advisory levels. Winds shift to
+more easterly overnight, affecting more of the typical Santa Ana
+wind corridor of Ventura and Los Angeles Counties. Current
+forecast looks on track with no significant changes needed.
+
+
+***From Previous Discussion***
+
+For the next day or two the main weather hazards locally will be
+cold overnight temperatures and periods of gusty north to
+northeast winds. The coldest temps will be in the mountains and
+Antelope Valley where overnight lows will be in the teens and
+locally in the single digits. Outside of those areas it will still
+be quite chilly with some valleys in the mid 20s and even coastal
+areas away from the beaches in the 30s. One possible mitigating
+factor will be the winds in some areas which would create some
+mixing and keep temperatures a little more elevated. High
+pressure will be building over the area tomorrow into Thursday
+that will bring some warming but highs still mostly in the 60s at
+lower elevations.
+
+There is a weak storm system on Christmas that will mainly impact
+northern California but models show the tail end of it brushing
+the Central Coast with amounts mostly under a quarter inch. And
+there is a 5-15% chance of sprinkles or very light showers south
+of Point Conception that probably won't even register 0.01 in most
+areas.
+
+.LONG TERM (SAT-TUE)...22/157 PM.
+
+Following quickly after the Friday system there is another weak
+trough that will again mainly impact northern California but could
+just barely have enough strength to bring some light showers later
+Saturday into early Sunday. Amounts again would be very light if
+they happen and likely of minimal impact.
+
+Models are painting a very wet pattern next week into the first
+couple days at least of 2027. Ensembles have been pretty
+consistent the last couple days indicating 4-8 inches of rain
+area-wide falling during the period. Timing these this far out is
+next to impossible, but there is at least a 60-80 percent chance
+that significant amounts of rain will fall sometime between New
+Years Eve and Jan 2. Anyone with interests, particularly near
+sensitive terrain, should begin to prepare now for very heavy
+rainfall, flooding, mud slides, and possible debris flows. Snow
+levels will mostly be above 8000 feet so any snow locally will be
+at the very upper parts of local ski resorts.
+
+&&
+
+.AVIATION...22/2352Z.
+
+At 2314Z at KLAX, there was no marine layer nor an inversion.
+
+High confidence in VFR TAFs, except for a 20% chance of VLIFR
+conditions at KPRB between 10Z and 18Z. Gusty northwest to north
+winds will weaken through the evening hours, becoming relatively
+light in many areas after 06-12Z, with weak northeast Santa Ana
+winds in across typical Santa Ana Wind corridors.
+
+KLAX...High confidence in CAVU TAF. Gusty northerly crosswinds
+will likely drop below 20 kt after 07Z. No significant east wind
+component expected.
+
+KBUR...High confidence in CAVU TAF with gusty north winds through
+around 08Z-12Z.
+
+&&
+
+.MARINE...22/703 PM.
+
+Good confidence in diminishing winds and seas through tonight,
+falling below Small Craft Advisory (SCA) levels late tonight into
+Wednesday morning. One exception is the southern inner waters
+especially between Malibu to Ventura and through the San Pedro
+Channel where gusty Santa Ana winds peaking in the overnight
+through late morning hours have prompted an extension of the SCA.
+Avalon Harbor may also see an uptick in northeast winds (gusts
+near 15 knots), with short period choppy seas. At this point
+
+SCA seas will likely return to the northern and outer waters
+Thursday and continue through at least the weekend with periods of
+SCA winds possible as early as Thursday afternoon as storm systems
+begin to impact at least northern areas at times with the
+potential for more significant widespread storms near the end of
+the month.
+
+&&
+
+.BEACHES...22/703 PM.
+
+High Surf Advisories will end tonight. Additional Surf Hazards
+may be issued later this week as additional west-northwest swells
+will bring elevated to high surf to the area as early as
+Christmas Eve (Thursday) to the Central Coast, and Christmas Day
+(Friday) to southern areas. Then periods of elevated to high are
+likely much of next week.
+
+King Tides are expected to peak between 8.0 and 8.5 feet MLLW
+through Friday. Tides will lower starting Saturday and into next
+week. Coastal Flood Advisories are in effect for all coastal
+areas through Saturday focusing on the exceptional high tides each
+morning during the period. Please see the latest Coastal Hazard
+Message (LAXCFWLOX) for further details.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Coastal Flood Advisory in effect until noon PST Saturday for
+      zones 87-340-346-349-350-354-362-366. (See LAXCFWLOX).
+     Freeze Warning in effect until 8 AM PST Thursday for zones
+      88-340-341-346-347-356>358-371-374. (See LAXNPWLOX).
+     High Surf Advisory in effect until 3 AM PST Wednesday for
+      zones 340-346. (See LAXCFWLOX).
+     Extreme Cold Warning in effect until 9 AM PST Wednesday for
+      zone 383. .
+PZ...Small Craft Advisory in effect until 3 AM PST Wednesday for
+      zones 645-670-673-676. (See LAXMWWLOX).
+     Small Craft Advisory in effect until noon PST Wednesday for
+      zones 650-655. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Phillips/MW
+AVIATION...Lewis
+MARINE...Lewis/Munroe
+BEACHES...Lewis/RM
+SYNOPSIS...MW/LP
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox

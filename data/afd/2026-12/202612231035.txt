@@ -1,0 +1,167 @@
+FXUS66 KLOX 231035
+AFDLOX
+
+Area Forecast Discussion
+National Weather Service Los Angeles/Oxnard CA
+235 AM PST Wed Dec 23 2026
+
+.SYNOPSIS...23/233 AM.
+
+Temperatures will remain well below normal through Thursday.
+Hazardous beach conditions and areas of coastal flooding are
+expected through next weekend. Light rain is expected along the
+Central Coast Thursday night into Friday. A much stronger storm
+is expected next week, possibly including New Years Day.
+
+&&
+
+.SHORT TERM (TDY-FRI)...23/233 AM.
+
+Two sunny days on tap as a weak ridge moves overhead. The only
+weather concerns will be winds and low temps. 3 to 5 mb of
+offshore flow this morning with only minimal upper level and
+thermal support. This will result in some gusty NE canyon winds
+but the majority of gusts will be below advisory levels and the
+isolated advisory level gusts will be confined to mtn ridgetops.
+Low temperatures will be the more substantial problem. A cold dry
+air mass, decreased winds and clear skies will allow for very
+efficient cooling. Min temps across the far interior will range
+from 15 to 25 degrees. The Central Coast and Santa Ynes vlys will
+wake up to temps mostly in the mid 20s to lower 30s. Mid 30s to
+lower 40s will be the order of the day south of Pt Conception.
+Freeze and Extreme Cold Warnings are in effect for many areas this
+morning please see the product LAXNPWLOX for all the details.
+With lows coming in only a few degrees warming on Thursday morning
+it is very likely that additional Freeze and Extreme Cold
+Warnings will be need then also. Max temps will also be on the
+cool side - mostly in the lower to mid 60s.
+
+A very weak system will move into the areas north of Pt Conception
+early Christmas morning. Light rain is likely through the
+afternoon across the Central Coast and Santa Ynez Vly and there is
+20 to 30 percent chc that some light rain will fall as far south
+as VTA county. Areas north of Morro bay could see a quarter inch
+of rain (areas north of Hearst Castle could see a half inch) the
+rest of SLO And SBA counties will see less than .20". Any amounts
+south of Pt Conception will not amount to more than a couple
+hundredths. Max temps will remain cool and below normal with mid
+60s across all csts and vlys. Skies will be mostly cloudy north
+of Pt Conception and partly cloudy south.
+
+.LONG TERM (SAT-TUE)...23/233 AM.
+
+Hot the heals of the weak Friday system another system will roll
+over SLO and SBA counties on Saturday. Much like Friday the
+majority of the Central Coast will likely see a tenth maybe two
+inches of rain with higher amounts north of Morro Bay. Trace
+amounts are possible as far south as western VTA county. Like
+Friday skies will be mostly cloudy north of Pt Conception and
+partly cloudy south. Max temps will warm into the mid 60s to lower
+70s across the csts and vlys.
+
+Sunday will be dry and pleasant day as a little ridge moves over
+the area. 576dam hgts and offshore flow will combine to bring 2 to
+3 degrees of warming under sunny skies. This will be the warmest
+day of the next 10 day with highs in the upper 60s to mid 70s
+across the csts/vlys south of Pt Conception. The Central Coast
+will have highs in the mid to upper 60s.
+
+The storm door opens wide starting Monday and will likely continue
+into the New Years Weekend. A series of impulses is forecast to
+race into through and out of the state. While main thrust of the
+storms appears to be further north (Bay Area), Srn CA will still
+pick up more than its fair share of rainfall. It is still too far
+out to predict the exact timing and strength of these systems but
+it is likely that at least one will bring mdt to hvy amounts of
+rainfall to the area. Both NYE and NYD stand a good chance of
+seeing rainfall. At this time the most likely rainfall fcst calls
+for 4 to 8 inches of rain to fall from Monday to Saturday.
+
+People will need to be aware of this potentially hazardous wet
+period approaching and begin to think about taking precautions as
+well as staying up to date with the latest forecast information.
+
+This is not a cold system and snow levels will likely remain at or
+above 8000 ft.
+
+&&
+
+.AVIATION...23/1033Z.
+
+At 0826Z at KLAX, there was no marine layer nor an inversion.
+
+High confidence in CAVU TAFs, except for a 20% chance of VLIFR
+conditions at KPRB 12Z-17Z.
+
+KLAX...High confidence in CAVU TAF. No significant east wind
+component expected.
+
+KBUR...High confidence in CAVU TAF.
+
+&&
+
+.MARINE...23/234 AM.
+
+Good confidence in winds and seas continuing to lower through the
+day, with the exception of the southern inner waters especially
+between Malibu to Ventura and through the San Pedro Channel where
+gusty Santa Ana winds peaking through later this morning. Avalon
+Harbor will also see gustier than normal winds with northeast
+winds gusting near 15 knots and choppy short period seas through
+later this morning.
+
+Small Craft Advisory (SCA) level seas will likely return to the
+northern and outer waters Thursday and continue through at least
+the weekend with periods of SCA winds possible as early as
+Thursday afternoon as storm systems begin to impact at least
+northern areas at times with the potential for more significant
+widespread storms near the end of the month.
+
+&&
+
+.BEACHES...23/234 AM.
+
+King Tides are expected to peak between 8.0 and 8.5 feet MLLW
+through Christmas Day (Friday). Tides will lower starting
+Saturday and into next week. Coastal Flood Advisories are in
+effect for all coastal areas through Saturday focusing on the
+exceptionally high tides each morning during the period. Please
+see the latest Coastal Hazard Message (LAXCFWLOX) for further
+details.
+
+Additional Surf Hazards may be issued later this week as
+additional west-northwest swells will bring elevated to high surf
+to the area as early as Christmas Eve (Thursday) to the Central
+Coast, and Christmas Day (Friday) to southern areas. Then periods
+of elevated to high are likely much of next week.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Coastal Flood Advisory in effect until noon PST Saturday for
+      zones 87-340-346-349-350-354-362-366. (See LAXCFWLOX).
+     Freeze Warning in effect until 8 AM PST Thursday for zones
+      88-340-341-346-347-356>358-371-374. (See LAXNPWLOX).
+     High Surf Advisory in effect until 3 AM PST early this
+      morning for zones 340-346. (See LAXCFWLOX).
+     Extreme Cold Warning in effect until 9 AM PST this morning
+      for zone 383. .
+PZ...Small Craft Advisory in effect until 3 AM PST early this
+      morning for zones 645-670-673-676. (See LAXMWWLOX).
+     Small Craft Advisory in effect until noon PST today for zones
+      650-655. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Rorke
+AVIATION...Rorke
+MARINE...Lewis
+BEACHES...Lewis
+SYNOPSIS...MW/LP
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox
