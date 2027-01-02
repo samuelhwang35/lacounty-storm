@@ -1,0 +1,198 @@
+FXUS66 KLOX 020018
+AFDLOX
+
+Area Forecast Discussion
+National Weather Service Los Angeles/Oxnard CA
+418 PM PST Fri Jan 1 2027
+
+.SYNOPSIS...01/314 PM.
+
+A storm system will affect the area through this evening with
+additional showers and possible thunderstorms. There is also
+hazardous snow and wind conditions in the mountains lingering
+into Saturday morning. Additionally, large surf will create
+dangerous conditions at the beaches with moderate coastal
+flooding issues during the morning high tide.
+
+&&
+
+.SHORT TERM (FRI-MON)...01/249 PM.
+
+As expected, main part of the atmospheric storm moved thru the
+area last night and this morning with very heavy rain, strong,
+gusty winds, flooding, severe thunderstorms and even isolated
+tornadoes. Although the very worst of the storm is diminishing
+this afternoon, numerous showers with a slight chance of
+thunderstorms will continue through this evening for many areas,
+with an additional 0.50 to 1.00 inch of rain or more possible. An
+isolated sever thunderstorm cannot be ruled out as well.
+
+A large upper level trof associated with this system will move
+over the forecast area tonight then E of the area on Sat, with a
+drying trend across the region. There should be plenty of sunshine
+for most areas by Sat afternoon with breezy NW winds, except
+gusty NW winds along the coast. Temps Sat will be several deg
+below normal across the region, with highs in mid 50s to low 60s
+for the coast/vlys.
+
+It will be dry Sat night, but on Sun a new system will move into
+the area. It will not be any where near as strong as the current
+system. It will move into the Central Coast in the morning and
+then will work its way down to LA county by late afternoon or
+evening. It will then wind down from the NW to the SE Sun night
+into early Mon, altho a moist onshore flow will keep a chance of
+rain over the area thru the day on Mon as well.
+
+Rainfall rates will be under .30 in/hr and rainfall totals will
+range from .75 to 1.25 inches across SLO And SBA counties and from
+.5 to .75 inches for most of VTA and LA counties.
+
+Max temps will end up a a degree or two either side of 60 on Sun
+then be slightly warmer on Mon.
+
+.LONG TERM (TUE-FRI)...01/308 PM.
+
+A large low pressure system spinning in the Gulf of Alaska will
+continue to shoot impulse after impulse into the state. The
+Central Coast will have a chc of rain each day Tue thru Thu night.
+Fri looks to be dry everywhere. A stronger impulse will bring the
+chc of rain down to areas south of Pt Conception on Thu. These
+systems individually will not produce much in the way of rain.
+However, all told over the 4 day period the Central Coast could
+see about a half inch to inch of rain with higher amounts north of
+Morro Bay. Rainfall for the Thu system across VTU/L.A. Counties
+should be about 0.20 or less most areas. Max temps Tue thru Fri
+will mostly be in the mid 60s to lower 70s.
+
+&&
+
+.AVIATION...02/0016Z.
+
+At 00Z at KLAX, there was no marine layer nor an inversion.
+
+For 00Z TAF package, moderate confidence in forecasts for all
+sites for any given specific time. Periods of steady rain
+transitioning to showers will lead to variable conditions
+regarding winds (speed and direction) and ceilings. These
+conditions could result in abrupt changes in flight categories.
+Overall through 06z/Saturday, expect widespread MVFR across the
+outlook area with IFR possible in the vicinity of heavier
+showers. Rain coverage will gradually decrease after 06Z/Saturday,
+with occasional scattered showers still possible into Saturday
+morning.
+
+KLAX...Moderate confidence in 00Z TAF. Prevailing MVFR is
+expected through 06Z/Saturday, with improvement to VFR possible
+after. Confidence in exact timing of flight category changes is
+low. Winds remain southerly early in the period before turning
+clockwise to the W/WNW between 02-05Z/Saturday and increasing in
+strength through the remainder of the period. Rain coverage will
+remain high through 06z before gradually decreasing in coverage
+late tonight.
+
+KBUR...Moderate confidence in 00Z TAF. Ceilings and visibilities
+will vary between IFR and MVFR through 06Z/Saturday, with
+improvement to VFR possible after. Confidence in exact timing of
+flight category changes is low. Winds remain southerly early in
+the period before turning clockwise to the W/WNW between
+03-06Z/Saturday and increasing in strength through the remainder
+of the period. Rain coverage will remain high through 06z before
+gradually decreasing in coverage late tonight.
+
+&&
+
+.MARINE...01/310 PM.
+
+For the Outer Waters, high confidence in current forecast. Small
+Craft Advisory (SCA) level winds will increase to GALE FORCE tonight
+and remain at GALE FORCE levels through Saturday afternoon. For
+Saturday night and Sunday, winds will drop to SCA levels with sub-
+SCA level winds on Monday through Wednesday night. Seas will peak in
+the 13-16 foot range on Saturday then will gradually decrease to
+below SCA levels by Monday through Wednesday night.
+
+For the Inner Waters north of Point Sal, high confidence in current
+forecast. Through this evening, SCA level winds are expected. By
+later tonight, winds will increase to GALE FORCE levels and remain
+at GALE levels through Saturday afternoon. On Sunday, winds will
+diminish to SCA levels then below SCA levels Monday through
+Wednesday night. Seas will peak in the 12 to 15 foot range on
+Saturday then gradually decrease, but still hover near SCA levels by
+Monday and Tuesday.
+
+For the Inner Waters south of Point Conception, moderate to high
+confidence in current forecast. Through Saturday afternoon, high
+confidence in GALE FORCE winds except SCA winds thru late tonight
+for the Santa Barbara Channel. For Saturday night, winds will likely
+be at SCA levels, then for Sun through Wed night winds will drop
+below SCA levels. Seas will peak in the 8 to 11 foot range on
+Saturday then drop below SCA levels Sunday through Tuesday.
+
+The combination of the large westerly swell and large southerly
+wind waves will bring a mixed sea state to the coastal waters.
+The westerly swell could cause large breaking waves across
+west-facing harbor entrances such as Morro Bay.
+
+Through this evening, there is a 20% chance of thunderstorms with
+the highest chances south of Point Conception. Any thunderstorms
+will be capable of producing brief heavy rain, gusty and erratic
+winds, locally rough seas and dangerous cloud-to- surface
+lightning, and waterspouts.
+
+&&
+
+.BEACHES...01/312 PM.
+
+A series of large swells with moderately long periods will move
+through the coastal waters into this weekend. The combination high
+winds and moderately long period westerly swells will bring High
+Surf and coastal flooding concerns to the coastal beaches through
+Saturday. Additionally, high tides will increase to near 7 feet
+during the period. The High Surf will likely continue into Sunday
+and beyond as well as Coastal Flood Advisories. These may need to
+be extended.
+
+There is a slight chance of thunderstorms through this evening
+especially for the southern waters. Any thunderstorm that forms
+will be capable of producing gusty and erratic winds, brief heavy
+rain, dangerous cloud-to-surface lightning and waterspouts.
+
+Please see the latest Coastal Hazard Message (LAXCFWLOX) for
+further details.
+
+&&
+
+.LOX WATCHES/WARNINGS/ADVISORIES...
+CA...Flood Watch in effect until 4 AM PST Saturday for zones
+      38-87-88-340>358-362-366>383-548>550. (See LAXFFALOX).
+     Coastal Flood Advisory in effect until 9 AM PST Saturday for
+      zones 87-340-346-349-350-354-362-366. (See LAXCFWLOX).
+     High Surf Advisory in effect until 2 PM PST Saturday for
+      zones 87-349-350-354-362-366. (See LAXCFWLOX).
+     High Surf Warning in effect until 2 PM PST Saturday for zones
+      340-346. (See LAXCFWLOX).
+     High Wind Warning in effect until 9 AM PST Saturday for zones
+      349-351>353-375-376-378-379-381-382. (See LAXNPWLOX).
+     Winter Storm Warning in effect until 10 AM PST Saturday for
+      zones 377-380. (See LAXWSWLOX).
+PZ...Small Craft Advisory in effect until 3 AM PST Saturday for
+      zones 645-650-670-673. (See LAXMWWLOX).
+     Gale Warning in effect from 3 AM to 3 PM PST Saturday for
+      zones 645-650-670-673. (See LAXMWWLOX).
+     Gale Warning in effect until 3 PM PST Saturday for zones
+      655-676. (See LAXMWWLOX).
+
+&&
+
+$$
+
+PUBLIC...Sirard/Rorke/Sirard
+AVIATION...DVN
+MARINE...Sirard
+BEACHES...Sirard
+SYNOPSIS...Sirard
+
+weather.gov/losangeles
+
+Experimental Graphical Hazardous Weather Outlook at:
+https://www.weather.gov/erh/ghwo?wfo=lox
